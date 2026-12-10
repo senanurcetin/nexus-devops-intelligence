@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 — unreleased — truncation warning and CLI help
+## 0.3.0 — 10 December 2026 — truncation warning and CLI help
 
 **Scope:** the `action.yml` GitHub Action and the `nexus-commit-checks` CLI, as in 0.2.0. The self-hosted dashboard and Docker setup are still not part of this release track.
 
