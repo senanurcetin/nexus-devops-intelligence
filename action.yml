@@ -22,6 +22,10 @@ inputs:
     description: Fail this step when at least one failing check or status record is observed ("true" or "false").
     required: false
     default: "true"
+  fail-on-pending:
+    description: Fail this step when at least one pending check or status record is observed ("true" or "false"). A workflow that targets its own commit always sees itself as pending, so use this only on another workflow's commit or after the checks you wait for have finished.
+    required: false
+    default: "false"
 
 outputs:
   coverage:
@@ -46,6 +50,7 @@ runs:
         INPUT_REPOSITORY: ${{ inputs.repository }}
         INPUT_SHA: ${{ inputs.sha }}
         INPUT_FAIL_ON_FAILURE: ${{ inputs.fail-on-failure }}
+        INPUT_FAIL_ON_PENDING: ${{ inputs.fail-on-pending }}
         NEXUS_GITHUB_TOKEN: ${{ inputs.token }}
         NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN: ${{ inputs.token != '' && '1' || '0' }}
       run: node "$GITHUB_ACTION_PATH/scripts/action-commit-checks.mjs"

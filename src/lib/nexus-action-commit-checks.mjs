@@ -50,5 +50,9 @@ export async function runAction(env = process.env, collect = collectCommitChecks
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, summary);
   process.stdout.write(summary);
   const failOnFailure = (env.INPUT_FAIL_ON_FAILURE ?? 'true').trim().toLowerCase() !== 'false';
-  return failOnFailure && result.counts.failure > 0 ? 1 : 0;
+  // Opt-in: a workflow that targets its own commit always sees itself as pending.
+  const failOnPending = (env.INPUT_FAIL_ON_PENDING ?? 'false').trim().toLowerCase() === 'true';
+  if (failOnFailure && result.counts.failure > 0) return 1;
+  if (failOnPending && result.counts.pending > 0) return 1;
+  return 0;
 }

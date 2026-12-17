@@ -1,0 +1,39 @@
+# Example: deploy only when every check on the commit has finished and none failed.
+# Copy to .github/workflows/deploy.yml in your repository and replace the deploy step.
+# "CI" must match the name of the workflow whose result you wait for.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: read
+  statuses: read
+
+jobs:
+  gate:
+    # Skip when the CI run itself failed or was cancelled.
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      failures: ${{ steps.checks.outputs.failure-count }}
+    steps:
+      - id: checks
+        uses: senanurcetin/nexus-devops-intelligence@v0.4.0
+        with:
+          # The commit CI ran on, not this workflow's own commit, so this run is not counted as pending.
+          sha: ${{ github.event.workflow_run.head_sha }}
+          fail-on-failure: "true"   # stop if any check or status failed
+          fail-on-pending: "true"   # stop if another check (for example a code scanner) is still running
+
+  deploy:
+    needs: gate
+    if: needs.gate.outputs.failures == '0'
+    runs-on: ubuntu-latest
+    environment: production         # add required reviewers and secrets on the environment, not here
+    steps:
+      - run: echo "Deploy ${{ github.event.workflow_run.head_sha }} here (placeholder, no credentials in this file)."
