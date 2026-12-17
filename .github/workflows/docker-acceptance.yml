@@ -74,6 +74,10 @@ jobs:
           run_trivy --format json -o /out/report.json
           run_trivy --format sarif -o /out/report.sarif
           run_trivy --format table -o /out/report.txt
+          # Same findings in the log, one line each, for review and the CVE note.
+          jq -r '.Results[] | .Target as $t | .Vulnerabilities[]? |
+            [.Severity, .VulnerabilityID, .PkgName, .InstalledVersion, (.FixedVersion // "no fix"), $t] | @tsv' \
+            trivy/report.json | sort
           {
             echo "## Image vulnerability scan"
             echo '```'
