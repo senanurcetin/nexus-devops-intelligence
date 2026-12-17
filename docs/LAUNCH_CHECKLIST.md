@@ -8,7 +8,7 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 | ID | Item | Issue | State | Evidence |
 | --- | --- | --- | --- | --- |
 | L1 | Product definition and this checklist | - | Done | #208 |
-| L2 | Document the CLI JSON output schema | #175 | Open | |
+| L2 | Document the CLI JSON output schema | #175 | Done | #211 |
 | L3 | Example workflow that gates a deploy on commit checks | #173 | Done | #210 |
 | L4 | Action input `fail-on-pending` | #174 | Done | #210 |
 | L5 | Docker Compose acceptance on native Ubuntu (GitHub-hosted `ubuntu-24.04` VM with Docker Engine, not WSL or Docker Desktop) | #181 | Done | #209, run 50141308302 |
