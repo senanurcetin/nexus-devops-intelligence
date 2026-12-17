@@ -54,7 +54,7 @@ node scripts/jarvis-commit-checks.mjs owner/repo FULL_COMMIT_SHA
 node scripts/jarvis-commit-checks.mjs --json owner/repo FULL_COMMIT_SHA
 ```
 
-Both informational flags exit `0` without contacting GitHub. For commit checks, `0` means no failing record in the available sample, `1` means at least one failing record, `2` means a usage or validation error, and `3` means no verified source.
+`--json` prints a stable object; every field is described in [`docs/COMMIT_CHECKS_JSON.md`](docs/COMMIT_CHECKS_JSON.md). Both informational flags exit `0` without contacting GitHub. For commit checks, `0` means no failing record in the available sample, `1` means at least one failing record, `2` means a usage or validation error, and `3` means no verified source.
 
 Anonymous GitHub API requests are rate-limited by GitHub (60 requests/hour per IP), so large or repeated audits can return partial results.
 
