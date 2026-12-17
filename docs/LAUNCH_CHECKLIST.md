@@ -15,7 +15,7 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 | L6 | Docker failure modes: port in use, no network, daemon stopped | #182 | Done | #209, run 50141308302 |
 | L7 | Image vulnerability scan (Trivy) in CI, inherited Debian CVEs documented | #183 | Done | #212, [note](IMAGE_VULNERABILITY_NOTE_2026-12-17.md) |
 | L8 | Pending dependency updates merged | #205 #206 | Done | #205, #206 |
-| L9 | README quick start (5 minutes, Docker and Action) and links to pricing and support | - | Open | |
+| L9 | README quick start (5 minutes, Docker and Action) and links to pricing and support | - | Done | v0.4.0 release PR |
 | L10 | Release v0.4.0: changelog, tag on the exact green SHA, GitHub release notes with evidence links | - | Open | |
 
 ## Owner items (cannot be closed by engineering alone)

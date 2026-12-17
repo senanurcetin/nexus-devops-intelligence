@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 17 December 2026 — deploy gate, Docker acceptance on Ubuntu
+
+**Scope:** the `action.yml` GitHub Action, the `nexus-commit-checks` CLI and, for the first time, the self-hosted Community Docker setup. The hosted Vercel demo is unchanged.
+
+- Action: new input `fail-on-pending` (default `"false"`) fails the step while a check or status is still pending (#174, PR #210).
+- `examples/deploy-gate.yml`: deploy only after CI finished with no failing and no pending record (#173, PR #210).
+- `docs/COMMIT_CHECKS_JSON.md` documents every field of the CLI `--json` output; a test keeps it in sync with the code (#175, PR #211).
+- Docker: Compose acceptance and failure modes (busy port, no network, stopped daemon) run on a native Ubuntu 24.04 VM in CI on every PR, on `main` and weekly (#181, #182, PR #209).
+- Docker: base images refreshed; the image has no CRITICAL, HIGH or fixable finding; the Trivy scan fails on any fixable HIGH or CRITICAL finding; remaining records are documented (#183, PR #212).
+- Product definition, pricing proposal and launch checklist in `docs/` (PR #208). Dependency updates #205, #206.
+- The commit-checks MCP server reports the package version `0.4.0`.
+
 ## 0.3.0 — 10 December 2026 — truncation warning and CLI help
 
 **Scope:** the `action.yml` GitHub Action and the `nexus-commit-checks` CLI, as in 0.2.0. The self-hosted dashboard and Docker setup are still not part of this release track.

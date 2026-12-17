@@ -8,6 +8,8 @@
 
 **What it is not:** it never writes to GitHub, needs no token or GitHub App install, and reads no private repositories.
 
+**Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT); optional fixed-price review and install services are described in [docs/PRODUCT_DEFINITION.md](docs/PRODUCT_DEFINITION.md).
+
 ### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexus-commit-checks)
 
 Summarize the checks and commit statuses on a commit inside any workflow. The action only sends GET requests to `api.github.com`, needs no `npm install`, and writes a table to the job summary.
@@ -20,7 +22,7 @@ permissions:
 
 steps:
   - id: nexus
-    uses: senanurcetin/nexus-devops-intelligence@v0.2.0
+    uses: senanurcetin/nexus-devops-intelligence@v0.4.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
@@ -71,12 +73,27 @@ npm run dev
 # open http://localhost:3000 and enter owner/repo
 ```
 
+### Quick start (self-hosted Docker)
+
+Requires Docker Engine 28+ (older engines can expose localhost-published ports). No token, no Node.js on the host.
+
+```bash
+git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
+cd nexus-devops-intelligence
+git checkout v0.4.0
+docker compose up -d --build
+docker compose port nexus 3000   # must print 127.0.0.1:3000
+# open http://127.0.0.1:3000 ; stop with: docker compose down
+```
+
+Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned for vulnerabilities ([Docker acceptance](.github/workflows/docker-acceptance.yml), [vulnerability note](docs/IMAGE_VULNERABILITY_NOTE_2026-12-17.md)). Details and limits: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
+
 ### Support
 
 - Questions: [GitHub Discussions](https://github.com/senanurcetin/nexus-devops-intelligence/discussions). Bugs: [open an issue](https://github.com/senanurcetin/nexus-devops-intelligence/issues/new/choose). Full guide: [SUPPORT.md](SUPPORT.md).
 - Direct contact: senanur.cetin.work@gmail.com.
 - Security reports: follow [SECURITY.md](SECURITY.md) — never post tokens or private CI logs in public issues.
-- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Self-hosted Docker candidate (not yet accepted): [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Self-hosted Docker guide: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
 
 ## GitHub integration
 
