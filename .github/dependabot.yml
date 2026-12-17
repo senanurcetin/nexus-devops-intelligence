@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Runtime is Node 22 (Dockerfile, engines >=22.16). Newer @types/node majors
+      # would type-check APIs that do not exist at runtime. Bump this together
+      # with the Node runtime, not on its own.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
