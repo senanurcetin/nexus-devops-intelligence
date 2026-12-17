@@ -25,10 +25,11 @@ steps:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
       fail-on-failure: "true"       # fail the step if a failing record is observed
+      fail-on-pending: "false"      # "true": also fail while a record is still pending
   - run: echo "failing=${{ steps.nexus.outputs.failure-count }} coverage=${{ steps.nexus.outputs.coverage }}"
 ```
 
-Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending.
+Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending, so `fail-on-pending: "true"` would always fail there; use it on another workflow's commit (for example a deploy gate, see [`examples/deploy-gate.yml`](examples/deploy-gate.yml)).
 
 **Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
 

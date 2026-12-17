@@ -26,7 +26,7 @@ test('action.yml points at an existing entry script and declares documented inpu
   const yml = readFileSync(new URL('../action.yml', import.meta.url), 'utf8');
   assert.match(yml, /using: composite/);
   assert.ok(existsSync(new URL('../scripts/action-commit-checks.mjs', import.meta.url)));
-  for (const name of ['repository:', 'sha:', 'token:', 'fail-on-failure:', 'failure-count:']) {
+  for (const name of ['repository:', 'sha:', 'token:', 'fail-on-failure:', 'fail-on-pending:', 'INPUT_FAIL_ON_PENDING', 'failure-count:']) {
     assert.ok(yml.includes(name), 'missing ' + name);
   }
 });
@@ -47,6 +47,23 @@ test('writes outputs and step summary, and fails on observed failures by default
 
 test('fail-on-failure=false keeps the step green', async () => {
   const code = await runAction(env({ INPUT_FAIL_ON_FAILURE: 'false' }), async () => report({ failure: 3 }));
+  assert.equal(code, 0);
+});
+
+test('fail-on-pending=true fails when a record is still pending', async () => {
+  const code = await runAction(env({ INPUT_FAIL_ON_PENDING: 'true' }), async () => report({ pending: 1, success: 2 }));
+  assert.equal(code, 1);
+});
+
+test('fail-on-pending defaults to false and false keeps pending records green', async () => {
+  assert.equal(await runAction(env(), async () => report({ pending: 2 })), 0);
+  assert.equal(await runAction(env({ INPUT_FAIL_ON_PENDING: 'false' }), async () => report({ pending: 2 })), 0);
+  assert.equal(await runAction(env({ INPUT_FAIL_ON_PENDING: ' TRUE ' }), async () => report({ success: 4 })), 0);
+});
+
+test('fail-on-pending does not hide failures when fail-on-failure is off', async () => {
+  const code = await runAction(env({ INPUT_FAIL_ON_FAILURE: 'false', INPUT_FAIL_ON_PENDING: 'true' }),
+    async () => report({ failure: 1 }));
   assert.equal(code, 0);
 });
 
@@ -80,4 +97,16 @@ test('summary warns once when either GitHub source was truncated', () => {
 test('summary omits the truncation warning when neither source was truncated', () => {
   const result = { ...report({}), truncated: { checks: false, commit_statuses: false } };
   assert.doesNotMatch(formatSummary('octo/repo', SHA, result), /Counts may be incomplete/);
+});
+
+test('deploy gate example is least-privilege, waits for pending checks and holds no credentials', () => {
+  const yml = readFileSync(new URL('../examples/deploy-gate.yml', import.meta.url), 'utf8');
+  assert.match(yml, /^permissions:\n {2}contents: read\n {2}checks: read\n {2}statuses: read\n/m);
+  assert.match(yml, /sha: \$\{\{ github\.event\.workflow_run\.head_sha \}\}/);
+  assert.match(yml, /fail-on-pending: "true"/);
+  assert.match(yml, /needs\.gate\.outputs\.failures == '0'/);
+  assert.doesNotMatch(yml, /secrets\.|write-all|: write/);
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  assert.ok(readme.includes('](examples/deploy-gate.yml)'), 'README links the example');
+  assert.match(readme, /fail-on-pending/);
 });
