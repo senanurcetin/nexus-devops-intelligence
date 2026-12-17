@@ -14,7 +14,7 @@ test('JSON schema doc lists every top-level and record field the report emits', 
     ] } },
     statuses: { state: 'verified', data: { sha: SHA, total_count: 1, statuses: [{ context: 'Vercel', state: 'success' }] } },
   });
-  assert.match(doc, new RegExp('`' + report.schema.replace(/[./]/g, '\\$&') + '`'));
+  assert.ok(doc.includes('`' + report.schema + '`'), 'schema id documented');
   const fields = new Set([...Object.keys(report), ...report.items.flatMap(Object.keys)]);
   for (const field of fields) assert.ok(doc.includes('| `' + field + '` |'), 'undocumented field: ' + field);
 });
