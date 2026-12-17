@@ -17,9 +17,9 @@ test('trivy scanner is pinned by digest, never a mutable tag', () => {
   assert.doesNotMatch(workflow, /trivy-action/);
 });
 
-test('scan report is checked by the reviewed verifier and fixable CRITICAL findings fail the job', () => {
+test('scan report is checked by the reviewed verifier and fixable HIGH and CRITICAL findings fail the job', () => {
   assert.match(workflow, /verify-community-vulnerability-report\.mjs/);
-  assert.match(workflow, /--severity CRITICAL --ignore-unfixed --exit-code 1/);
+  assert.match(workflow, /--severity HIGH,CRITICAL --ignore-unfixed --exit-code 1/);
 });
 
 test('acceptance script refuses WSL and non-Ubuntu hosts and reuses the runtime verifier', () => {
