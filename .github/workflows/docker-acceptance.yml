@@ -103,8 +103,8 @@ jobs:
           sarif_file: trivy/report.sarif
           category: trivy-image
 
-      - name: Gate on fixable CRITICAL findings
+      - name: Gate on fixable HIGH and CRITICAL findings
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             -v trivy-cache:/root/.cache "$TRIVY_IMAGE" image --scanners vuln --quiet \
-            --severity CRITICAL --ignore-unfixed --exit-code 1 nexus-devops-community:local
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 nexus-devops-community:local
