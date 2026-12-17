@@ -1,0 +1,154 @@
+name: Release image
+
+# Publishes the Community image for a release tag to GHCR (linux/amd64, linux/arm64) with an SBOM,
+# max-mode build provenance and a GitHub artifact attestation. The image is scanned before push and
+# the pushed digest is pulled anonymously and accepted on native Ubuntu afterwards.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish, for example v0.4.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-image-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  # Trivy 0.76.2 (published 2026-11-05), pinned by image index digest.
+  TRIVY_IMAGE: aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+
+jobs:
+  publish:
+    name: Build, scan, push and attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Tag must be vMAJOR.MINOR.PATCH and match package.json
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad tag: $TAG"; exit 1; }
+          version=$(node -p "require('./package.json').version")
+          [ "v$version" = "$TAG" ] || { echo "package.json $version does not match $TAG"; exit 1; }
+
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build amd64 for scanning
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          pull: true
+          tags: nexus-devops-community:scan
+          cache-to: type=gha,mode=max
+          cache-from: type=gha
+
+      - name: Gate on fixable HIGH and CRITICAL findings
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" \
+            image --scanners vuln --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            nexus-devops-community:scan
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}},value=${{ env.TAG }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ env.TAG }}
+          labels: |
+            org.opencontainers.image.title=NEXUS DevOps Intelligence Community
+            org.opencontainers.image.licenses=MIT
+
+      - id: push
+        name: Build and push linux/amd64 and linux/arm64
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          pull: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          sbom: true
+          provenance: mode=max
+          cache-from: type=gha
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+      - name: Summary
+        run: |
+          {
+            echo "## Published ${IMAGE}:${TAG#v}"
+            echo "- Digest: \`${{ steps.push.outputs.digest }}\`"
+            echo "- Tags: $(echo '${{ steps.meta.outputs.tags }}' | tr '\n' ' ')"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: Pull anonymously and accept on native Ubuntu
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Pull the pushed digest without credentials
+        run: |
+          docker logout ghcr.io || true
+          docker pull "$IMAGE@${{ needs.publish.outputs.digest }}"
+          docker tag "$IMAGE@${{ needs.publish.outputs.digest }}" nexus-devops-community:local
+
+      - name: Verify the attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify "oci://$IMAGE@${{ needs.publish.outputs.digest }}" --repo "${{ github.repository }}"
+
+      - name: Start with Compose (no build) and run the reviewed runtime verifier
+        run: |
+          docker compose up -d --no-build
+          for _ in $(seq 1 60); do
+            s=$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q nexus)" 2>/dev/null || true)
+            [ "$s" = healthy ] && break
+            sleep 2
+          done
+          [ "$s" = healthy ] || { docker compose logs --tail 50; exit 1; }
+          node scripts/verify-community-runtime.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          docker compose down
