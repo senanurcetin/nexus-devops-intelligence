@@ -1,10 +1,12 @@
 # NEXUS Community — localhost-only self-hosted candidate
 
-**Status (2026-10-27):** Docker Desktop/WSL2 Windows image build and localhost runtime were verified on an isolated candidate. Independent native Ubuntu Docker Engine, protected Preview/Production and human accessibility acceptance remain **NOT RUN**. Still DRAFT/NO-GO, not a release. This is not the hosted Cloud/SaaS product.
+**Status (2026-12-17):** Native Ubuntu Docker Engine acceptance runs automatically in the [Docker acceptance workflow](../.github/workflows/docker-acceptance.yml) on a GitHub-hosted Ubuntu 24.04 VM (build, healthcheck, `scripts/verify-community-runtime.mjs`, restart, busy port, no network, stopped daemon) on every PR, on `main` and weekly. Human accessibility review and protected Preview/Production acceptance remain **NOT RUN** (#49). This is the free, localhost-only Community edition, not a hosted Cloud/SaaS product.
+
+Earlier status (2026-10-27): Docker Desktop/WSL2 Windows image build and localhost runtime were verified on an isolated candidate.
 
 ## Exact-image OS/CVE evidence
 
-The Windows Docker candidate's pinned Debian 13 base and current NEXUS runtime both have 23 medium and 8 low OS-package vulnerability records. These 31 records match across the base and application image; a clean Node dependency audit does **not** mean a clean OS vulnerability scan. See the [exact-image CVE evidence and offline review tool](COMMUNITY_CVE_EVIDENCE_2026-10-27.md). Human security disposition and native Ubuntu acceptance remain open.
+Current image scan: no CRITICAL, no HIGH and no fixable finding; 41 Debian base records without an upstream fix are accepted with reasons in [IMAGE_VULNERABILITY_NOTE_2026-12-17.md](IMAGE_VULNERABILITY_NOTE_2026-12-17.md). Earlier Windows-candidate evidence: [COMMUNITY_CVE_EVIDENCE_2026-10-27.md](COMMUNITY_CVE_EVIDENCE_2026-10-27.md).
 
 ## Supported scope and prerequisites
 

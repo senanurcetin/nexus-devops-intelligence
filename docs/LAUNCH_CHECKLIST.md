@@ -7,14 +7,14 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 
 | ID | Item | Issue | State | Evidence |
 | --- | --- | --- | --- | --- |
-| L1 | Product definition and this checklist | - | In review | This PR |
+| L1 | Product definition and this checklist | - | Done | #208 |
 | L2 | Document the CLI JSON output schema | #175 | Open | |
-| L3 | Example workflow that gates a deploy on commit checks | #173 | Open | |
-| L4 | Action input `fail-on-pending` | #174 | Open | |
-| L5 | Docker Compose acceptance on native Ubuntu (GitHub-hosted `ubuntu-24.04` VM with Docker Engine, not WSL or Docker Desktop) | #181 | Open | |
-| L6 | Docker failure modes: port in use, no network, daemon stopped | #182 | Open | |
-| L7 | Image vulnerability scan (Trivy) in CI, inherited Debian CVEs documented | #183 | Open | |
-| L8 | Pending dependency updates merged | #205 #206 | Open | |
+| L3 | Example workflow that gates a deploy on commit checks | #173 | Done | #210 |
+| L4 | Action input `fail-on-pending` | #174 | Done | #210 |
+| L5 | Docker Compose acceptance on native Ubuntu (GitHub-hosted `ubuntu-24.04` VM with Docker Engine, not WSL or Docker Desktop) | #181 | Done | #209, run 50141308302 |
+| L6 | Docker failure modes: port in use, no network, daemon stopped | #182 | Done | #209, run 50141308302 |
+| L7 | Image vulnerability scan (Trivy) in CI, inherited Debian CVEs documented | #183 | Done | #212, [note](IMAGE_VULNERABILITY_NOTE_2026-12-17.md) |
+| L8 | Pending dependency updates merged | #205 #206 | Done | #205, #206 |
 | L9 | README quick start (5 minutes, Docker and Action) and links to pricing and support | - | Open | |
 | L10 | Release v0.4.0: changelog, tag on the exact green SHA, GitHub release notes with evidence links | - | Open | |
 
