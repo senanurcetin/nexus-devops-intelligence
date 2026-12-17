@@ -1,6 +1,6 @@
 # v0.4.0 launch checklist
 
-Status: 17 Dec 2026. Product scope and pricing: [`PRODUCT_DEFINITION.md`](PRODUCT_DEFINITION.md).
+Status: 17 Dec 2026. All engineering items L1-L10 are done; v0.4.0 (free Community edition) is released. Paid tiers wait for O3 and O4. Product scope and pricing: [`PRODUCT_DEFINITION.md`](PRODUCT_DEFINITION.md).
 Rule for every item: one PR, tests and CI green before merge, evidence (PR, run or file) written in the last column.
 
 ## Engineering items (closed by PRs)
@@ -15,8 +15,8 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 | L6 | Docker failure modes: port in use, no network, daemon stopped | #182 | Done | #209, run 50141308302 |
 | L7 | Image vulnerability scan (Trivy) in CI, inherited Debian CVEs documented | #183 | Done | #212, [note](IMAGE_VULNERABILITY_NOTE_2026-12-17.md) |
 | L8 | Pending dependency updates merged | #205 #206 | Done | #205, #206 |
-| L9 | README quick start (5 minutes, Docker and Action) and links to pricing and support | - | Done | v0.4.0 release PR |
-| L10 | Release v0.4.0: changelog, tag on the exact green SHA, GitHub release notes with evidence links | - | Open | |
+| L9 | README quick start (5 minutes, Docker and Action) and links to pricing and support | - | Done | #213 |
+| L10 | Release v0.4.0: changelog, tag on the exact green SHA, GitHub release notes with evidence links | - | Done | [v0.4.0](https://github.com/senanurcetin/nexus-devops-intelligence/releases/tag/v0.4.0) on `37f8b1d` |
 
 ## Owner items (cannot be closed by engineering alone)
 
