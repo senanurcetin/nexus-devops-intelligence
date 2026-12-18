@@ -40,7 +40,10 @@ function outcomeOfCheck(status, conclusion) {
   return 'other';
 }
 
-function inspectionHint(name) {
+const PENDING_HINT = 'Still running or queued; wait for it to finish. No failure is confirmed.';
+
+function inspectionHint(name, outcome) {
+  if (outcome === 'pending') return PENDING_HINT;
   const text = name.toLowerCase();
   if (/install|dependenc|npm ci|pnpm|yarn/.test(text)) return 'Inspect dependency installation and lockfile output in the original job logs.';
   if (/typescript|typecheck|tsc|lint/.test(text)) return 'Inspect the first type or lint error and its file and line in the original job logs.';
@@ -88,7 +91,7 @@ export function buildCommitCheckReport({ repository, sha, checks, statuses, now 
         source_url: url,
         inspection_hint: run.conclusion === 'action_required'
           ? 'This check needs maintainer approval or another manual action; inspect GitHub before rerunning. No test failure is confirmed.'
-          : inspectionHint(name),
+          : inspectionHint(name, outcomeOfCheck(run.status, run.conclusion)),
       });
     }
   }
@@ -113,11 +116,11 @@ export function buildCommitCheckReport({ repository, sha, checks, statuses, now 
       const name = clean(status.context);
       if (!name || contexts.has(name.toLowerCase())) continue;
       contexts.add(name.toLowerCase());
+      const outcome = status.state === 'error' || status.state === 'failure' ? 'failure' : status.state;
       items.push({
-        kind: 'commit_status', provider: providerOf(name), name,
-        outcome: status.state === 'error' || status.state === 'failure' ? 'failure' : status.state,
+        kind: 'commit_status', provider: providerOf(name), name, outcome,
         reported_status: status.state, reported_conclusion: null, source_url: url,
-        inspection_hint: inspectionHint(name),
+        inspection_hint: inspectionHint(name, outcome),
       });
     }
   }

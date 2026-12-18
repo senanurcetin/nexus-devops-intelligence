@@ -145,7 +145,7 @@ export function compareReports(previous, current) {
  * @param {{ evidence: any, service?: string, now: Date, tool: { version: string, sha: string }, previous?: any,
  *   workflowObservations?: any }} input
  */
-export function buildReviewReport({ evidence, service = 'snapshot', now, tool, previous = null }) {
+export function buildReviewReport({ evidence, service = 'snapshot', now, tool, previous = null, sample = false }) {
   if (!SERVICES[service]) throw new Error('service must be snapshot or review-pack');
   const repository = evidence.repository;
   parsePublicRepository(repository);
@@ -172,11 +172,12 @@ export function buildReviewReport({ evidence, service = 'snapshot', now, tool, p
   const report = {
     schema: REVIEW_REPORT_SCHEMA,
     generated_at_utc: now.toISOString(),
+    sample: Boolean(sample),
     engagement: {
       repository,
       repository_url: 'https://github.com/' + repository,
       service: SERVICES[service],
-      requested_by: '',
+      requested_by: sample ? 'Sample (no customer)' : '',
       reviewed_by: '',
       tool: 'NEXUS DevOps Intelligence ' + cleanText(tool.version, 40) + ' (' + cleanText(tool.sha, 40) + ')',
       produced_by: 'npm run review:report -- ' + repository,
@@ -240,6 +241,9 @@ export function renderReportMarkdown(r) {
   const out = [];
   const e = r.engagement;
   out.push(`# Repository CI/PR evidence report: ${mdEscape(e.repository)}`, '');
+  if (r.sample) {
+    out.push('> SAMPLE REPORT. Produced on the maintainer\'s own public repository to show the format.', '> Not a customer deliverable; section 7 is intentionally left unsigned.', '');
+  }
   out.push(`Schema \`${r.schema}\`. Generated ${r.generated_at_utc}. Not a security audit. Unsigned until section 7 is signed.`, '');
   out.push('## 1. Engagement record', '', '| Field | Value |', '| --- | --- |');
   out.push(`| Repository reviewed | ${mdLink(e.repository, safeGithubUrl(e.repository_url))} |`);
@@ -316,15 +320,24 @@ export function renderObservationsMarkdown(obs) {
 
 const htmlEscape = text => String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
-/** Minimal Markdown-to-HTML for the report's own, already escaped Markdown. Local, print-ready, no scripts. */
+/** Print-ready HTML for a report. */
 export function renderReportHtml(r) {
-  const md = renderReportMarkdown(r).split('\n');
+  return markdownToPrintHtml('CI/PR evidence report: ' + r.engagement.repository, renderReportMarkdown(r));
+}
+
+/**
+ * Minimal Markdown-to-HTML for the report's own, already escaped Markdown.
+ * Local, print-ready, no scripts; links are kept only for https://github.com.
+ */
+export function markdownToPrintHtml(title, markdown) {
+  const md = markdown.split('\n');
   const body = [];
   let table = null;
   let list = false;
   const inline = text => htmlEscape(text.replace(/\\([\\`*_[\]<>|#])/g, (_, ch) => '\u0000' + ch.charCodeAt(0) + '\u0001'))
     .replace(/\[([^\]]*)\]\((https:\/\/github\.com\/[^)\s]*)\)/g, (_, label, url) => `<a href="${url}">${label}</a>`)
     .replace(/`([^`]*)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\u0000(\d+)\u0001/g, (_, code) => htmlEscape(String.fromCharCode(Number(code))));
   const flushTable = () => {
     if (!table) return;
@@ -341,6 +354,7 @@ export function renderReportHtml(r) {
     if (list) { body.push('</ul>'); list = false; }
     const h = /^(#{1,3}) (.*)$/.exec(line);
     if (h) body.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`);
+    else if (line.startsWith('> ')) body.push(`<p class="banner">${inline(line.slice(2))}</p>`);
     else if (line.trim()) body.push(`<p>${inline(line)}</p>`);
   }
   flushTable();
@@ -350,7 +364,7 @@ export function renderReportHtml(r) {
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>${htmlEscape('CI/PR evidence report: ' + r.engagement.repository)}</title>
+<title>${htmlEscape(title)}</title>
 <style>
   body { font: 11pt/1.5 system-ui, sans-serif; color: #111; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
   h1 { font-size: 1.5rem; border-bottom: 2px solid #1f6feb; padding-bottom: .3rem; }
@@ -360,6 +374,7 @@ export function renderReportHtml(r) {
   th, td { border: 1px solid #c8d1dc; padding: .3rem .45rem; text-align: left; vertical-align: top; }
   th { background: #eef3fa; }
   code { font-size: 9pt; }
+  .banner { margin: .2rem 0; padding: .35rem .6rem; background: #fff4e5; border-left: 4px solid #d97706; font-weight: 600; }
   a { color: #0b57d0; word-break: break-all; }
   @page { size: A4; margin: 16mm; }
   @media print { body { margin: 0; max-width: none; } h2 { break-after: avoid; } tr { break-inside: avoid; } }

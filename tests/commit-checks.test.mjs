@@ -249,3 +249,19 @@ test('commit status pagination truncation reflects reported count, not just page
   });
   assert.equal(more.truncated.commit_statuses, true);
 });
+
+test('a pending check gets a wait hint, never failure advice', async () => {
+  const { collectCommitChecks } = await import('../src/lib/nexus-commit-checks.mjs');
+  const sha = 'c'.repeat(40); // local shadow
+  const fetcher = async url => url.includes('/check-runs?')
+    ? json({ total_count: 2, check_runs: [
+      { id: 1, head_sha: sha, name: 'Typecheck', status: 'in_progress', conclusion: null, html_url: 'https://github.com/o/r/runs/1', app: { slug: 'github-actions' } },
+      { id: 2, head_sha: sha, name: 'Typecheck again', status: 'completed', conclusion: 'failure', html_url: 'https://github.com/o/r/runs/2', app: { slug: 'github-actions' } },
+    ] })
+    : json({ sha, total_count: 1, state: 'pending', statuses: [{ context: 'lint', state: 'pending', target_url: 'https://github.com/o/r' }] });
+  const result = await collectCommitChecks({ repository: 'o/r', sha, fetcher, token: null, allowToken: false });
+  const byName = Object.fromEntries(result.items.map(i => [i.name, i]));
+  assert.match(byName.Typecheck.inspection_hint, /^Still running/);
+  assert.match(byName.lint.inspection_hint, /^Still running/);
+  assert.match(byName['Typecheck again'].inspection_hint, /type or lint error/);
+});
