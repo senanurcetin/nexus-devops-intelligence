@@ -1,14 +1,15 @@
-name: Remove stale GHCR latest tag
+name: Remove stale GHCR tag
 
-# One-off maintenance, manual only. Deletes the container package version
-# whose ONLY tag is `latest` (release images no longer get that tag).
-# Refuses when the version also carries any other tag, so no released
-# version tag can be removed by this workflow.
+# Manual maintenance only. Deletes one container package version whose ONLY
+# tag is the given tag, and only for two kinds of tag:
+#   - `latest` (release images no longer get it), or
+#   - `sha256-<digest>`, an attestation whose image digest no longer exists.
+# Released version tags can never be removed by this workflow.
 on:
   workflow_dispatch:
     inputs:
-      digest:
-        description: Digest of the version to delete (sha256:...)
+      tag:
+        description: Tag to remove (latest or sha256-<64 hex> of a deleted image)
         required: true
 
 permissions:
@@ -20,20 +21,31 @@ jobs:
     permissions:
       packages: write
     steps:
-      - name: Delete version tagged only latest
+      - name: Delete the version tagged only with this tag
         env:
           GH_TOKEN: ${{ github.token }}
-          DIGEST: ${{ inputs.digest }}
+          TAG: ${{ inputs.tag }}
           OWNER: ${{ github.repository_owner }}
           PACKAGE: ${{ github.event.repository.name }}
         run: |
           set -euo pipefail
-          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "bad digest"; exit 1; }
+          image="$OWNER/$PACKAGE"
+          if [[ "$TAG" == "latest" ]]; then
+            :
+          elif [[ "$TAG" =~ ^sha256-([0-9a-f]{64})$ ]]; then
+            digest="sha256:${BASH_REMATCH[1]}"
+            token=$(curl -fsS "https://ghcr.io/token?scope=repository:$image:pull" | jq -r .token)
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -I -H "Authorization: Bearer $token" \
+              -H 'Accept: application/vnd.oci.image.index.v1+json,application/vnd.oci.image.manifest.v1+json' \
+              "https://ghcr.io/v2/$image/manifests/$digest")
+            [ "$code" = "404" ] || { echo "refusing: image $digest still exists (HTTP $code)"; exit 1; }
+          else
+            echo "refusing: tag must be latest or sha256-<64 hex>"; exit 1
+          fi
           base="/users/$OWNER/packages/container/$PACKAGE/versions"
-          row=$(gh api --paginate "$base" --jq ".[] | select(.name == \"$DIGEST\") | [.id, (.metadata.container.tags | join(\",\"))] | @tsv")
-          [ -n "$row" ] || { echo "no version with $DIGEST"; exit 1; }
-          id=$(cut -f1 <<<"$row"); tags=$(cut -f2 <<<"$row")
-          echo "version $id tags: $tags"
-          [ "$tags" = "latest" ] || { echo "refusing: tags are '$tags', expected only 'latest'"; exit 1; }
+          row=$(gh api --paginate "$base" --jq ".[] | select(.metadata.container.tags == [\"$TAG\"]) | [.id, .name] | @tsv")
+          [ -n "$row" ] || { echo "no version tagged only '$TAG'"; exit 1; }
+          [ "$(wc -l <<<"$row")" = "1" ] || { echo "refusing: more than one match"; exit 1; }
+          id=$(cut -f1 <<<"$row"); name=$(cut -f2 <<<"$row")
           gh api -X DELETE "$base/$id"
-          echo "deleted version $id ($DIGEST)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "deleted version $id ($name), tag $TAG" | tee -a "$GITHUB_STEP_SUMMARY"
