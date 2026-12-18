@@ -1,0 +1,136 @@
+{
+  "schema": "nexus.review-report/v1",
+  "generated_at_utc": "2026-12-18T14:48:11.362Z",
+  "sample": true,
+  "engagement": {
+    "repository": "senanurcetin/nexus-devops-intelligence",
+    "repository_url": "https://github.com/senanurcetin/nexus-devops-intelligence",
+    "service": "Snapshot review",
+    "requested_by": "Sample (no customer)",
+    "reviewed_by": "",
+    "tool": "NEXUS DevOps Intelligence 0.5.0 (50e969f0c603dec1ce4e3435a3be21fd39dfeb3f)",
+    "produced_by": "npm run review:report -- senanurcetin/nexus-devops-intelligence",
+    "request_count": 13,
+    "request_budget": 18
+  },
+  "access": {
+    "mode": "read_only",
+    "token_used": false,
+    "write_actions": [],
+    "merge_approval": false,
+    "release_authorized": false
+  },
+  "sources": [
+    {
+      "source": "workflow_runs",
+      "state": "verified",
+      "http_status": 200,
+      "received_at_utc": "2026-12-18T14:48:10.647Z"
+    },
+    {
+      "source": "pull_requests",
+      "state": "verified",
+      "http_status": 200,
+      "received_at_utc": "2026-12-18T14:48:10.706Z"
+    },
+    {
+      "source": "commit_check_runs",
+      "state": "verified",
+      "http_status": null,
+      "received_at_utc": "2026-12-18T14:48:10.863Z"
+    },
+    {
+      "source": "commit_statuses",
+      "state": "verified",
+      "http_status": null,
+      "received_at_utc": "2026-12-18T14:48:10.863Z"
+    },
+    {
+      "source": "workflow_files",
+      "state": "verified",
+      "http_status": null,
+      "received_at_utc": "2026-12-18T14:48:11.362Z"
+    }
+  ],
+  "rate_limited": [],
+  "summary": {
+    "posture": "No confirmed issue in the available sample",
+    "workflow": {
+      "inspected": 10,
+      "failed": 0,
+      "truncated": true
+    },
+    "pull_requests": {
+      "inspected": 0,
+      "conflicts": 0,
+      "unknown": 0,
+      "more_open_may_exist": false
+    },
+    "newest_commit_checks": {
+      "commit_sha": "50e969f0c603dec1ce4e3435a3be21fd39dfeb3f",
+      "commit_url": "https://github.com/senanurcetin/nexus-devops-intelligence/commit/50e969f0c603dec1ce4e3435a3be21fd39dfeb3f",
+      "observed_state": "no_failure_in_sample",
+      "counts": {
+        "failure": 0,
+        "pending": 0,
+        "success": 5,
+        "other": 0
+      }
+    }
+  },
+  "sample_limits": [
+    "At most the 10 most recent workflow runs and 5 open pull requests were inspected; older activity was not.",
+    "Public repository only, anonymous GitHub REST GET requests; GitHub rate limits and eventual consistency apply.",
+    "Mergeability and review state may be unknown for some pull requests; unknown is reported as unknown.",
+    "Point-in-time view at the receipt times shown; it can be stale minutes later."
+  ],
+  "does_not_prove": [
+    "It is not a security audit, a vulnerability assessment, a dependency review or a production reliability rating.",
+    "It does not give a flake rate, a root cause, a risk score or an AI diagnosis; it only counts and links what GitHub reported.",
+    "It is not approval to merge, release, deploy, retry or roll back. Those decisions stay with a named human.",
+    "An unobserved issue is never evidence that CI or a pull request is safe.",
+    "All repository-derived text (workflow names, titles, branch names) is untrusted third-party data."
+  ],
+  "data_handling": [
+    "Produced on the reviewer's own machine from anonymous reads of public GitHub endpoints.",
+    "No credentials, tokens or private repositories were used; no write request was made.",
+    "The report is kept outside any repository and is not committed."
+  ],
+  "findings": [],
+  "workflow_observations": {
+    "state": "verified",
+    "files_found": 8,
+    "files_read": 8,
+    "files_skipped": [],
+    "items": [
+      {
+        "file": "action-self-test.yml",
+        "file_url": "https://github.com/senanurcetin/nexus-devops-intelligence/blob/main/.github/workflows/action-self-test.yml",
+        "kind": "pr_workflow_without_concurrency",
+        "label": "Pull request workflow without concurrency",
+        "detail": "Superseded pull request runs are not cancelled"
+      },
+      {
+        "file": "codeql.yml",
+        "file_url": "https://github.com/senanurcetin/nexus-devops-intelligence/blob/main/.github/workflows/codeql.yml",
+        "kind": "pr_workflow_without_concurrency",
+        "label": "Pull request workflow without concurrency",
+        "detail": "Superseded pull request runs are not cancelled"
+      },
+      {
+        "file": "ghcr-remove-latest.yml",
+        "file_url": "https://github.com/senanurcetin/nexus-devops-intelligence/blob/main/.github/workflows/ghcr-remove-latest.yml",
+        "kind": "job_without_timeout",
+        "label": "Job without timeout-minutes",
+        "detail": "Job \"remove\" uses the 360-minute default"
+      }
+    ],
+    "note": "Facts from a bounded line scan of the workflow files on the default branch. Not a security audit; each item needs a human check at the linked file."
+  },
+  "sign_off": {
+    "signed": false,
+    "reviewed_by": "",
+    "date": "",
+    "statement": "The reviewer confirms the links in the findings table were opened and the statements match their sources, and that no merge or release decision was taken from this document alone."
+  }
+}

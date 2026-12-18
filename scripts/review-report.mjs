@@ -11,12 +11,13 @@ import {
 } from '../src/lib/nexus-review-report.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const usage = 'Usage: npm run review:report -- owner/name [--out <dir>] [--rerun-of <report.json>] [--service snapshot|review-pack]\n';
+const usage = 'Usage: npm run review:report -- owner/name [--out <dir>] [--rerun-of <report.json>] [--service snapshot|review-pack] [--sample]\n';
 
 function parseArgs(argv) {
-  const opts = { repository: null, out: null, rerunOf: null, service: 'snapshot' };
+  const opts = { repository: null, out: null, rerunOf: null, service: 'snapshot', sample: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    if (a === '--sample') { opts.sample = true; continue; }
     if (a === '--out' || a === '--rerun-of' || a === '--service') {
       const v = argv[++i];
       if (!v) throw new Error(a + ' needs a value');
@@ -48,7 +49,7 @@ if (opts) {
   try {
     const previous = opts.rerunOf ? JSON.parse(readFileSync(resolve(opts.rerunOf), 'utf8')) : null;
     const evidence = await collectReviewEvidence({ repository: opts.repository });
-    const report = buildReviewReport({ evidence, service: opts.service, now: new Date(), tool: toolInfo(), previous });
+    const report = buildReviewReport({ evidence, service: opts.service, now: new Date(), tool: toolInfo(), previous, sample: opts.sample });
     const stamp = report.generated_at_utc.replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
     const dir = resolve(opts.out ?? join(root, 'engagements', opts.repository.replace('/', '__') + '-' + stamp));
     const files = {

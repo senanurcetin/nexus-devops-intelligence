@@ -14,7 +14,7 @@ USD 300. Sales channel, delivery days, refund rule, terms and tax setup are **pr
 | E2 | Each service has a written scope: inputs, deliverable, delivery target (calendar days, proposal), exclusions, re-run rule, acceptance | Done | `docs/services/SERVICES.md` (M2 PR) |
 | E3 | One command produces a customer report from a public repository, deterministic and tested offline | Done | `npm run review:report`, `tests/review-report.test.mjs` (golden md/json, rate-limit, token checks). Live run on `senanurcetin/nexus-devops-intelligence`, 18 Dec 2026: 5 GitHub requests (budget 9), all 4 sources verified, exit 0 |
 | E4 | The report includes read-only workflow-file observations, labelled not an audit | Done | `src/lib/nexus-workflow-hygiene.mjs`, `tests/workflow-hygiene.test.mjs`. Live run on `senanurcetin/nexus-devops-intelligence`, 18 Dec 2026 14:38 UTC: 13 GitHub requests (budget 18, anonymous quota 55 to 42), 8 workflow files read, 3 observations, each checked against the file |
-| E5 | Sample report from Sena's own public repository, gallery images and a PDF | Open | M5 |
+| E5 | Sample report from Sena's own public repository, gallery images and a PDF | Done | [`docs/samples/`](samples/README.md): Markdown, JSON, 3-page PDF and 4 gallery PNGs (2400 x 1800), labelled SAMPLE and unsigned. Made 18 Dec 2026 with 13 + 2 anonymous GETs; all 5 report links returned HTTP 200 |
 | E6 | Intake questions, delivery runbook with measured time per service, handover message drafts | Open | M6 |
 | E7 | Service terms, data-handling note and refund proposal as marked DRAFTS | Open | M7 |
 | E8 | Ready-to-paste marketplace listing kit | Open | M8 |

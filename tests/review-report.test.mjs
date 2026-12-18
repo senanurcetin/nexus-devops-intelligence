@@ -145,3 +145,14 @@ test('--rerun-of adds a changed-since-first-run section', async () => {
   assert.match(renderReportMarkdown(report), /## Changed since first run/);
   assert.throws(() => compareReports({ schema: 'other' }, report), /--rerun-of/);
 });
+
+test('--sample marks the report as a sample and keeps it unsigned', async () => {
+  const { fetcher } = fixtureFetcher();
+  const evidence = await collectReviewEvidence({ repository: repo, fetcher, clock: clock() });
+  const report = buildReviewReport({ evidence, now: new Date(T0 + 30_000), tool, sample: true });
+  assert.equal(report.sample, true);
+  assert.equal(report.sign_off.signed, false);
+  const md = renderReportMarkdown(report);
+  assert.match(md, /^> SAMPLE REPORT\./m);
+  assert.match(renderReportHtml(report), /<p class="banner">SAMPLE REPORT\./);
+});
