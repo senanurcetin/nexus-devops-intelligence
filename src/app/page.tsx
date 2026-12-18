@@ -1,7 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
+import type { SignalBar, SignalTone } from '@/components/nexus-signal-scene';
 import {
   Activity, AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2,
   Check, Copy, Download, GitBranch, GitPullRequest, RefreshCw, ShieldCheck, TriangleAlert,
@@ -39,6 +41,15 @@ const attentionMeta: Record<PullAttention, { label: string; className: string }>
   clear: { label: 'Clean (reported)', className: 'bg-emerald-400/15 text-emerald-300' },
   unknown: { label: 'Not verified', className: 'bg-slate-600/30 text-slate-300' },
 };
+
+// Client-only WebGL scene; the placeholder keeps the hero height stable.
+const NexusSignalScene = dynamic(() => import('@/components/nexus-signal-scene'), {
+  ssr: false,
+  loading: () => <div className="nexus-devops-signal-scene nexus-devops-signal-loading" aria-hidden="true" />,
+});
+
+const workflowTone: Record<string, SignalTone> = { success: 'good', failed: 'bad', pending: 'wait', other: 'neutral' };
+const pullTone: Record<string, SignalTone> = { clean: 'good', conflict: 'bad', restrictions: 'wait', unverified: 'neutral', draft: 'neutral' };
 
 function Card({ index, label, value, detail, tone = 'default' }: {
   index: number; label: string; value: string | number; detail: string; tone?: 'default' | 'warning';
@@ -578,6 +589,21 @@ export default function NexusDeveloperPreview() {
     }
   }
 
+  const actionsSample = actions.data;
+  const pullsSample = pulls.data;
+  const signalWorkflow = useMemo<SignalBar[]>(() => workflowOutcomes.map(outcome => ({
+    key: 'run-' + outcome.key, label: outcome.label, tone: workflowTone[outcome.key],
+    count: actionsSample ? workflowOutcomeCount(actionsSample, outcome.key) : 0,
+  })), [actionsSample]);
+  const signalPulls = useMemo<SignalBar[]>(() => pullBuckets.map(bucket => ({
+    key: 'pr-' + bucket.key, label: bucket.label, tone: pullTone[bucket.key],
+    count: pullsSample ? pullBucketCount(pullsSample, bucket.key) : 0,
+  })), [pullsSample]);
+  const signalSummary = '3D overview of the loaded samples. Workflow runs: '
+    + (actionsSample ? signalWorkflow.map(b => b.label + ' ' + b.count).join(', ') : 'not loaded')
+    + '. Open pull requests: '
+    + (pullsSample ? signalPulls.map(b => b.label + ' ' + b.count).join(', ') : 'not loaded') + '.';
+
   return (
     <main className="nexus-devops min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
@@ -615,6 +641,8 @@ export default function NexusDeveloperPreview() {
               <span>No account access required</span>
             </div>
           </div>
+          <div className="grid gap-4">
+          <NexusSignalScene workflow={signalWorkflow} pulls={signalPulls} summary={signalSummary} />
           <div className="nexus-devops-evidence-note rounded-2xl border border-slate-800 bg-slate-900/75 p-5 text-sm leading-6 text-slate-400">
             <div className="nexus-devops-note-title mb-2 flex items-center gap-2 font-semibold text-slate-200">
               <GitBranch className="h-4 w-4 text-[#4ea8ff]" /> Source coverage
@@ -700,6 +728,7 @@ export default function NexusDeveloperPreview() {
                   value={diagnosticsCopyFallback} />
               )}
             </details>
+          </div>
           </div>
         </div>
 

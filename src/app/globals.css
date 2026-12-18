@@ -1167,3 +1167,37 @@ body { background: #071829; color: #eff5ff; }
 @media (max-width: 360px) {
   .nexus-devops-receipts { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 3D signal scene (three.js / react-three-fiber), decorative twin of the sample tables. */
+.nexus-devops-signal-scene {
+  position: relative;
+  margin: 0;
+  height: 15rem;
+  overflow: hidden;
+  border: 1px solid rgb(78 168 255 / 0.22);
+  border-radius: 1rem;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(78 168 255 / 0.16), transparent 60%),
+    linear-gradient(180deg, #08111f 0%, #050b14 100%);
+}
+.nexus-devops-signal-canvas { position: absolute; inset: 0; }
+.nexus-devops-signal-fallback,
+.nexus-devops-signal-loading {
+  background:
+    repeating-linear-gradient(90deg, rgb(78 168 255 / 0.06) 0 1px, transparent 1px 2rem),
+    linear-gradient(180deg, #08111f 0%, #050b14 100%);
+}
+.nexus-devops-signal-fallback { position: absolute; inset: 0; }
+.nexus-devops-signal-caption {
+  position: absolute;
+  left: 0.875rem;
+  bottom: 0.625rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fc7ff;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .nexus-devops-signal-scene { height: 11rem; }
+}
