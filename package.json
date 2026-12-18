@@ -33,7 +33,8 @@
     "jarvis:verify": "node scripts/verify-jarvis-mcp.mjs",
     "jarvis:commit-checks": "node scripts/jarvis-commit-checks.mjs",
     "jarvis:commit-checks:mcp": "node scripts/jarvis-commit-checks-mcp.mjs",
-    "commit-checks": "node scripts/jarvis-commit-checks.mjs"
+    "commit-checks": "node scripts/jarvis-commit-checks.mjs",
+    "review:report": "node --import tsx scripts/review-report.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

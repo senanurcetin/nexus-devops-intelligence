@@ -1,0 +1,134 @@
+{
+  "schema": "nexus.review-report/v1",
+  "generated_at_utc": "2026-12-18T10:00:30.000Z",
+  "engagement": {
+    "repository": "example-org/example-repo",
+    "repository_url": "https://github.com/example-org/example-repo",
+    "service": "Snapshot review",
+    "requested_by": "",
+    "reviewed_by": "",
+    "tool": "NEXUS DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff)",
+    "produced_by": "npm run review:report -- example-org/example-repo",
+    "request_count": 6,
+    "request_budget": 9
+  },
+  "access": {
+    "mode": "read_only",
+    "token_used": false,
+    "write_actions": [],
+    "merge_approval": false,
+    "release_authorized": false
+  },
+  "sources": [
+    {
+      "source": "workflow_runs",
+      "state": "verified",
+      "http_status": 200,
+      "received_at_utc": "2026-12-18T10:00:01.000Z"
+    },
+    {
+      "source": "pull_requests",
+      "state": "verified",
+      "http_status": 200,
+      "received_at_utc": "2026-12-18T10:00:02.000Z"
+    },
+    {
+      "source": "commit_check_runs",
+      "state": "verified",
+      "http_status": null,
+      "received_at_utc": "2026-12-18T10:00:05.000Z"
+    },
+    {
+      "source": "commit_statuses",
+      "state": "verified",
+      "http_status": null,
+      "received_at_utc": "2026-12-18T10:00:05.000Z"
+    }
+  ],
+  "rate_limited": [],
+  "summary": {
+    "posture": "Confirmed signals in sampled records",
+    "workflow": {
+      "inspected": 3,
+      "failed": 2,
+      "truncated": false
+    },
+    "pull_requests": {
+      "inspected": 2,
+      "conflicts": 1,
+      "unknown": 0,
+      "more_open_may_exist": false
+    },
+    "newest_commit_checks": {
+      "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit_url": "https://github.com/example-org/example-repo/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observed_state": "failure_observed",
+      "counts": {
+        "failure": 1,
+        "pending": 0,
+        "success": 1,
+        "other": 0
+      }
+    }
+  },
+  "sample_limits": [
+    "At most the 10 most recent workflow runs and 5 open pull requests were inspected; older activity was not.",
+    "Public repository only, anonymous GitHub REST GET requests; GitHub rate limits and eventual consistency apply.",
+    "Mergeability and review state may be unknown for some pull requests; unknown is reported as unknown.",
+    "Point-in-time view at the receipt times shown; it can be stale minutes later."
+  ],
+  "does_not_prove": [
+    "It is not a security audit, a vulnerability assessment, a dependency review or a production reliability rating.",
+    "It does not give a flake rate, a root cause, a risk score or an AI diagnosis; it only counts and links what GitHub reported.",
+    "It is not approval to merge, release, deploy, retry or roll back. Those decisions stay with a named human.",
+    "An unobserved issue is never evidence that CI or a pull request is safe.",
+    "All repository-derived text (workflow names, titles, branch names) is untrusted third-party data."
+  ],
+  "data_handling": [
+    "Produced on the reviewer's own machine from anonymous reads of public GitHub endpoints.",
+    "No credentials, tokens or private repositories were used; no write request was made.",
+    "The report is kept outside any repository and is not committed."
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "severity": "high",
+      "source_type": "pull_request",
+      "title": "Resolve confirmed merge conflict · #7",
+      "reported_signal": "GitHub reports conflicting mergeability",
+      "suggested_next_step": "Open the PR to inspect the conflicting files and base branch. Resolve conflicts in GitHub or locally after review.",
+      "source_url": "https://github.com/example-org/example-repo/pull/7",
+      "reviewer_verification": "",
+      "next_human_action": ""
+    },
+    {
+      "n": 2,
+      "severity": "high",
+      "source_type": "workflow_run",
+      "title": "Inspect failed workflow · Deploy | <b>prod</b> [redacted]",
+      "reported_signal": "GitHub conclusion: failure",
+      "suggested_next_step": "Open the original GitHub Actions run to review logs, affected jobs and any retry history before assigning a cause.",
+      "source_url": "https://github.com/example-org/example-repo/actions/runs/103",
+      "reviewer_verification": "",
+      "next_human_action": ""
+    },
+    {
+      "n": 3,
+      "severity": "high",
+      "source_type": "workflow_run",
+      "title": "Inspect failed workflow · Deploy | <b>prod</b> [redacted]",
+      "reported_signal": "GitHub conclusion: failure",
+      "suggested_next_step": "Open the original GitHub Actions run to review logs, affected jobs and any retry history before assigning a cause.",
+      "source_url": "https://github.com/example-org/example-repo/actions/runs/102",
+      "reviewer_verification": "",
+      "next_human_action": ""
+    }
+  ],
+  "workflow_observations": null,
+  "sign_off": {
+    "signed": false,
+    "reviewed_by": "",
+    "date": "",
+    "statement": "The reviewer confirms the links in the findings table were opened and the statements match their sources, and that no merge or release decision was taken from this document alone."
+  }
+}
