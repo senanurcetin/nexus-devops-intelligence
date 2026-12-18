@@ -23,7 +23,7 @@ jobs:
       failures: ${{ steps.checks.outputs.failure-count }}
     steps:
       - id: checks
-        uses: senanurcetin/nexus-devops-intelligence@v0.4.0
+        uses: senanurcetin/nexus-devops-intelligence@v0.5.0
         with:
           # The commit CI ran on, not this workflow's own commit, so this run is not counted as pending.
           sha: ${{ github.event.workflow_run.head_sha }}
