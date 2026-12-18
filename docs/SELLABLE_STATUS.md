@@ -10,7 +10,7 @@ USD 300. Sales channel, delivery days, refund rule, terms and tax setup are **pr
 
 | # | Item | Status | Evidence |
 | --- | --- | --- | --- |
-| E1 | All docs, README and tests show exactly the three approved prices; nothing else claims to be decided | Open | M1 |
+| E1 | All docs, README and tests show exactly the three approved prices; nothing else claims to be decided | Done | PR #226: `docs/pricing.json`, `tests/pricing-guard.test.mjs` |
 | E2 | Each service has a written scope: inputs, deliverable, delivery target (calendar days, proposal), exclusions, re-run rule, acceptance | Open | M2 |
 | E3 | One command produces a customer report from a public repository, deterministic and tested offline | Open | M3 |
 | E4 | The report includes read-only workflow-file observations, labelled not an audit | Open | M4 |
