@@ -1,0 +1,39 @@
+name: Remove stale GHCR latest tag
+
+# One-off maintenance, manual only. Deletes the container package version
+# whose ONLY tag is `latest` (release images no longer get that tag).
+# Refuses when the version also carries any other tag, so no released
+# version tag can be removed by this workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Digest of the version to delete (sha256:...)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  remove:
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    steps:
+      - name: Delete version tagged only latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ inputs.digest }}
+          OWNER: ${{ github.repository_owner }}
+          PACKAGE: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "bad digest"; exit 1; }
+          base="/users/$OWNER/packages/container/$PACKAGE/versions"
+          row=$(gh api --paginate "$base" --jq ".[] | select(.name == \"$DIGEST\") | [.id, (.metadata.container.tags | join(\",\"))] | @tsv")
+          [ -n "$row" ] || { echo "no version with $DIGEST"; exit 1; }
+          id=$(cut -f1 <<<"$row"); tags=$(cut -f2 <<<"$row")
+          echo "version $id tags: $tags"
+          [ "$tags" = "latest" ] || { echo "refusing: tags are '$tags', expected only 'latest'"; exit 1; }
+          gh api -X DELETE "$base/$id"
+          echo "deleted version $id ($DIGEST)" | tee -a "$GITHUB_STEP_SUMMARY"
