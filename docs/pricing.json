@@ -1,0 +1,27 @@
+{
+  "schema": "nexus.devops.pricing/v1",
+  "currency": "USD",
+  "status": "owner-approved 2026-12-18",
+  "note": "Only the three fixed prices are approved. Sales channel, delivery days, refund rule, service terms and tax setup are proposals waiting for Sena.",
+  "services": [
+    {
+      "id": "snapshot",
+      "name": "Snapshot review",
+      "price": 150,
+      "scope": "One public repository, CI/PR evidence report, human-checked findings table (up to 5 items)"
+    },
+    {
+      "id": "review-pack",
+      "name": "Review Pack",
+      "price": 450,
+      "scope": "Up to 3 public repositories, a report for each, one re-run within 7 days"
+    },
+    {
+      "id": "assisted-install",
+      "name": "Assisted self-hosted install",
+      "price": 300,
+      "scope": "Docker install on the customer's own Ubuntu host, deploy-gate workflow wired to one repository, handover notes"
+    }
+  ],
+  "proposals_waiting_for_owner": ["sales channel", "delivery days", "refund rule", "service terms", "tax setup"]
+}

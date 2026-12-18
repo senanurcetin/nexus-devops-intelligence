@@ -1,6 +1,6 @@
 # NEXUS DevOps Intelligence - product definition
 
-Status: 17 Dec 2026. Version under definition: 0.4.0. Launch tracking: [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md).
+Status: 18 Dec 2026. Current release: 0.5.0. Prices: owner-approved 18 Dec 2026 ([`pricing.json`](pricing.json)); every other commercial item is a proposal waiting for Sena. Launch tracking: [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md).
 
 ## One sentence
 
@@ -46,9 +46,13 @@ Open core with paid services. The software stays MIT; money comes from work arou
 | Tier | Price | What the buyer gets | State |
 | --- | --- | --- | --- |
 | Community | Free, MIT | Everything in this repository: web explorer, Docker, CLI, Action, MCP | Live |
-| Starter review | USD 120 fixed | One public repository, CI/PR evidence report, findings table (up to 5 items), 3 days | Decided 18 Dec 2026, sold on Upwork |
-| Standard review | USD 300 fixed | Up to 3 public repositories, report each, one re-run within 7 days, 5 days | Decided 18 Dec 2026, sold on Upwork |
-| Advanced review | USD 450 fixed | One repository, report plus a deploy gate workflow added by pull request, 7 days | Decided 18 Dec 2026, sold on Upwork |
+| Snapshot review | USD 150 fixed | One public repository, CI/PR evidence report, human-checked findings table (up to 5 items) | Price owner-approved 18 Dec 2026 |
+| Review Pack | USD 450 fixed | Up to 3 public repositories, a report for each, one re-run within 7 days | Price owner-approved 18 Dec 2026 |
+| Assisted self-hosted install | USD 300 fixed | Docker install on the customer's own Ubuntu host, deploy-gate workflow wired to one repository, handover notes | Price owner-approved 18 Dec 2026 |
+
+Delivery targets, sales channel, refund rule and terms are **proposals, waiting for Sena** (see
+[`COMMERCIAL_DECISIONS_2026-12-18.md`](COMMERCIAL_DECISIONS_2026-12-18.md)). The prices above are the single source in
+[`pricing.json`](pricing.json); a test fails if a Markdown file states any other service price.
 
 Why this model: a hosted multi-tenant SaaS is not allowed on Vercel Hobby and would need paid hosting; a Pro
 license would need new premium code in a separate private codebase. Fixed-scope services need neither and use the
@@ -70,11 +74,11 @@ on-call, uptime commitments.
 
 ## Commercial decisions
 
-Prices, currency, sales channel, refund rule and the tax setup were decided on 18 Dec 2026 with sources in
-[`COMMERCIAL_DECISIONS_2026-12-18.md`](COMMERCIAL_DECISIONS_2026-12-18.md).
+Only the three prices and the currency (USD) are decided (Sena, 18 Dec 2026). Sales channel, delivery days, refund
+rule, terms and tax setup are proposals in [`COMMERCIAL_DECISIONS_2026-12-18.md`](COMMERCIAL_DECISIONS_2026-12-18.md).
 
 ## Steps that still need the owner
 
-Publishing the Upwork catalog offer under her name, opening the sole proprietorship with a mali müşavir before the
-first payout, and any spend. Engineering does not create payment accounts, publish prices as final, or open paid
+Choosing the sales channel and publishing any listing under her name, approving delivery days, refund rule and
+terms, deciding the tax setup with an accountant (mali müşavir) before the first payout, and any spend. Engineering does not create payment accounts, publish prices as final, or open paid
 plans. See [`COMMERCIAL_READINESS_2026-10-29.md`](COMMERCIAL_READINESS_2026-10-29.md).
