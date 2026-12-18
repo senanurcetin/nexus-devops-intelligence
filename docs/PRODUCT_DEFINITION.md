@@ -50,7 +50,7 @@ Open core with paid services. The software stays MIT; money comes from work arou
 | Review Pack | USD 450 fixed | Up to 3 public repositories, a report for each, one re-run within 7 days | Price owner-approved 18 Dec 2026 |
 | Assisted self-hosted install | USD 300 fixed | Docker install on the customer's own Ubuntu host, deploy-gate workflow wired to one repository, handover notes | Price owner-approved 18 Dec 2026 |
 
-Delivery targets, sales channel, refund rule and terms are **proposals, waiting for Sena** (see
+Full scope per service: [`services/SERVICES.md`](services/SERVICES.md). Delivery targets, sales channel, refund rule and terms are **proposals, waiting for Sena** (see
 [`COMMERCIAL_DECISIONS_2026-12-18.md`](COMMERCIAL_DECISIONS_2026-12-18.md)). The prices above are the single source in
 [`pricing.json`](pricing.json); a test fails if a Markdown file states any other service price.
 
