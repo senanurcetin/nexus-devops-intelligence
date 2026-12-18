@@ -22,10 +22,10 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 
 | ID | Item | Issue | Why it waits |
 | --- | --- | --- | --- |
-| O1 | Free Redis cross-instance throttling check | #7 | Needs a free Upstash account and keys (account creation, secrets) |
+| O1 | Free Redis cross-instance throttling check | #7 | Not needed for launch: demo stays single-instance ([decisions](COMMERCIAL_DECISIONS_2026-12-18.md)) |
 | O2 | Human device and screen-reader review of the protected Preview | #49 | Needs a person with the device |
-| O3 | Approve prices, currency, refund rule, invoicing entity | - | Commercial decision |
-| O4 | Payment provider onboarding, terms and privacy text (lawyer review) | - | Account creation and legal text |
+| O3 | Prices, currency, refund rule, channel | - | Decided 18 Dec 2026: Upwork catalog, USD 120 / 300 / 450 ([decisions](COMMERCIAL_DECISIONS_2026-12-18.md)); owner publishes the offer |
+| O4 | Payment provider, terms, tax entity | - | Upwork covers payment and terms for now; owner opens a sole proprietorship before the first payout; Paddle later for direct sales |
 
 ## Launch gate
 
