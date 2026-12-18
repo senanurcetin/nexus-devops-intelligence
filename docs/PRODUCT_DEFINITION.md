@@ -46,9 +46,9 @@ Open core with paid services. The software stays MIT; money comes from work arou
 | Tier | Price | What the buyer gets | State |
 | --- | --- | --- | --- |
 | Community | Free, MIT | Everything in this repository: web explorer, Docker, CLI, Action, MCP | Live |
-| Snapshot review | USD 150 fixed (proposal) | One public repository, CI/PR evidence digest, human-checked findings table (up to 5 items), 2 business days | Needs owner approval |
-| Review Pack | USD 450 fixed (proposal) | Up to 3 public repositories, digest each, one re-run within 7 days, 4 business days | Needs owner approval |
-| Assisted self-hosted install | USD 300 fixed (proposal) | Customer-hosted Docker install on the customer's Ubuntu host, deploy gate workflow wired to one repository, handover notes | Needs owner approval |
+| Starter review | USD 120 fixed | One public repository, CI/PR evidence report, findings table (up to 5 items), 3 days | Decided 18 Dec 2026, sold on Upwork |
+| Standard review | USD 300 fixed | Up to 3 public repositories, report each, one re-run within 7 days, 5 days | Decided 18 Dec 2026, sold on Upwork |
+| Advanced review | USD 450 fixed | One repository, report plus a deploy gate workflow added by pull request, 7 days | Decided 18 Dec 2026, sold on Upwork |
 
 Why this model: a hosted multi-tenant SaaS is not allowed on Vercel Hobby and would need paid hosting; a Pro
 license would need new premium code in a separate private codebase. Fixed-scope services need neither and use the
@@ -68,8 +68,13 @@ on-call, uptime commitments.
 | Paid engagements (after owner approval of prices) | 3 |
 | CI on `main` | Green on every merge |
 
-## Decisions that belong to the owner
+## Commercial decisions
 
-Final prices and currency, refund rule, invoicing entity, payment provider onboarding, terms and privacy wording
-(lawyer review), and any spend. Engineering does not create payment accounts, publish prices as final, or open paid
+Prices, currency, sales channel, refund rule and the tax setup were decided on 18 Dec 2026 with sources in
+[`COMMERCIAL_DECISIONS_2026-12-18.md`](COMMERCIAL_DECISIONS_2026-12-18.md).
+
+## Steps that still need the owner
+
+Publishing the Upwork catalog offer under her name, opening the sole proprietorship with a mali müşavir before the
+first payout, and any spend. Engineering does not create payment accounts, publish prices as final, or open paid
 plans. See [`COMMERCIAL_READINESS_2026-10-29.md`](COMMERCIAL_READINESS_2026-10-29.md).
