@@ -22,7 +22,7 @@ permissions:
 
 steps:
   - id: nexus
-    uses: senanurcetin/nexus-devops-intelligence@v0.4.0
+    uses: senanurcetin/nexus-devops-intelligence@v0.5.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
@@ -80,7 +80,7 @@ Requires Docker Engine 28+ (older engines can expose localhost-published ports).
 ```bash
 git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
 cd nexus-devops-intelligence
-git checkout v0.4.0
+git checkout v0.5.0
 docker compose up -d --build
 docker compose port nexus 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
@@ -89,10 +89,10 @@ docker compose port nexus 3000   # must print 127.0.0.1:3000
 Or skip the build and use the published image (linux/amd64 and linux/arm64, SBOM and signed build provenance):
 
 ```bash
-docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.4.0
-docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.4.0 nexus-devops-community:local
-docker compose up -d --no-build   # run inside the v0.4.0 checkout, which holds compose.yaml
-gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.4.0 --repo senanurcetin/nexus-devops-intelligence   # optional
+docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0
+docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexus-devops-community:local
+docker compose up -d --no-build   # run inside the v0.5.0 checkout, which holds compose.yaml
+gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 --repo senanurcetin/nexus-devops-intelligence   # optional
 ```
 
 Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned for vulnerabilities ([Docker acceptance](.github/workflows/docker-acceptance.yml), [vulnerability note](docs/IMAGE_VULNERABILITY_NOTE_2026-12-17.md)). Details and limits: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
