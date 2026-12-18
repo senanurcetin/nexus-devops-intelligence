@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Release images are published to `ghcr.io/senanurcetin/nexus-devops-intelligence` (linux/amd64, linux/arm64) with an SBOM, max-mode provenance and a GitHub attestation; each is scanned before push and accepted on native Ubuntu after an anonymous pull (PR #215). `0.4.0` was published from tag `v0.4.0`, digest `sha256:4be4880fa3abf941775540ba0d0f26aebeacf331278d98681919919b9d08ee36` (run 50151637562). From now on no `latest` tag is added.
+
 ## 0.4.0 — 17 December 2026 — deploy gate, Docker acceptance on Ubuntu
 
 **Scope:** the `action.yml` GitHub Action, the `nexus-commit-checks` CLI and, for the first time, the self-hosted Community Docker setup. The hosted Vercel demo is unchanged.

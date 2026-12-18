@@ -30,3 +30,7 @@ test('image is scanned before push, has SBOM and provenance, and is verified aft
   assert.match(wf, /node scripts\/verify-community-runtime\.mjs/);
   assert.match(wf, /does not match \$TAG/);
 });
+
+test('no moving latest tag is published', () => {
+  assert.match(wf, /flavor: latest=false/);
+});
