@@ -60,14 +60,18 @@ sources, and that no merge or release decision was taken from this document alon
 ## 8. Commercial PROPOSAL (owner-adjustable draft; NOT in force)
 
 Everything in this section is a starting point for the owner. Figures are positioning ranges from a market scan on
-30 Oct 2026 (small fixed-scope code/CI reviews are commonly listed from roughly USD 20-200 for tiny scopes, about
-USD 500-1,000 for small DevOps/CI audits, and USD 5,000+ for deep audits). This product is a bounded, sample-based
+30 Oct 2026 (small fixed-scope code/CI reviews are commonly listed from roughly USD 20-200 for tiny scopes, about <!-- pricing-guard: quote -->
+USD 500-1,000 for small DevOps/CI audits, and USD 5,000+ for deep audits). This product is a bounded, sample-based <!-- pricing-guard: quote -->
 evidence digest, not an audit, so the proposal sits at the low end and must not be marketed as an audit.
 
-| Proposed SKU | Scope | Proposed price (USD, fixed) | Proposed delivery target |
+**Update 18 Dec 2026: the prices are owner-approved** (source: [`pricing.json`](pricing.json)). Delivery targets and
+the wording below stay proposals.
+
+| SKU | Scope | Price (USD, fixed, approved) | Proposed delivery target |
 | --- | --- | --- | --- |
-| Snapshot | 1 public repository, sections 1-7, one human-verified findings table (up to 5 items) | 150 | 2 business days |
-| Review Pack | up to 3 public repositories, sections 1-7 each, plus one re-run of the digest within 7 days | 450 | 4 business days |
+| Snapshot review | 1 public repository, sections 1-7, one human-verified findings table (up to 5 items) | 150 | 2 business days (proposal) |
+| Review Pack | up to 3 public repositories, sections 1-7 each, plus one re-run of the digest within 7 days | 450 | 4 business days (proposal) |
+| Assisted self-hosted install | Docker install on the customer's own Ubuntu host, deploy-gate workflow wired to one repository, handover notes | 300 | proposal pending |
 
 Out of scope for both: private repositories, security or dependency audits, remediation work, monitoring, on-call.
 
@@ -79,8 +83,8 @@ Proposed service wording (conservative; delivery-time only, no uptime):
   beyond the fee paid. Final contract wording needs the owner and, before signing, a lawyer.
 - A re-run reflects GitHub at re-run time; differences from the first run are expected and are not defects.
 
-Open owner decisions: final SKU names, currency and price, refund rule, invoicing entity, and whether a human
-reviewer is available for the stated delivery targets.
+Open owner decisions: refund rule, invoicing entity, delivery targets, and whether a human reviewer is available for
+them. Prices and currency were approved on 18 Dec 2026.
 
 ---
 Related: `JARVIS_INTEGRATION.md` (digest contract, handoff, limits), `NEXUS_ADVANCED_PRODUCT_ARCHITECTURE_2026-10-27.md` (P1-P3 scope).

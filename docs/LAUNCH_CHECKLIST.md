@@ -24,8 +24,8 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 | --- | --- | --- | --- |
 | O1 | Free Redis cross-instance throttling check | #7 | Not needed for launch: demo stays single-instance ([decisions](COMMERCIAL_DECISIONS_2026-12-18.md)) |
 | O2 | Human device and screen-reader review of the protected Preview | #49 | Needs a person with the device |
-| O3 | Prices, currency, refund rule, channel | - | Decided 18 Dec 2026: Upwork catalog, USD 120 / 300 / 450 ([decisions](COMMERCIAL_DECISIONS_2026-12-18.md)); owner publishes the offer |
-| O4 | Payment provider, terms, tax entity | - | Upwork covers payment and terms for now; owner opens a sole proprietorship before the first payout; Paddle later for direct sales |
+| O3 | Prices, currency, refund rule, channel | - | Prices owner-approved 18 Dec 2026: Snapshot USD 150, Review Pack USD 450, Assisted install USD 300 ([pricing.json](pricing.json)). Channel, delivery days and refund rule: proposal, waiting for Sena ([decisions](COMMERCIAL_DECISIONS_2026-12-18.md)) |
+| O4 | Payment route, terms, tax entity | - | Proposal, waiting for Sena: sell through a marketplace that handles payment; merchants of record (Paddle, Polar) do not accept these human services; tax setup decided with an accountant before the first payout |
 
 ## Launch gate
 

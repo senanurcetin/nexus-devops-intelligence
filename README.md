@@ -8,7 +8,7 @@
 
 **What it is not:** it never writes to GitHub, needs no token or GitHub App install, and reads no private repositories.
 
-**Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT); optional fixed-price review and install services are described in [docs/PRODUCT_DEFINITION.md](docs/PRODUCT_DEFINITION.md).
+**Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT). Optional fixed-price services: Snapshot review USD 150, Review Pack USD 450, Assisted self-hosted install USD 300 ([details](docs/PRODUCT_DEFINITION.md), [prices](docs/pricing.json)).
 
 ### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexus-commit-checks)
 
