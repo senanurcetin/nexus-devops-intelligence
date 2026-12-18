@@ -115,6 +115,7 @@ NEXUS DevOps Intelligence is a **read-only integration with the GitHub REST API*
 | GitHub Action / `nexus-commit-checks` CLI | `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status` |
 | Dashboard: Actions sample, trends, failed-run detail | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/actions/runs/{id}/attempts/{n}/jobs` |
 | Dashboard: open PR sample and PR verification | `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/pulls/{number}/reviews`, `/repos/{owner}/{repo}/commits/{sha}/check-runs` |
+| Customer review report (`npm run review:report`) | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status`, `/repos/{owner}/{repo}/contents/.github/workflows`, `/repos/{owner}/{repo}/contents/.github/workflows/{file}` |
 | Maintainer audit scripts (`scripts/oss-*.mjs`) | `/repos/{owner}/{repo}`, `/users/{username}`, `/search/issues` |
 
 **Authentication model**
@@ -134,7 +135,7 @@ is enough. The project requests no write scope and stores no credentials.
 **Rate limits:** GitHub allows 60 anonymous requests per hour per IP and 1,000
 per hour per repository for `GITHUB_TOKEN`. The integration keeps request counts
 bounded (at most six upstream requests per PR-sample cache miss, two per commit
-check, one page per list call, no automatic pagination), caches web responses
+check, at most 18 per customer review report including 1 workflow listing and up to 8 workflow files, one page per list call, no automatic pagination), caches web responses
 for two minutes, honours `Retry-After` and `x-ratelimit-remaining`, and reports
 HTTP 403/429 as an explicit `rate_limited` state instead of partial data.
 

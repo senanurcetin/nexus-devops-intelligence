@@ -12,7 +12,7 @@ Schema `nexus.review-report/v1`. Generated 2026-12-18T10:00:30.000Z. Not a secur
 | Review date (UTC) | 2026-12-18T10:00:30.000Z |
 | Tool version | NEXUS DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff) |
 | How it was produced | `npm run review:report -- example-org/example-repo` |
-| GitHub requests | 6 of a 9-request budget, anonymous GET only |
+| GitHub requests | 8 of a 18-request budget, anonymous GET only |
 
 ### Sources
 
@@ -22,6 +22,7 @@ Schema `nexus.review-report/v1`. Generated 2026-12-18T10:00:30.000Z. Not a secur
 | pull_requests | verified | 200 | 2026-12-18T10:00:02.000Z |
 | commit_check_runs | verified | - | 2026-12-18T10:00:05.000Z |
 | commit_statuses | verified | - | 2026-12-18T10:00:05.000Z |
+| workflow_files | verified | - | 2026-12-18T10:00:30.000Z |
 
 ## 2. Summary
 
@@ -58,6 +59,18 @@ Schema `nexus.review-report/v1`. Generated 2026-12-18T10:00:30.000Z. Not a secur
 | 1 | [Resolve confirmed merge conflict · \#7](https://github.com/example-org/example-repo/pull/7) | GitHub reports conflicting mergeability | Open the PR to inspect the conflicting files and base branch. Resolve conflicts in GitHub or locally after review. |  |  |
 | 2 | [Inspect failed workflow · Deploy \| \<b\>prod\</b\> \[redacted\]](https://github.com/example-org/example-repo/actions/runs/103) | GitHub conclusion: failure | Open the original GitHub Actions run to review logs, affected jobs and any retry history before assigning a cause. |  |  |
 | 3 | [Inspect failed workflow · Deploy \| \<b\>prod\</b\> \[redacted\]](https://github.com/example-org/example-repo/actions/runs/102) | GitHub conclusion: failure | Open the original GitHub Actions run to review logs, affected jobs and any retry history before assigning a cause. |  |  |
+
+## Workflow hygiene observations (not a security audit)
+
+| File | Observation | Detail |
+| --- | --- | --- |
+| [ci.yml](https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml) | No top-level permissions block | Token permissions fall back to the repository default |
+| [ci.yml](https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml) | Pull request workflow without concurrency | Superseded pull request runs are not cancelled |
+| [ci.yml](https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml) | Job without timeout-minutes | Job "test" uses the 360-minute default |
+| [ci.yml](https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml) | Third-party action not pinned to a full commit SHA | vendor/setup@v3 |
+| [ci.yml](https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml) | Package manager used without dependency caching | "npm ci" without a cache setting |
+
+1 workflow file(s) read. Facts from a bounded line scan of the workflow files on the default branch. Not a security audit; each item needs a human check at the linked file.
 
 ## 7. Human sign-off
 
