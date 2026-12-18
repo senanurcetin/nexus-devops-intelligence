@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Release images are published to `ghcr.io/senanurcetin/nexus-devops-intelligence` (linux/amd64, linux/arm64) with an SBOM, max-mode provenance and a GitHub attestation; each is scanned before push and accepted on native Ubuntu after an anonymous pull (PR #215). `0.4.0` was published from tag `v0.4.0`, digest `sha256:4be4880fa3abf941775540ba0d0f26aebeacf331278d98681919919b9d08ee36` (run 50151637562). From now on no `latest` tag is added.
+- Release images are published to `ghcr.io/senanurcetin/nexus-devops-intelligence` (linux/amd64, linux/arm64) with an SBOM, max-mode provenance and a GitHub attestation; each is scanned before push and accepted on native Ubuntu after an anonymous pull (PR #215). `0.4.0` is published from tag `v0.4.0`, digest `sha256:994b90959dd751b1a94252e12c55529ff86728117e1bc63c338436a0f6170735` (run 50303797996). The first publish (run 50151637562) also added a `latest` tag; that version was republished without it and the old `latest`-only version was removed on 18 Dec 2026 (PR #219). No `latest` tag is added any more.
 
 ## 0.4.0 — 17 December 2026 — deploy gate, Docker acceptance on Ubuntu
 
