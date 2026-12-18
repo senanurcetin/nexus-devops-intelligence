@@ -31,3 +31,9 @@ test('page loads the scene client-only from already loaded samples', () => {
   assert.match(page, /workflowOutcomeCount\(actionsSample, outcome\.key\)/);
   assert.match(page, /pullBucketCount\(pullsSample, bucket\.key\)/);
 });
+
+test('three.js bundle waits for idle time and skips Save-Data', () => {
+  assert.match(page, /requestIdleCallback\(\(\) => setSceneReady\(true\)/);
+  assert.match(page, /connection\?\.saveData\) return;/);
+  assert.match(page, /\{sceneReady\s*\? <NexusSignalScene/);
+});

@@ -589,6 +589,19 @@ export default function NexusDeveloperPreview() {
     }
   }
 
+  // Fetch the WebGL bundle only once the browser is idle, and never in
+  // Save-Data mode; the static placeholder stays until then.
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(() => setSceneReady(true), { timeout: 2500 });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = globalThis.setTimeout(() => setSceneReady(true), 1200);
+    return () => globalThis.clearTimeout(timer);
+  }, []);
   const actionsSample = actions.data;
   const pullsSample = pulls.data;
   const signalWorkflow = useMemo<SignalBar[]>(() => workflowOutcomes.map(outcome => ({
@@ -642,7 +655,9 @@ export default function NexusDeveloperPreview() {
             </div>
           </div>
           <div className="grid gap-4">
-          <NexusSignalScene workflow={signalWorkflow} pulls={signalPulls} summary={signalSummary} />
+          {sceneReady
+            ? <NexusSignalScene workflow={signalWorkflow} pulls={signalPulls} summary={signalSummary} />
+            : <div className="nexus-devops-signal-scene nexus-devops-signal-loading" aria-hidden="true" />}
           <div className="nexus-devops-evidence-note rounded-2xl border border-slate-800 bg-slate-900/75 p-5 text-sm leading-6 text-slate-400">
             <div className="nexus-devops-note-title mb-2 flex items-center gap-2 font-semibold text-slate-200">
               <GitBranch className="h-4 w-4 text-[#4ea8ff]" /> Source coverage
