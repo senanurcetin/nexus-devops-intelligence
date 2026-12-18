@@ -12,11 +12,15 @@ import { loadPublicActions, loadPublicPulls } from './github-public-client.ts';
 import { parsePublicRepository, isHeadSha } from './github-public-actions.ts';
 import { buildJarvisDigest, sanitizeDigestText } from './nexus-jarvis-digest.ts';
 import { collectCommitChecks } from './nexus-commit-checks.mjs';
+import { collectWorkflowObservations, WORKFLOW_REQUEST_BUDGET } from './nexus-workflow-hygiene.mjs';
 
 export const REVIEW_REPORT_SCHEMA = 'nexus.review-report/v1';
 export const MAX_FINDINGS = 5;
-/** Upper bound of anonymous GitHub GETs per report (1 runs + 1 PR list + 5 PR details + 2 commit checks). */
-export const REVIEW_REQUEST_BUDGET = 9;
+/**
+ * Upper bound of anonymous GitHub GETs per report: 1 runs + 1 PR list + 5 PR
+ * details + 2 commit checks + workflow files (1 listing + up to 8 files) = 18.
+ */
+export const REVIEW_REQUEST_BUDGET = 9 + WORKFLOW_REQUEST_BUDGET;
 
 const SERVICES = {
   snapshot: 'Snapshot review',
@@ -74,7 +78,8 @@ export async function collectReviewEvidence({ repository, fetcher = fetch, clock
       repository, sha: newest.head_sha, fetcher: counted, now: clock, token: null, allowToken: false,
     });
   }
-  return { repository, actionsReceipt, pullsReceipt, commitChecks, requestCount: requests.length };
+  const workflowObservations = await collectWorkflowObservations({ repository, fetcher: counted });
+  return { repository, actionsReceipt, pullsReceipt, commitChecks, workflowObservations, requestCount: requests.length };
 }
 
 function sourceSection(digest, commitChecks) {
@@ -91,6 +96,18 @@ function sourceSection(digest, commitChecks) {
     sources.push({ source: 'commit_checks', state: 'not_requested', http_status: null, received_at_utc: null });
   }
   return sources;
+}
+
+function cleanObservations(obs) {
+  if (!obs) return null;
+  return {
+    ...obs,
+    files_skipped: obs.files_skipped.map(x => ({ file: cleanText(x.file, 100), reason: cleanText(x.reason, 60) })),
+    items: obs.items.map(it => ({
+      file: cleanText(it.file, 100), file_url: safeGithubUrl(it.file_url), kind: it.kind,
+      label: cleanText(it.label, 80), detail: cleanText(it.detail, 160),
+    })),
+  };
 }
 
 function findingKey(f) {
@@ -128,7 +145,7 @@ export function compareReports(previous, current) {
  * @param {{ evidence: any, service?: string, now: Date, tool: { version: string, sha: string }, previous?: any,
  *   workflowObservations?: any }} input
  */
-export function buildReviewReport({ evidence, service = 'snapshot', now, tool, previous = null, workflowObservations = null }) {
+export function buildReviewReport({ evidence, service = 'snapshot', now, tool, previous = null }) {
   if (!SERVICES[service]) throw new Error('service must be snapshot or review-pack');
   const repository = evidence.repository;
   parsePublicRepository(repository);
@@ -147,6 +164,10 @@ export function buildReviewReport({ evidence, service = 'snapshot', now, tool, p
     next_human_action: '',
   }));
   const sources = sourceSection(digest, evidence.commitChecks);
+  if (evidence.workflowObservations) {
+    sources.push({ source: 'workflow_files', state: evidence.workflowObservations.state, http_status: null,
+      received_at_utc: evidence.workflowObservations.state === 'verified' ? now.toISOString() : null });
+  }
   const cc = evidence.commitChecks;
   const report = {
     schema: REVIEW_REPORT_SCHEMA,
@@ -204,7 +225,7 @@ export function buildReviewReport({ evidence, service = 'snapshot', now, tool, p
       'The report is kept outside any repository and is not committed.',
     ],
     findings,
-    workflow_observations: workflowObservations,
+    workflow_observations: cleanObservations(evidence.workflowObservations ?? null),
     sign_off: { signed: false, reviewed_by: '', date: '', statement: 'The reviewer confirms the links in the findings table were opened and the statements match their sources, and that no merge or release decision was taken from this document alone.' },
   };
   if (previous) report.changed_since_first_run = compareReports(previous, report);
@@ -287,7 +308,9 @@ export function renderObservationsMarkdown(obs) {
   }
   out.push('| File | Observation | Detail |', '| --- | --- | --- |');
   for (const o of obs.items) out.push(`| ${mdLink(o.file, o.file_url)} | ${mdEscape(o.label)} | ${mdEscape(o.detail)} |`);
-  out.push('', mdEscape(obs.note), '');
+  out.push('');
+  if (obs.files_skipped.length) out.push(...obs.files_skipped.map(x => `- Not analysed: ${mdEscape(x.file)} (${mdEscape(x.reason)})`), '');
+  out.push(`${obs.files_read} workflow file(s) read. ${mdEscape(obs.note)}`, '');
   return out;
 }
 

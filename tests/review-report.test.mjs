@@ -62,6 +62,11 @@ function fixtureFetcher({ rateLimitPulls = false } = {}) {
     if (p.endsWith('/pulls/8')) return json(200, prDetail(8, true, 'clean'));
     if (p.endsWith('/check-runs')) return json(200, checks);
     if (p.endsWith('/status')) return json(200, statuses);
+    if (p.endsWith('/contents/.github/workflows')) return json(200, [{ name: 'ci.yml', type: 'file', size: 200 }]);
+    if (p.endsWith('/contents/.github/workflows/ci.yml')) return json(200, {
+      encoding: 'base64', html_url: `https://github.com/${repo}/blob/main/.github/workflows/ci.yml`,
+      content: Buffer.from('on: [pull_request]\njobs:\n  test:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: vendor/setup@v3\n      - run: npm ci\n').toString('base64'),
+    });
     return json(404, {});
   };
   return { calls, fetcher };
@@ -80,7 +85,8 @@ test('collects within the request budget, GET only, no token', async () => {
   const { report, calls } = await makeReport();
   assert.ok(calls.length <= REVIEW_REQUEST_BUDGET);
   assert.equal(report.engagement.request_count, calls.length);
-  assert.equal(calls.length, 6); // runs, PR list, 2 PR details, check-runs, status
+  assert.equal(calls.length, 8); // runs, PR list, 2 PR details, check-runs, status, workflow listing, 1 file
+  assert.equal(REVIEW_REQUEST_BUDGET, 18);
 });
 
 test('report fills sections 1-7 and matches the golden files', async () => {
@@ -98,7 +104,8 @@ test('report fills sections 1-7 and matches the golden files', async () => {
   assert.equal(md, readFileSync(golden('snapshot.md'), 'utf8'));
   assert.equal(js, readFileSync(golden('snapshot.json'), 'utf8'));
   for (const n of ['1. Engagement record', '3. Sample limits', '4. What this report does not prove',
-    '5. Data handling', '6. Findings and reviewer notes', '7. Human sign-off', 'NOT SIGNED']) {
+    '5. Data handling', '6. Findings and reviewer notes', '7. Human sign-off', 'NOT SIGNED',
+    'Workflow hygiene observations (not a security audit)', 'vendor/setup@v3']) {
     assert.ok(md.includes(n), n);
   }
 });

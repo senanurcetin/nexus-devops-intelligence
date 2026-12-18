@@ -9,8 +9,8 @@
     "reviewed_by": "",
     "tool": "NEXUS DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff)",
     "produced_by": "npm run review:report -- example-org/example-repo",
-    "request_count": 6,
-    "request_budget": 9
+    "request_count": 8,
+    "request_budget": 18
   },
   "access": {
     "mode": "read_only",
@@ -43,6 +43,12 @@
       "state": "verified",
       "http_status": null,
       "received_at_utc": "2026-12-18T10:00:05.000Z"
+    },
+    {
+      "source": "workflow_files",
+      "state": "verified",
+      "http_status": null,
+      "received_at_utc": "2026-12-18T10:00:30.000Z"
     }
   ],
   "rate_limited": [],
@@ -124,7 +130,50 @@
       "next_human_action": ""
     }
   ],
-  "workflow_observations": null,
+  "workflow_observations": {
+    "state": "verified",
+    "files_found": 1,
+    "files_read": 1,
+    "files_skipped": [],
+    "items": [
+      {
+        "file": "ci.yml",
+        "file_url": "https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml",
+        "kind": "no_top_level_permissions",
+        "label": "No top-level permissions block",
+        "detail": "Token permissions fall back to the repository default"
+      },
+      {
+        "file": "ci.yml",
+        "file_url": "https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml",
+        "kind": "pr_workflow_without_concurrency",
+        "label": "Pull request workflow without concurrency",
+        "detail": "Superseded pull request runs are not cancelled"
+      },
+      {
+        "file": "ci.yml",
+        "file_url": "https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml",
+        "kind": "job_without_timeout",
+        "label": "Job without timeout-minutes",
+        "detail": "Job \"test\" uses the 360-minute default"
+      },
+      {
+        "file": "ci.yml",
+        "file_url": "https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml",
+        "kind": "unpinned_third_party_action",
+        "label": "Third-party action not pinned to a full commit SHA",
+        "detail": "vendor/setup@v3"
+      },
+      {
+        "file": "ci.yml",
+        "file_url": "https://github.com/example-org/example-repo/blob/main/.github/workflows/ci.yml",
+        "kind": "no_dependency_cache",
+        "label": "Package manager used without dependency caching",
+        "detail": "\"npm ci\" without a cache setting"
+      }
+    ],
+    "note": "Facts from a bounded line scan of the workflow files on the default branch. Not a security audit; each item needs a human check at the linked file."
+  },
   "sign_off": {
     "signed": false,
     "reviewed_by": "",
