@@ -1,0 +1,13 @@
+# A short trial on these branches only. It never goes to main.
+name: Switch trial
+on:
+  pull_request:
+    branches: [claude/trial-base]
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: echo "attempt $GITHUB_RUN_ATTEMPT"; sleep 5
