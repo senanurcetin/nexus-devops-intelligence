@@ -17,6 +17,7 @@ test('offline HTTP smoke refuses public/Preview origins and unsafe URL forms', (
   assert.equal(existsSync(script), true, 'platform-native local smoke script must exist');
   for (const origin of [
     'https://nexus-devops-intelligence.vercel.app/',
+    'https://nexusena-devops-intelligence.vercel.app/',
     'https://nexus-devops-intelligence-qwftzbzic-senanurs-projects-102fb36c.vercel.app/',
     'http://example.com:3000/',
     'http://127.0.0.1:3000/api/public-actions',

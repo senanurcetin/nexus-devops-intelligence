@@ -8,6 +8,7 @@ const runner = fileURLToPath(new URL('../scripts/manual-browser-f01-f05.mjs', im
 test('manual browser regression denies production, preview, and non-loopback origins before launch', () => {
   for (const value of [
     'https://nexus-devops-intelligence.vercel.app/',
+    'https://nexusena-devops-intelligence.vercel.app/',
     'https://nexus-devops-intelligence-qwftzbzic-senanurs-projects-102fb36c.vercel.app/',
     'http://example.com:3000/',
     'http://127.0.0.1:3000/api/public-actions',

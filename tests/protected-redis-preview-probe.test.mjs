@@ -25,6 +25,7 @@ test('probe only targets the actual NEXUSENA team preview namespace, never produ
   assert.equal(safeNexusenaPreviewOrigin(preview), preview.slice(0, -1));
   for (const untrusted of [
     'https://nexus-devops-intelligence.vercel.app/',
+    'https://nexusena-devops-intelligence.vercel.app/',
     'https://nexus-devops-intelligence-senanurs-projects-102fb36c.vercel.app/',
     'https://nexus-devops-intelligence-git-main-senanurs-projects-102fb36c.vercel.app/',
     'https://nexus-devops-intelligence-git-main-extra-senanurs-projects-102fb36c.vercel.app/',
