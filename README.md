@@ -12,7 +12,7 @@ Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and
 
 **Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT). Optional fixed-price services: Snapshot review USD 150, Review Pack USD 450, Assisted self-hosted install USD 300 ([details](docs/PRODUCT_DEFINITION.md), [prices](docs/pricing.json)).
 
-### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexus-commit-checks)
+### Quick start (GitHub Action)
 
 Summarize the checks and commit statuses on a commit inside any workflow. The action only sends GET requests to `api.github.com`, needs no `npm install`, and writes a table to the job summary.
 
@@ -24,7 +24,7 @@ permissions:
 
 steps:
   - id: nexusena
-    uses: senanurcetin/nexusena-devops-intelligence@v0.5.0
+    uses: senanurcetin/nexusena-devops-intelligence@v0.6.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
@@ -82,19 +82,19 @@ Requires Docker Engine 28+ (older engines can expose localhost-published ports).
 ```bash
 git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
 cd nexusena-devops-intelligence
-git checkout v0.5.0
+git checkout v0.6.0
 docker compose up -d --build
-docker compose port nexus 3000   # must print 127.0.0.1:3000
+docker compose port nexusena 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
 ```
 
 Or skip the build and use the published image (linux/amd64 and linux/arm64, SBOM and signed build provenance):
 
 ```bash
-docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0
-docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexus-devops-community:local
-docker compose up -d --no-build   # run inside the v0.5.0 checkout, which holds compose.yaml
-gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 --repo senanurcetin/nexus-devops-intelligence   # optional
+docker pull ghcr.io/senanurcetin/nexusena-devops-intelligence:0.6.0
+docker tag ghcr.io/senanurcetin/nexusena-devops-intelligence:0.6.0 nexusena-devops-community:local
+docker compose up -d --no-build   # run inside the v0.6.0 checkout, which holds compose.yaml
+gh attestation verify oci://ghcr.io/senanurcetin/nexusena-devops-intelligence:0.6.0 --repo senanurcetin/nexusena-devops-intelligence   # optional
 ```
 
 Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned for vulnerabilities ([Docker acceptance](.github/workflows/docker-acceptance.yml), [vulnerability note](docs/IMAGE_VULNERABILITY_NOTE_2026-12-17.md)). Details and limits: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).

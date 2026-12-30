@@ -76,7 +76,7 @@ GitHub account.
 
 **You get**
 - A step-by-step install runbook for the self-hosted Community edition: pull the signed image
-  `ghcr.io/senanurcetin/nexus-devops-intelligence`, verify its attestation, start it with Docker Compose bound to
+  `ghcr.io/senanurcetin/nexusena-devops-intelligence`, verify its attestation, start it with Docker Compose bound to
   `127.0.0.1` only, and check it with the built-in acceptance script.
 - Optional: a screen-share session that **you** schedule, in which you run the commands and we guide. We never take
   remote control.

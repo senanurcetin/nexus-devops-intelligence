@@ -68,7 +68,7 @@ export function createCommitChecksMcpHandler({
       return success(id, {
         protocolVersion: SUPPORTED.has(asked) ? asked : VERSION,
         capabilities: { tools: {} },
-        serverInfo: { name: 'nexusena-devops-commit-checks', version: '0.5.0' },
+        serverInfo: { name: 'nexusena-devops-commit-checks', version: '0.6.0' },
       });
     }
     if (method === 'ping') return success(id, {});
