@@ -4,7 +4,7 @@ import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
-import { summarizePublicPullRequests } from '../src/lib/nexus-public-prs.ts';
+import { summarizePublicPullRequests } from '../src/lib/nexusena-public-prs.ts';
 import {
   buildJarvisDigest, sanitizeDigestText, JARVIS_DIGEST_SCHEMA,
 } from '../src/lib/nexus-jarvis-digest.ts';
@@ -36,7 +36,7 @@ const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(b
   status, headers: { 'content-type': 'application/json', ...headers },
 });
 
-/** Fake loopback NEXUS: records every request the adapter makes. */
+/** Fake loopback NEXUSENA: records every request the adapter makes. */
 function fakeFetch(routes) {
   const calls = [];
   const impl = async (url, init) => {

@@ -19,11 +19,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - id: nexus
+      - id: nexusena
         uses: ./
         with:
           fail-on-failure: "false"
       - name: Outputs are populated
         run: |
-          test -n "${{ steps.nexus.outputs.coverage }}"
-          echo "coverage=${{ steps.nexus.outputs.coverage }} failing=${{ steps.nexus.outputs.failure-count }}"
+          test -n "${{ steps.nexusena.outputs.coverage }}"
+          echo "coverage=${{ steps.nexusena.outputs.coverage }} failing=${{ steps.nexusena.outputs.failure-count }}"

@@ -1,10 +1,10 @@
 # Claude for OSS — individually verified third-party merged PR evidence
 
-**Snapshot:** 2026-10-30 UTC. **GitHub author:** `senanurcetin`. **Purpose:** independently inspect each GitHub pull request's `user.login`, `merged=true`, `merged_at` and destination repository ownership, rather than relying on a search count or internal NEXUS PR numbers.
+**Snapshot:** 2026-10-30 UTC. **GitHub author:** `senanurcetin`. **Purpose:** independently inspect each GitHub pull request's `user.login`, `merged=true`, `merged_at` and destination repository ownership, rather than relying on a search count or internal NEXUSENA PR numbers.
 
 **Result:** **15/15** GitHub search candidates independently confirmed merged into repositories owned by organizations other than `senanurcetin`. **Six distinct upstream owners**. All 15 `merged_at` timestamps are within the preceding 12 months as of the snapshot; the earliest is 2026-10-13. No known future or pre-window merge is included.
 
-**Important:** This is confirmed *GitHub merge evidence*, **not Anthropic acceptance or a declaration that every PR is sufficiently substantive**. Anthropic may evaluate code, review context, authenticity, relevance and ecosystem impact independently. Open PRs do not count, and NEXUS-owned PRs are excluded. GitHub account-age validation is intentionally deferred until the final application gate per owner instruction.
+**Important:** This is confirmed *GitHub merge evidence*, **not Anthropic acceptance or a declaration that every PR is sufficiently substantive**. Anthropic may evaluate code, review context, authenticity, relevance and ecosystem impact independently. Open PRs do not count, and NEXUSENA-owned PRs are excluded. GitHub account-age validation is intentionally deferred until the final application gate per owner instruction.
 
 ## Source-verified register
 
@@ -41,7 +41,7 @@ Each row was checked through the GitHub PR details endpoint on 2026-10-30; autho
 
 ## Reproduction
 
-Run the read-only utility from a NEXUS local checkout, respecting GitHub API rate limits:
+Run the read-only utility from a NEXUSENA local checkout, respecting GitHub API rate limits:
 
 ```sh
 node scripts/oss-upstream-pr-audit.mjs senanurcetin

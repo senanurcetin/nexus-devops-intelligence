@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { parsePublicRepository } from '@/lib/github-public-actions';
-import { checkVercelPublicRateLimit } from '@/lib/nexus-public-rate-limit';
-import { checkVercelSharedPublicRateLimit } from '@/lib/nexus-shared-rate-limit';
+import { checkVercelPublicRateLimit } from '@/lib/nexusena-public-rate-limit';
+import { checkVercelSharedPublicRateLimit } from '@/lib/nexusena-shared-rate-limit';
 import { loadPublicActions } from '@/lib/github-public-client';
-import { coordinatePublicQuery, publicRequestKey } from '@/lib/nexus-public-gate';
+import { coordinatePublicQuery, publicRequestKey } from '@/lib/nexusena-public-gate';
 
 export const runtime = 'nodejs';
 

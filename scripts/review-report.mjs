@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   buildReviewReport, collectReviewEvidence, renderReportHtml, renderReportMarkdown, containsTokenLikeText,
-} from '../src/lib/nexus-review-report.mjs';
+} from '../src/lib/nexusena-review-report.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const usage = 'Usage: npm run review:report -- owner/name [--out <dir>] [--rerun-of <report.json>] [--service snapshot|review-pack] [--sample]\n';

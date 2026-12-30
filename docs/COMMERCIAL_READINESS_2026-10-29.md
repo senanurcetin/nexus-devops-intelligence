@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence - commercial readiness (29 Oct 2026)
+# NEXUSENA DevOps Intelligence - commercial readiness (29 Oct 2026)
 
 **State: NO-GO for selling today. No paid product, checkout, Pro license or Cloud SaaS exists or is authorized.**
 This note separates what engineering can finish at zero spend from what needs an owner decision or money. It does not change
@@ -6,7 +6,7 @@ the MIT Community license and it is not authorization for billing, deployment or
 
 ## What is sellable first (as already planned)
 
-The first proposed paid SKU in `NEXUS_COMMERCIAL_NO_PILOT_GO_TO_MARKET_2026-10-15.md` is a **verified, customer-hosted
+The first proposed paid SKU in `NEXUSENA_COMMERCIAL_NO_PILOT_GO_TO_MARKET_2026-10-15.md` is a **verified, customer-hosted
 installation plus a bounded CI/PR review deliverable**. The Jarvis integration contributes the repeatable review deliverable:
 `devops_repo_digest` produces a source-linked, evidence-bounded digest and Markdown handoff for one public repository
 (see `JARVIS_INTEGRATION.md`). It is a delivery tool, not a feature that justifies a Pro license.

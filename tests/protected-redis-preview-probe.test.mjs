@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  safeNexusPreviewOrigin,
+  safeNexusenaPreviewOrigin,
   probeProtectedRedisPreview,
 } from '../scripts/verify-protected-redis-preview.mjs';
 
@@ -21,8 +21,8 @@ const denied = (source = 'shared-redis') => new Response('{}', {
   },
 });
 
-test('probe only targets the actual NEXUS team preview namespace, never production', () => {
-  assert.equal(safeNexusPreviewOrigin(preview), preview.slice(0, -1));
+test('probe only targets the actual NEXUSENA team preview namespace, never production', () => {
+  assert.equal(safeNexusenaPreviewOrigin(preview), preview.slice(0, -1));
   for (const untrusted of [
     'https://nexus-devops-intelligence.vercel.app/',
     'https://nexus-devops-intelligence-senanurs-projects-102fb36c.vercel.app/',
@@ -39,7 +39,7 @@ test('probe only targets the actual NEXUS team preview namespace, never producti
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/#foo',
     'https://github.com/senanurcetin/nexus-devops-intelligence',
   ]) {
-    assert.equal(safeNexusPreviewOrigin(untrusted), null, untrusted);
+    assert.equal(safeNexusenaPreviewOrigin(untrusted), null, untrusted);
   }
 });
 
@@ -92,7 +92,7 @@ test('21st request shared across both routes proves Redis-origin 429 but not ins
   assert.equal(calls, 21);
   assert.equal(routes.filter(path => path === '/api/public-actions').length, 11);
   assert.equal(routes.filter(path => path === '/api/public-prs').length, 10);
-  // A request that carries an unrecognized _nexus_rate_check query is
+  // A request that carries an unrecognized _nexusena_rate_check query is
   // rejected with HTTP 400 by the modern public API before Redis, making
   // the former test appear broken regardless of actual shared quota.
   assert.equal(calls, 21);
@@ -258,7 +258,7 @@ test('both public routes in the bounded diagnostic use only one accepted reposit
       assert.equal(target.origin, new URL(preview).origin);
       assert.deepEqual([...target.searchParams.keys()], ['repository']);
       assert.equal(target.searchParams.get('repository'), 'senanurcetin/nexus-devops-intelligence');
-      assert.equal(target.searchParams.has('_nexus_rate_check'), false);
+      assert.equal(target.searchParams.has('_nexusena_rate_check'), false);
       assert.equal(init.headers['Cache-Control'], 'no-cache, no-store, max-age=0');
       assert.equal(init.headers.Pragma, 'no-cache');
       return urls.length === 21 ? denied() : ok();

@@ -1,4 +1,4 @@
-// Read-only MCP stdio server for the Jarvis orchestrator. Talks ONLY to a loopback NEXUS DevOps service.
+// Read-only MCP stdio server for the Jarvis orchestrator. Talks ONLY to a loopback NEXUSENA DevOps service.
 // Run: node --import tsx scripts/jarvis-mcp-server.mjs   (env NEXUS_DEVOPS_BASE_URL, default http://127.0.0.1:3000)
 import readline from 'node:readline';
 import { createJarvisMcpHandler, handleJarvisLine } from '../src/lib/nexus-jarvis-mcp.ts';

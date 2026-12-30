@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence — architecture and Community boundaries
+# NEXUSENA DevOps Intelligence — architecture and Community boundaries
 
 **Browser:** one Next.js React dashboard in `src/app/page.tsx`, with separate
 independently failing panels for workflow runs and pull requests.
@@ -7,7 +7,7 @@ independently failing panels for workflow runs and pull requests.
 No authentication or user data storage. They handle anonymous, read-only GitHub
 REST requests with fixed host, validated repository identifier and bounded samples.
 
-**Domain models:** `src/lib/github-public-actions.ts`, `src/lib/nexus-public-prs.ts`, `src/lib/nexus-pr-evidence.ts` and `src/lib/nexus-workflow-trends.ts`.
+**Domain models:** `src/lib/github-public-actions.ts`, `src/lib/nexusena-public-prs.ts`, `src/lib/nexusena-pr-evidence.ts` and `src/lib/nexusena-workflow-trends.ts`.
 Validation rejects inconsistent payloads or unsafe upstream browser URLs.
 GitHub `mergeable_state` can be unknown while computation is pending.
 
@@ -46,12 +46,12 @@ npm test
 # Focused domain typecheck, until project dependencies become available:
 tsc --noEmit --skipLibCheck --strict --lib es2022,dom --target es2022 \
   --module nodenext --moduleResolution nodenext --allowImportingTsExtensions \
-  src/lib/github-public-actions.ts src/lib/nexus-public-prs.ts src/lib/github-public-client.ts
+  src/lib/github-public-actions.ts src/lib/nexusena-public-prs.ts src/lib/github-public-client.ts
 ```
 
 ## Prioritized investigations
 
-`src/lib/nexus-recommendations.ts` derives up to five links to source evidence
+`src/lib/nexusena-recommendations.ts` derives up to five links to source evidence
 from the already-validated sample. Confirmed conflicts or failed workflows
 precede restrictions and pending states. Draft PRs and successful or cancelled
 workflow runs do not become incidents. Missing upstream evidence yields an empty
@@ -70,7 +70,7 @@ The two original workflow/PR sample endpoints were extended with **three on-dema
 | `/api/public-workflow-evidence` | `src/app/api/public-workflow-evidence/route.ts` | Bounded details and source provenance; safe treatment of absent/incomplete runs |
 | `/api/public-workflow-trends` | `src/app/api/public-workflow-trends/route.ts` | UTC seven-day sampling/coverage distinguished from actual full repo totals |
 
-Routing and admission helpers live in `src/lib/nexus-public-gate.ts`, `nexus-public-rate-limit.ts`, `nexus-shared-rate-limit.ts` and `nexus-panel-validation.ts`. Review [five-route security QA](G06_FIVE_PUBLIC_ROUTES_FAILCLOSED_QA_2026-10-15.md) for **historical exact-head evidence**, not a present-day pass. The real cross-instance Vercel shared Redis contract is still [open #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7), distinct from single-process unit tests.
+Routing and admission helpers live in `src/lib/nexusena-public-gate.ts`, `nexusena-public-rate-limit.ts`, `nexusena-shared-rate-limit.ts` and `nexusena-panel-validation.ts`. Review [five-route security QA](G06_FIVE_PUBLIC_ROUTES_FAILCLOSED_QA_2026-10-15.md) for **historical exact-head evidence**, not a present-day pass. The real cross-instance Vercel shared Redis contract is still [open #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7), distinct from single-process unit tests.
 
 **Runtime surfaces must remain separated:**
 
@@ -79,4 +79,4 @@ Routing and admission helpers live in `src/lib/nexus-public-gate.ts`, `nexus-pub
 - **Existing hosted Vercel** includes separate historical Production/Preview deployed SHAs, not current `main`. `vercel.json` disables Git-triggered deployment; new deployments require explicit owner consent.
 - **Future Pro/Cloud** rights-cleared modules, auth, multi-tenancy, customer data storage and paid hosting do **not** exist in this MIT Community runtime and should not be shown as capabilities.
 
-See [Community release decision](NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md), [reproducible operations](COMMUNITY_MAINTENANCE_AND_RELEASE.md), [safe contributor onboarding](COMMUNITY_FIRST_CONTRIBUTION.md) and the [manual hosted rollback runbook](NEXUS_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
+See [Community release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md), [reproducible operations](COMMUNITY_MAINTENANCE_AND_RELEASE.md), [safe contributor onboarding](COMMUNITY_FIRST_CONTRIBUTION.md) and the [manual hosted rollback runbook](NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).

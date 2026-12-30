@@ -1,12 +1,12 @@
 # Repository guidance for coding agents
 
-NEXUS DevOps Intelligence is an independent, MIT-licensed, read-only Next.js/TypeScript dashboard for **public GitHub** Actions and pull requests. This file is working guidance for Codex and other coding agents, not proof that an agent executed any given change.
+NEXUSENA DevOps Intelligence is an independent, MIT-licensed, read-only Next.js/TypeScript dashboard for **public GitHub** Actions and pull requests. This file is working guidance for Codex and other coding agents, not proof that an agent executed any given change.
 
 ## Where to work
 
 - `src/lib/github-public-*.ts`: public GitHub request and bounded sample handling.
-- `src/lib/nexus-panel-validation.ts`: validate and reject untrusted API responses.
-- `src/lib/nexus-jarvis-*.ts`, `src/lib/nexus-watchlist-triage.ts`: read-only MCP digest and deterministic watchlist.
+- `src/lib/nexusena-panel-validation.ts`: validate and reject untrusted API responses.
+- `src/lib/nexus-jarvis-*.ts`, `src/lib/nexusena-watchlist-triage.ts`: read-only MCP digest and deterministic watchlist.
 - `src/app/api/public-*/route.ts`: public endpoint admission and response behavior.
 - `tests/*.test.mjs`: offline Node regression and contract tests.
 - `docs/CODEX_CONTENT_ROADMAP_2026_2027.md`: content plan, evidence labels, and attribution.
@@ -26,7 +26,7 @@ Read the nearby test and related acceptance documentation before editing a modul
 
 ```bash
 npm ci
-node --import tsx --test tests/nexus-watchlist-triage.test.mjs
+node --import tsx --test tests/nexusena-watchlist-triage.test.mjs
 npm test
 npm run typecheck
 npm run build

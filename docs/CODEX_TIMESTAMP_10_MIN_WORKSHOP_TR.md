@@ -28,7 +28,7 @@ git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
 cd nexus-devops-intelligence
 git rev-parse HEAD
 npm ci --no-audit --no-fund
-node --import tsx --test tests/nexus-panel-timestamps.test.mjs
+node --import tsx --test tests/nexusena-panel-timestamps.test.mjs
 ```
 
 `git rev-parse HEAD` çıktısını not et: test sonucu **ancak o kaynağa** aittir. İlgili dosyada üç üst düzey Node testi vardır: geçerli UTC örnekleri, geçersiz takvim/offset örnekleri ve daha önce Codex tarafından incelenmiş sınır durumları. **Beklenen davranış:** her üç test PASS; gerçek sonucu ve çıkış kodunu kendi terminalinden kaydet. Kurulum veya test çalışmazsa PASS yazma, `NOT RUN` ya da `FAIL` olarak raporla.
@@ -37,8 +37,8 @@ Windows'ta ağ, antivirüs veya npm önbelleği nedeniyle kurulum uzayabilir. Ö
 
 ## 3. Test ile uygulama arasındaki sözleşmeyi oku (2 dakika)
 
-- [Sentetik tarih testleri](../tests/nexus-panel-timestamps.test.mjs): `isPublicActionsSample` ve `isPublicPullSample` doğrulayıcılarına aynı girdi aileleri verilir.
-- [Gerçek doğrulama kodu](../src/lib/nexus-panel-validation.ts): kabul edilen UTC biçimi, takvim bileşenleri ve kaynak sınırları kontrol edilir.
+- [Sentetik tarih testleri](../tests/nexusena-panel-timestamps.test.mjs): `isPublicActionsSample` ve `isPublicPullSample` doğrulayıcılarına aynı girdi aileleri verilir.
+- [Gerçek doğrulama kodu](../src/lib/nexusena-panel-validation.ts): kabul edilen UTC biçimi, takvim bileşenleri ve kaynak sınırları kontrol edilir.
 - [Tarihsel düzeltme](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90): ilk hatayı gösteren test ve minimum kaynak düzeltmesi; değişiklik **Codex'e atfedilmemeli**.
 - [Gerçek Codex CLI test-first oturumu](CODEX_MXC_NATIVE_TEST_FIRST_PROOF_20261027.md): **ayrı, izole** bir Windows MXC çalışma alanında Codex önce 4 FAIL / 2 PASS, sonra 6/6 PASS gördü. Bu deneyin alternatif yaması, zaten mevcut üretim düzeltmesini tekrarladığı için tekrar birleştirilmedi.
 
@@ -46,11 +46,11 @@ Windows'ta ağ, antivirüs veya npm önbelleği nedeniyle kurulum uzayabilir. Ö
 
 ## 4. Kendi sentetik sınır testini tasarla (2 dakika)
 
-Fork ya da **ayrı çalışma dalında**, `tests/nexus-panel-timestamps.test.mjs` içindeki geçersiz örnekler dizisine `'2026-02-31T00:00:00Z'` eklemeyi deneyin. Daha sonra aynı hedef testini çalıştırın:
+Fork ya da **ayrı çalışma dalında**, `tests/nexusena-panel-timestamps.test.mjs` içindeki geçersiz örnekler dizisine `'2026-02-31T00:00:00Z'` eklemeyi deneyin. Daha sonra aynı hedef testini çalıştırın:
 
 ```bash
-node --import tsx --test tests/nexus-panel-timestamps.test.mjs
-git diff -- tests/nexus-panel-timestamps.test.mjs
+node --import tsx --test tests/nexusena-panel-timestamps.test.mjs
+git diff -- tests/nexusena-panel-timestamps.test.mjs
 ```
 
 Beklenen sözleşme: 31 Şubat hem Actions hem PR yanıtında reddedilmelidir. Bu alıştırma yalnızca **yerel test fikstürü** düzenler; gerçek GitHub API'sine veri yazmaz. Test sonucu beklenmedikse, hata mesajını inceleyin; koşulsuz PASS ilan etmeyin.
@@ -60,7 +60,7 @@ Beklenen sözleşme: 31 Şubat hem Actions hem PR yanıtında reddedilmelidir. B
 Bu istem **öneridir**, gerçekleşmiş yeni bir oturum iddiası değildir:
 
 ```text
-Bu kamuya açık NEXUS deposundaki tarih doğrulama sözleşmesini incele.
+Bu kamuya açık NEXUSENA deposundaki tarih doğrulama sözleşmesini incele.
 Önce sentetik testte 31 Şubat, Date.parse('1') ve UTC offset örneklerini
 beklenen davranışla karşılaştır. Değişiklik gerekirse yalnızca ilgili
 kaynak ve test dosyasını düzenle; tüm komutları ve tam Git SHA'yı raporla.

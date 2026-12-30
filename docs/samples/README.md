@@ -29,4 +29,7 @@ node --import tsx scripts/review-gallery.mjs engagements/sample-m5/report.json e
   1200 x 900 CSS pixels at 2x scale (2400 x 1800).
 - Gallery 4: 2 more anonymous GET requests for commit `50e969f`: 5 checks passing, 0 failing,
   0 pending at the time it was taken.
+- Re-rendered on 30 Dec 2026 from the committed JSON after the brand name changed to NEXUSENA. The
+  report data is still the 18 Dec 2026 snapshot; gallery 4 was read again for the same commit, with
+  the same result.
 - Every link in the report was opened and returned HTTP 200 (5 links, all on `https://github.com`).

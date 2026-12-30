@@ -1,4 +1,4 @@
-# NEXUS Hobby — Local API protection (not a global WAF)
+# NEXUSENA Hobby — Local API protection (not a global WAF)
 
 **Verified:** 13 October 2026  
 **Scope:** Vercel-hosted `/api/public-actions` and `/api/public-prs`; no account upgrade, new database, Redis store, scheduled job, or GitHub Actions.
@@ -35,7 +35,7 @@ This is **defense in depth**, not a reliable service-wide or globally distribute
 - Each serverless instance has its own counter. Multiple instances, regions, cold starts or restarts **do not share state**. Even a single Vercel region can have multiple instances.
 - Successful responses have their own public HTTP cache behavior, so some cache-hit requests do not execute this local guard. This is acceptable for conserving upstream reads but not reliable for metering every ingress request.
 - The guard does not prevent an adversary rotating through many real IPs. Shared IP addresses (e.g. corporate NAT) may receive 429 after combined legitimate requests.
-- A public deployment **still requires** a verified, enforced edge/global rate-limiting strategy and account usage agreement; the user's `nexus-public-api-limit` WAF rule currently reported in **Log** mode is only observational. Its saved scope/status could not be verified via the connector API.
+- A public deployment **still requires** a verified, enforced edge/global rate-limiting strategy and account usage agreement; the user's `nexusena-public-api-limit` WAF rule currently reported in **Log** mode is only observational. Its saved scope/status could not be verified via the connector API.
 - Do not present a Vercel-protected preview as public availability and do not silently disable Vercel Authentication.
 
 ## Manual evidence, no CI

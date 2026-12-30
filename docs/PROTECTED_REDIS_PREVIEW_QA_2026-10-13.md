@@ -11,12 +11,12 @@
 > 21-request live test. **DO NOT run `--confirm-21-request-test` without NEW
 > specific consent and an agreed Free quota strategy.** The protected Preview
 > currently serves older commit `e745c61`; Production serves `74cd0e3`.
-> For current actions read [R-01 manifest](NEXUS_RELEASE_CANDIDATE_MANIFEST_2026-10-14.md)
-> and [manual owner-gated release plan](NEXUS_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
+> For current actions read [R-01 manifest](NEXUSENA_RELEASE_CANDIDATE_MANIFEST_2026-10-14.md)
+> and [manual owner-gated release plan](NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
 
 
 
-**Status:** CI-free release test is implemented. **Not yet executed against a real Vercel Preview.** As of 13 October 2026, the NEXUS project has two server-only Upstash Redis variables scoped to **Production only**; Preview does not have them. The database owner confirmed **Upstash Free Tier / EU-CENTRAL-1**; command use and storage consumption have not been verified. The latest known production deployment is an older commit, so production cannot stand in for preview acceptance.
+**Status:** CI-free release test is implemented. **Not yet executed against a real Vercel Preview.** As of 13 October 2026, the NEXUSENA project has two server-only Upstash Redis variables scoped to **Production only**; Preview does not have them. The database owner confirmed **Upstash Free Tier / EU-CENTRAL-1**; command use and storage consumption have not been verified. The latest known production deployment is an older commit, so production cannot stand in for preview acceptance.
 
 ## Safety prerequisites (do not skip)
 
@@ -37,7 +37,7 @@ node scripts/verify-protected-redis-preview.mjs \
 
 The test's output is a small JSON summary. Expect `"state":"ready"` and `"reason":"redis-mode-preflight-passed"`. A protected Preview requiring a login may return `preview-authentication-required`; do not disable protection to bypass that gate.
 
-If the owner has **separately** provisioned an authorized *Preview-only* Vercel protection-bypass token, it can be passed to a temporary sandbox as the masked **`NEXUS_PREVIEW_PROTECTION_BYPASS` environment variable** (never on the command line, in a commit, in a screenshot or in a chat). The script sends it **only** to the exact NEXUS team Preview hostname and never follows redirects. This is optional and must not be borrowed from Production Redis credentials.
+If the owner has **separately** provisioned an authorized *Preview-only* Vercel protection-bypass token, it can be passed to a temporary sandbox as the masked **`NEXUS_PREVIEW_PROTECTION_BYPASS` environment variable** (never on the command line, in a commit, in a screenshot or in a chat). The script sends it **only** to the exact NEXUSENA team Preview hostname and never follows redirects. This is optional and must not be borrowed from Production Redis credentials.
 
 After preflight, account-owner review and confirmation to consume **21** origin requests, run:
 

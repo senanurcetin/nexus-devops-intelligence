@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { createJarvisMcpHandler } from '../src/lib/nexus-jarvis-mcp.ts';
 import { parsePublicRepository } from '../src/lib/github-public-actions.ts';
-import { triageWatchlist, watchlistMarkdown, WATCHLIST_MAX_REPOSITORIES } from '../src/lib/nexus-watchlist-triage.ts';
+import { triageWatchlist, watchlistMarkdown, WATCHLIST_MAX_REPOSITORIES } from '../src/lib/nexusena-watchlist-triage.ts';
 
 const fail = message => { process.stderr.write(`${message}\n`); process.exit(2); };
 

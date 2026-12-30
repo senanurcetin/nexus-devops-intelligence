@@ -1,8 +1,8 @@
-# NEXUS DevOps Intelligence — Öncelikli Çalışma Listesi
+# NEXUSENA DevOps Intelligence — Öncelikli Çalışma Listesi
 
 **Güncelleme:** 13 Ekim 2026  
 **Repo:** https://github.com/senanurcetin/nexus-devops-intelligence  
-**Amaç:** NEXUS'u bağımsız, güvenli, mobil uyumlu ve paylaşılabilir salt okunur bir GitHub DevOps Intelligence MVP'sine dönüştürmek.
+**Amaç:** NEXUSENA'u bağımsız, güvenli, mobil uyumlu ve paylaşılabilir salt okunur bir GitHub DevOps Intelligence MVP'sine dönüştürmek.
 
 > Çalışma modeli: **GitHub Actions, CircleCI veya başka hosted CI kullanılmayacak.** Kullanıcının bilgisayarına kurulum istenmeyecek. Kod GitHub üzerinden; testler gerekirse kısa süreli, manuel başlatılan bulut ortamında. Vercel'de Git-push auto-deploy etkinleştirilmeyecek.
 
@@ -54,7 +54,7 @@ Bu kontrol sonuçları manuel test edilen commit'lere aittir. Otomatik erişileb
 | 02 | SEC-02 | Tek WAF rate-limit kuralı ile iki anonim API'yi koruma | Hem `/api/public-actions` hem `/api/public-prs` kapsamda; normal istekler geçiyor, yoğun trafikte 429; bölge bazlı sayaç sınırlaması ve rollback belgelenmiş | [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) |
 | 03 | QA-01 | Ekran okuyucu ve kapsamlı klavye akışı | NVDA/VoiceOver ile repo arama, hata/boş/yükleniyor/sonuç durumları anlamlı okunuyor; klavye tuzağı yok, odak sırası doğrulandı | [#5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5) |
 | 04 | QA-02 | Tarayıcılar arası son kalite kontrolü | **Chromium, Firefox, WebKit otomatik testleri geçti.** Gerçek cihaz görsel incelemesi ve insan ekran okuyucu testi açık; [WebKit kanıtı](webkit-browser-qa-2026-10-13.md) | [#5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5) |
-| 05 | REL-01 | Manuel, commit-SHA'ya bağlı Vercel preview oluşturma | Ayrı NEXUS projesi, Git auto-deploy kapalı; proje erişim/SSO koruması ve hesap kotaları gözden geçirilmiş; kaynak SHA kaydedilmiş | [Yayın prosedürü](vercel-hobby-waf-release-runbook.md) |
+| 05 | REL-01 | Manuel, commit-SHA'ya bağlı Vercel preview oluşturma | Ayrı NEXUSENA projesi, Git auto-deploy kapalı; proje erişim/SSO koruması ve hesap kotaları gözden geçirilmiş; kaynak SHA kaydedilmiş | [Yayın prosedürü](vercel-hobby-waf-release-runbook.md) |
 | 06 | REL-02 | Preview URL üzerinde uçtan uca test | 200 ana sayfa; 400 hatalı repo; gerçek Actions ve PR örneği; 404/429/5xx kullanıcı mesajı; WAF, cache ve güvenlik başlıkları; mobil/masaüstü tarayıcı | Bu liste |
 | 07 | REL-03 | v0.1.0 release gate | Güncel test/typecheck/build/audit/smoke, kanıt linkleri, rollback, README ve CHANGELOG tamam; yalnızca doğrulanan sürümü etiketle | Bu liste |
 

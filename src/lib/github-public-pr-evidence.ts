@@ -4,7 +4,7 @@ import {
 import { parsePublicRepository } from './github-public-actions.ts';
 import {
   parsePublicPrNumber, summarizePublicPrVerification, type PublicPrVerification,
-} from './nexus-pr-evidence.ts';
+} from './nexusena-pr-evidence.ts';
 
 const invalid = (): ApiResult<never> => ({
   status: 502, body: { error: 'GitHub returned invalid pull request verification data.' },

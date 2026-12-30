@@ -8,7 +8,7 @@
 
 | Süre | Ekran görüntüsü/aksiyon | Anlatım |
 |---|---|---|
-| 0–12 sn | NEXUS GitHub deposu ve src/lib/nexus-panel-validation.ts | 'GitHub verilerinde küçük görünen bir tarih kontrolü, güvenilmeyen yanıtları yanlış kabul edebilir.' |
+| 0–12 sn | NEXUSENA GitHub deposu ve src/lib/nexusena-panel-validation.ts | 'GitHub verilerinde küçük görünen bir tarih kontrolü, güvenilmeyen yanıtları yanlış kabul edebilir.' |
 | 12–25 sn | Terminalde Date.parse('1') ile ISO karşılaştırma | 'JavaScript 1 değerini tarih gibi yorumlayabiliyor. Hedefimiz bu tür girdileri açıkça reddetmek.' |
 | 25–40 sn | test dosyası, ilk hedef test FAIL | 'Önce sentetik Actions ve PR fikstürleriyle hatayı yakalayan regresyon testini kurduk.' |
 | 40–59 sn | timestamp doğrulayıcısının diff'i | 'UTC ISO 8601 biçimini denetliyor ve takvimdeki taşmaları tarih dönüşümüyle kontrol ediyoruz.' |

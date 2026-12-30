@@ -1,11 +1,11 @@
 name: Bug report
-description: Report a reproducible NEXUS Community issue without sensitive data
+description: Report a reproducible NEXUSENA Community issue without sensitive data
 title: "[Bug] "
 body:
   - type: markdown
     attributes:
       value: |
-        NEXUS Community currently supports public GitHub repositories only.
+        NEXUSENA Community currently supports public GitHub repositories only.
         NEVER post tokens, API keys, private repository links, sensitive logs or personal data.
         Send security vulnerabilities privately using the contact in SECURITY.md.
   - type: input

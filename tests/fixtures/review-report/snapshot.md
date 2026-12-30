@@ -10,7 +10,7 @@ Schema `nexus.review-report/v1`. Generated 2026-12-18T10:00:30.000Z. Not a secur
 | Service | Snapshot review |
 | Requested by / reviewed by | ... / ... |
 | Review date (UTC) | 2026-12-18T10:00:30.000Z |
-| Tool version | NEXUS DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff) |
+| Tool version | NEXUSENA DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff) |
 | How it was produced | `npm run review:report -- example-org/example-repo` |
 | GitHub requests | 8 of a 18-request budget, anonymous GET only |
 

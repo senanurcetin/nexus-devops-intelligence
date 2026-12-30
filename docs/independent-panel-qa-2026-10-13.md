@@ -1,4 +1,4 @@
-# Independent NEXUS panel loading and edge rate-limit QA
+# Independent NEXUSENA panel loading and edge rate-limit QA
 
 **Verification date:** 13 October 2026  
 **Branch:** `feat/accessible-panel-resilience`  
@@ -6,7 +6,7 @@
 
 ## Changes
 
-- Extracted public browser response processing into `src/lib/nexus-panel-request.ts`; added six offline unit tests.
+- Extracted public browser response processing into `src/lib/nexusena-panel-request.ts`; added six offline unit tests.
 - GitHub Actions and PR panels now render their respective results as each request finishes, rather than waiting for both.
 - Cancelled/stale requests are ignored after a repository switch.
 - When the Vercel WAF returns an HTTP 429 HTML body, the interface displays a safe and specific retry message instead of an HTML/JSON parsing exception.

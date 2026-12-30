@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence — P0 verification and release gates
+# NEXUSENA DevOps Intelligence — P0 verification and release gates
 
 **Recorded:** 2026-10-13  
 **Repository:** `senanurcetin/nexus-devops-intelligence`  
@@ -32,7 +32,7 @@ Do not add GitHub Actions / CircleCI workflows, create paid resources without th
 
 **Scope verified:** team `team_sAoC03UJqqXy36NhZWBesgdg`, project `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`. Vercel's documented Hobby limit is **100 deployments per 86,400 seconds**; scope is the deployment owner (team/account), not this one project alone: https://vercel.com/docs/limits .
 
-The **two paged, non-overlapping, team-wide deployment-list queries** for the last ~24 hours returned **143 unique deployment IDs**. The target NEXUS DevOps project still had **0 deployments**.
+The **two paged, non-overlapping, team-wide deployment-list queries** for the last ~24 hours returned **143 unique deployment IDs**. The target NEXUSENA DevOps project still had **0 deployments**.
 
 | Project | Total deployments | Production | Preview / other target |
 | --- | ---: | ---: | ---: |
@@ -44,7 +44,7 @@ The **two paged, non-overlapping, team-wide deployment-list queries** for the la
 | **Team total** | **143** | **85** | **58** |
 | `nexus-devops-intelligence` | **0** | 0 | 0 |
 
-**Diagnosis:** the combined team volume is above the Hobby 100/day limit and explains why an otherwise new NEXUS project encounters `402 api-deployments-free-per-day`. The last 24-hour listing is observational, not an authoritative remaining-quota counter; blocked/unlisted attempts can make the provider's internal counter differ. Do **not** continuously retry `create_deployment`; count the rolling-window inventory until below the ceiling, preferably with a margin (e.g. 90 or fewer). An earlier 402 returned a 86400-second wait hint, not a verified reset timestamp. Community examples: https://community.vercel.com/t/vercel-deployment-failures/6146 and https://github.com/vercel/vercel/issues/17426 .
+**Diagnosis:** the combined team volume is above the Hobby 100/day limit and explains why an otherwise new NEXUSENA project encounters `402 api-deployments-free-per-day`. The last 24-hour listing is observational, not an authoritative remaining-quota counter; blocked/unlisted attempts can make the provider's internal counter differ. Do **not** continuously retry `create_deployment`; count the rolling-window inventory until below the ceiling, preferably with a margin (e.g. 90 or fewer). An earlier 402 returned a 86400-second wait hint, not a verified reset timestamp. Community examples: https://community.vercel.com/t/vercel-deployment-failures/6146 and https://github.com/vercel/vercel/issues/17426 .
 
 **Prevent recurrence:** request owner's approval before changing other projects. Disabling preview deployments *only* on `nexus-web-v2` and `vocab-master-olive` would have removed 40 historical preview entries, leaving **103** of these 143 requests, **still above 100** (assuming an otherwise identical day). Limiting small commits/merges to batch releases or selectively suppressing previews across more projects is required. Production deployments remain essential for other live apps; do not disable them without explicit authorization. Vercel git controls: https://vercel.com/docs/project-configuration/git-configuration .
 
@@ -65,7 +65,7 @@ The **two paged, non-overlapping, team-wide deployment-list queries** for the la
 
 **WAF remains an open P0 gate:**
 
-- Both `active` and `draft` firewall configuration readbacks still return **404 `Seawall Config not found`**. The user previously reported publishing the existing `nexus-public-api-limit` rule, but the last verified screenshot showed an incorrect **Equals `/api/public-`** matcher and **Then Log**. A published log rule does **not** enforce request throttling.
+- Both `active` and `draft` firewall configuration readbacks still return **404 `Seawall Config not found`**. The user previously reported publishing the existing `nexusena-public-api-limit` rule, but the last verified screenshot showed an incorrect **Equals `/api/public-`** matcher and **Then Log**. A published log rule does **not** enforce request throttling.
 - A **bounded 22-request diagnostic** against the production host used only malformed repository values (11 per path), so it did not issue GitHub upstream queries. All returned HTTP **400**; no `429` was observed. **Inconclusive:** the connector does not establish a single stable test-client IP, region or WAF counting key across those requests. Do **not** describe this as proof WAF is disabled or as proof that rate limits work.
 - An enforcing rule needs **Request Path → Starts With `/api/public-`**, fixed-window 60 seconds, 20 requests, by IP, then **Default (429)**, with the rate-limit pricing/usage dialog and review/publish procedure explicitly approved by the account owner. Verify *the existing rule*, never create an unapproved second Hobby rate-limit rule. See https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting .
 - If the existing rule already has these settings in Vercel's UI, collect the rule's scope/status, rule ID, matching traffic view and a safe same-IP reproduction. If dashboard cannot expose/edit/activate the rule or the active/draft API continues giving 404, escalate the provider-specific `Seawall Config not found` error with Vercel project/team IDs (but **never** auth tokens).

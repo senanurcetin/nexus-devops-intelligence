@@ -64,7 +64,7 @@ test('Snapshot freshness, schema and SSO shape required',()=>{
  const a=sample();delete a.project.ssoProtection;assert.throws(()=>run(a));
 });
 test('File reader rejects malformed JSON, symlink and oversize inventory',async t=>{
- const dir=await mkdtemp(join(tmpdir(),'nexus-preview-'));
+ const dir=await mkdtemp(join(tmpdir(),'nexusena-preview-'));
  const path=join(dir,'snapshot.json');
  try{
   await writeFile(path,JSON.stringify(sample()));

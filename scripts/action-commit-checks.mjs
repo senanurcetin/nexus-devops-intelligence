@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// GitHub Action entry point for action.yml. See src/lib/nexus-action-commit-checks.mjs.
-import { runAction } from '../src/lib/nexus-action-commit-checks.mjs';
+// GitHub Action entry point for action.yml. See src/lib/nexusena-action-commit-checks.mjs.
+import { runAction } from '../src/lib/nexusena-action-commit-checks.mjs';
 
 try {
   process.exitCode = await runAction();

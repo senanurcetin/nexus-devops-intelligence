@@ -2,7 +2,7 @@
 
 **Date:** 13 October 2026  
 **Branch:** `feat/tailwind4-ci-free-migration`  
-**Source:** Independent NEXUS DevOps Intelligence repository; not Ops-Copilot  
+**Source:** Independent NEXUSENA DevOps Intelligence repository; not Ops-Copilot  
 **Execution:** Temporary Vercel Sandbox with Node 24/npm 11, *no GitHub Actions or CircleCI*.
 
 ## Changes
@@ -23,7 +23,7 @@
 | Next.js 15.5.27 production build | Passed |
 | Full `npm audit --json`, including development packages | **0 vulnerabilities at the time checked** |
 | `npm run smoke:http` against local production server | Passed: homepage 200, invalid repository requests 400/no-store, live public GitHub samples |
-| Chromium at 375, 768, 1440px | Homepage HTTP 200, no horizontal overflow, NEXUS colors present, invalid repo form errors shown, no uncaught browser errors |
+| Chromium at 375, 768, 1440px | Homepage HTTP 200, no horizontal overflow, NEXUSENA colors present, invalid repo form errors shown, no uncaught browser errors |
 | Mobile repo switching | Selecting `vercel/next.js` updated live selection and returned without a browser error |
 | Keyboard focus | Search input could be focused |
 | Rapid repository switching (mocked API race) | Selecting `example/first` then `example/second` produced `Selected: example/second`; the stale first response was discarded, two current independent panel error states rendered and no uncaught JS errors occurred |

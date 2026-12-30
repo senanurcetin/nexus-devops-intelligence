@@ -27,8 +27,8 @@ test('Community Compose CLI resolves a loopback-only least-privilege service', t
   });
   assert.equal(check.status, 0, 'Compose config should parse without contacting a daemon: ' + check.stderr);
   const doc = JSON.parse(check.stdout);
-  assert.deepEqual(Object.keys(doc.services).sort(), ['nexus']);
-  const service = doc.services.nexus;
+  assert.deepEqual(Object.keys(doc.services).sort(), ['nexusena']);
+  const service = doc.services.nexusena;
   assert.ok(service.build, 'The service must build locally from this checkout');
   assert.equal(service.read_only, true, 'Community runtime must use an immutable root filesystem');
   assert.equal(service.privileged, undefined);

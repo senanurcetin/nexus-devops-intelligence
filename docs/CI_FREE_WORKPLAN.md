@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence — CI'sız ürün geliştirme planı
+# NEXUSENA DevOps Intelligence — CI'sız ürün geliştirme planı
 
 **Revizyon:** 13 Ekim 2026 · **Depo:** https://github.com/senanurcetin/nexus-devops-intelligence  
 **Çalışma modeli:** GitHub üzerinde sürüm kontrollü geliştirme; kısa süreli bulut sandbox'larında manuel doğrulama. Kullanıcının bilgisayarına kurulum yok.  
@@ -34,7 +34,7 @@
 | GitHub Actions / CircleCI | KULLANILMADI | Depoda workflow config yok |
 | Route-handler entegrasyon testleri | TAMAM | Gerçek NextRequest/NextResponse kullanılarak mock yanıt testleri; 33 test başarılı |
 | Etkileşimli browser / erişilebilirlik testi | KISMİ TAMAM | Chromium 375/768/1440 responsive, repo değiştirme; axe WCAG 2/2.1 A/AA kontrolünde 375/1440 için 0 ihlal; manuel ekran okuyucu ve cross-browser bekliyor |
-| Halka açık yayın | EKSİK | Vercel NEXUS projesi henüz canlı değil |
+| Halka açık yayın | EKSİK | Vercel NEXUSENA projesi henüz canlı değil |
 
 **Not:** Güncel Tailwind 4 kodu 33/33 test, tam TypeScript, production build, tam npm audit ve browser/axe kontrollerinden manuel bulut ortamında geçti. Ayrıntılar: [browser QA kaydı](tailwind4-browser-audit-2026-10-13.md). Bu bir public deploy veya tüm erişilebilirlik kriterlerinin manuel onayı değildir.
 
@@ -42,13 +42,13 @@
 
 - [ ] **Vercel WAF:** Hobby planda kullanılabilen tek bir rate-limit kuralıyla her iki public API endpoint'ini kapsa. Kuralı yayınlamadan önce Vercel fiyatlandırma koşullarını ve olası kullanım ücretlerini değerlendir. [Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
 - [ ] **Tarayıcı kapsamı:** Chromium responsive, form validasyonu, geçerli repo seçimi ve eski yanıt yarış durumu geçti; manuel ekran okuyucu, kapsamlı klavye ve cross-browser denetimi devam ediyor. [Issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
-- [ ] **Manuel preview:** Gerekli kontrollerden sonra yalnızca ayrı NEXUS Vercel projesinden, Git auto-deploy olmadan paylaşılabilir önizleme üret; URL'yi gerçek browser ve HTTP testlerinden geçir.
+- [ ] **Manuel preview:** Gerekli kontrollerden sonra yalnızca ayrı NEXUSENA Vercel projesinden, Git auto-deploy olmadan paylaşılabilir önizleme üret; URL'yi gerçek browser ve HTTP testlerinden geçir.
 
 ## Değişmez kısıtlar
 
 1. **GitHub Actions, CircleCI, GitLab CI ve benzeri CI çalıştırılmayacak**; workflow config dosyası eklenmeyecek.
 2. Kullanıcının bilgisayarında terminal, npm kurulumu veya yerel çalışma talep edilmeyecek.
-3. Ops-Copilot'a yeni NEXUS ürün kodu eklenmeyecek.
+3. Ops-Copilot'a yeni NEXUSENA ürün kodu eklenmeyecek.
 4. GitHub'a kod gönderilebilir; her değişiklikten sonra manuel cloud doğrulama yapılacak. Git tabanlı otomatik Vercel dağıtımı açılmayacak.
 5. Public MVP yalnızca anonim, sınırlandırılmış ve salt okunur GitHub REST API erişimi kullanacak. Tokenlar istemciye iletilmeyecek.
 6. GitHub PR mergeability belirsizliği, gerçek CI testi ve faturalandırma dakika bilgisi olduğu izlenimi oluşturulmayacak.
@@ -91,7 +91,7 @@
 
 ## Sprint 4 — Yayın hazırlığı ve manuel preview (P1)
 
-- [ ] Ayrı Vercel NEXUS projesini kontrol et: `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`. Proje Ops-Copilot'a bağlı olmayacak.
+- [ ] Ayrı Vercel NEXUSENA projesini kontrol et: `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`. Proje Ops-Copilot'a bağlı olmayacak.
 - [ ] Mevcut Vercel Hobby kota ve maliyet koşullarını kontrol et. **Git push ile otomatik deploy kapalı kalacak.**
 - [ ] Kaynağı doğrulanan SHA'dan **tek seferlik manuel preview** dağıtımı oluştur.
 - [ ] Preview URL'sinde gerçek API ve browser kontrolünü yeniden yap.

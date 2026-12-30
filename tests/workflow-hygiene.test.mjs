@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   analyzeWorkflowText, collectWorkflowObservations, MAX_WORKFLOW_BYTES, MAX_WORKFLOW_FILES, WORKFLOW_REQUEST_BUDGET,
-} from '../src/lib/nexus-workflow-hygiene.mjs';
+} from '../src/lib/nexusena-workflow-hygiene.mjs';
 
 const kinds = text => analyzeWorkflowText(text).items.map(i => i.kind).sort();
 

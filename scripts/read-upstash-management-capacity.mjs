@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 const API = 'https://api.upstash.com';
 const DB_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HELP = [
-  'NEXUS R2 UPSTASH MANAGEMENT READ-ONLY (never deploys, never a release approval)',
+  'NEXUSENA R2 UPSTASH MANAGEMENT READ-ONLY (never deploys, never a release approval)',
   'Default: no network, INCOMPLETE / exit 2.',
   'Explicit authorized run: npm run capacity:upstash:read-only -- --authorized-readonly --json',
   'PRIVATE env: UPSTASH_MANAGEMENT_EMAIL, UPSTASH_MANAGEMENT_API_KEY,',

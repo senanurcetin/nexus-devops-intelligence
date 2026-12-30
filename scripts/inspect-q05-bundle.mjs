@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CI-free post-build budget inspection for NEXUS page JavaScript.
+ * CI-free post-build budget inspection for NEXUSENA page JavaScript.
  * Usage: npm run build && npm run inspect:budget
  * Reads only local .next assets; never contacts Redis, GitHub or Vercel.
  * Per-asset gzip sums do not measure HTTP transfer, latency or hydration.

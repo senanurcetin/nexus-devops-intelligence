@@ -18,7 +18,7 @@ export function parseRepository(input) {
 async function readPublicJson(path, fetchImpl) {
   const response = await fetchImpl(`${API}${path}`, {
     method: 'GET',
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'nexus-oss-evidence/1.0', 'X-GitHub-Api-Version': '2022-11-28' },
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'nexusena-oss-evidence/1.0', 'X-GitHub-Api-Version': '2022-11-28' },
     signal: AbortSignal.timeout(10000),
   });
   if (!response?.ok) throw new Error(`GitHub API returned HTTP ${response?.status ?? 'unknown'} (evidence incomplete)`);

@@ -1,6 +1,6 @@
-# Contributing to NEXUS DevOps Intelligence
+# Contributing to NEXUSENA DevOps Intelligence
 
-Contributions are welcome as small, independently reviewable changes to this **public, MIT-licensed, read-only GitHub developer tool**. Opening a PR triggers the existing [Node quality GitHub Actions](.github/workflows/ci.yml), but it does not request Production deployment, live load tests or a paid cloud service. Do not manually dispatch additional workflows or expand CI scope/cost without review. Read the [first contributor guide](docs/COMMUNITY_FIRST_CONTRIBUTION.md), [architecture](docs/architecture.md), [security policy](SECURITY.md) and [release NO-GO](docs/NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
+Contributions are welcome as small, independently reviewable changes to this **public, MIT-licensed, read-only GitHub developer tool**. Opening a PR triggers the existing [Node quality GitHub Actions](.github/workflows/ci.yml), but it does not request Production deployment, live load tests or a paid cloud service. Do not manually dispatch additional workflows or expand CI scope/cost without review. Read the [first contributor guide](docs/COMMUNITY_FIRST_CONTRIBUTION.md), [architecture](docs/architecture.md), [security policy](SECURITY.md) and [release NO-GO](docs/NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
 
 ## Before editing
 
@@ -43,6 +43,6 @@ Same-repository pull requests get a read-only review comment from [Codex](https:
 
 ## Maintenance and release
 
-NEXUS now has an automatic, least-privilege [GitHub Actions Node quality workflow](.github/workflows/ci.yml) for PRs and `main`, plus optional local verification. For example, [PR #100's exact-head run](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184) passed clean `npm ci`, 389/389 Node tests, typecheck and build on Node 24. This confirms source quality **for that SHA only**, not a Docker or production release. Release claims require an immutable source SHA, reproducible install, independent acceptance tests, image digest, explicit owner approval, truthful changelog, an actual supported OS matrix and rollback evidence. A Git merge is **not** deployment or permission to publish. See the [release go/no-go ledger](docs/NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
+NEXUSENA now has an automatic, least-privilege [GitHub Actions Node quality workflow](.github/workflows/ci.yml) for PRs and `main`, plus optional local verification. For example, [PR #100's exact-head run](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184) passed clean `npm ci`, 389/389 Node tests, typecheck and build on Node 24. This confirms source quality **for that SHA only**, not a Docker or production release. Release claims require an immutable source SHA, reproducible install, independent acceptance tests, image digest, explicit owner approval, truthful changelog, an actual supported OS matrix and rollback evidence. A Git merge is **not** deployment or permission to publish. See the [release go/no-go ledger](docs/NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
 
 New contributors can use the [safe walkthrough and source map](docs/COMMUNITY_FIRST_CONTRIBUTION.md) to find a focused, testable task.

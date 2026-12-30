@@ -8,7 +8,7 @@
     "service": "Snapshot review",
     "requested_by": "",
     "reviewed_by": "",
-    "tool": "NEXUS DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff)",
+    "tool": "NEXUSENA DevOps Intelligence 0.0.0-test (ffffffffffffffffffffffffffffffffffffffff)",
     "produced_by": "npm run review:report -- example-org/example-repo",
     "request_count": 8,
     "request_budget": 18

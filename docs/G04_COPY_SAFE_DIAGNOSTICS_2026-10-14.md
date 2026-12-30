@@ -31,7 +31,7 @@ Exact code SHA `56c23805a55ec553d1e08a8d1e0451c01efc5e66` in an isolated Node24 
 - No browser JS uncaught errors, external-origin requests, or reported automated axe A/AA violations.
 - Six JS chunks **435,475 raw / 125,780 gzip bytes** under the existing 537,600 / 163,840 source budget.
 - `npm audit --json`: **0** reported vulnerabilities in the inspection.
-- **No** real NEXUS Preview/Production app-origin requests, Redis commands, SSO session reads, paid features or hosted CI.
+- **No** real NEXUSENA Preview/Production app-origin requests, Redis commands, SSO session reads, paid features or hosted CI.
 
 **Crucial limitation:** this is source-level evidence on the exact code SHA above. Existing deployed protected Preview `dpl_9sq98XLM2DZAgyBFZoFVUde2NucT` runs *older* app SHA `2b5fb7c379bd1f939f3b50f286edfb868ddb386a`. The new copy button and the earlier diagnostics disclosure are **not** present on that previous Preview. A new authorized, security-compliant exact-SHA SSO Preview deployment is required for user-facing acceptance, but the earlier retry was blocked by platform safety control and **must not be bypassed**.
 

@@ -1,6 +1,6 @@
 # Targeted retry and stale-response verification (2026-10-13)
 
-**Scope:** NEXUS DevOps Intelligence browser reliability and free-tier request conservation. Tests ran manually against a temporary local production build in an isolated **Vercel Sandbox**. The API handlers in the browser fixtures were intercepted by Playwright; **those fixtures are not represented as real GitHub data**. The separate `npm run smoke:http` test used real read-only public GitHub endpoints.
+**Scope:** NEXUSENA DevOps Intelligence browser reliability and free-tier request conservation. Tests ran manually against a temporary local production build in an isolated **Vercel Sandbox**. The API handlers in the browser fixtures were intercepted by Playwright; **those fixtures are not represented as real GitHub data**. The separate `npm run smoke:http` test used real read-only public GitHub endpoints.
 
 ## Change
 

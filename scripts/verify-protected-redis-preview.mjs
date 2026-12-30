@@ -8,11 +8,11 @@ const MAX_DURATION_MS = 55_000;
 
 /**
  * Restrict preview probes (and any protection-bypass header) to deployments
- * under the actual NEXUS project + Vercel team namespace. A matching prefix
+ * under the actual NEXUSENA project + Vercel team namespace. A matching prefix
  * under an arbitrary attacker-owned vercel.app host must not receive a token.
  * Production aliases and the main-branch alias are explicitly excluded.
  */
-export function safeNexusPreviewOrigin(input) {
+export function safeNexusenaPreviewOrigin(input) {
   try {
     const u = new URL(input);
     const hostname = u.hostname.toLowerCase();
@@ -56,7 +56,7 @@ export async function probeProtectedRedisPreview({
   authorizedRequests = 0,
   now = () => Date.now(),
 }) {
-  const origin = safeNexusPreviewOrigin(url);
+  const origin = safeNexusenaPreviewOrigin(url);
   if (!origin) return { state: 'blocked', reason: 'not-an-allowed-protected-preview', requests: 0,
     crossInstanceVerified: false, releaseAuthorized: false };
   // Authorization must agree with the requested test mode. No network,

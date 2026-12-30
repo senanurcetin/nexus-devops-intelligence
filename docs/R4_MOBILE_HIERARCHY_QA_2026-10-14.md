@@ -1,4 +1,4 @@
-# R4 — NEXUS mobile editorial density and source-provenance QA
+# R4 — NEXUSENA mobile editorial density and source-provenance QA
 
 **Inspection:** 14 October 2026 (Europe/Istanbul)  
 **Project:** senanurcetin/nexus-devops-intelligence only.  
@@ -7,9 +7,9 @@
 
 ## Concrete problem and fix
 
-The **old** NEXUS-branded 375px fixture screenshot on GitHub main d9c6cd76714fab8d86ee4040171603c960493dd6 placed almost the entire first 900 CSS-pixel viewport in the brand hero plus its long, repeated "limited preview" panel. The "Public GitHub repository" query began below the first viewport, pushing the application's primary task further down. The mobile repository sharing note was also squeezed into a half-width text column.
+The **old** NEXUSENA-branded 375px fixture screenshot on GitHub main d9c6cd76714fab8d86ee4040171603c960493dd6 placed almost the entire first 900 CSS-pixel viewport in the brand hero plus its long, repeated "limited preview" panel. The "Public GitHub repository" query began below the first viewport, pushing the application's primary task further down. The mobile repository sharing note was also squeezed into a half-width text column.
 
-The change intentionally preserves the NEXUS blue/navy/teal palette, hero masthead, meaningful source-provenance copy, the two source-loading statuses and receipt times while optimizing vertical information hierarchy:
+The change intentionally preserves the NEXUSENA blue/navy/teal palette, hero masthead, meaningful source-provenance copy, the two source-loading statuses and receipt times while optimizing vertical information hierarchy:
 
 - Mobile 320–640px: shorter **accurate** read-only product description and less redundant heading/badge text; compact hero gutters and typographic rhythm; no chart or dataset distortion.
 - Visible source coverage remains precise: **up to 10 workflow runs / up to 5 open PRs**, potentially pending merge states; no token, AI diagnosis, account-wide spend or deployment claim.

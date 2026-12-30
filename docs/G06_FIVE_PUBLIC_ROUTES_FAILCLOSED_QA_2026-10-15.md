@@ -32,7 +32,7 @@ The new assertions use the actual handlers, not a string-only lint heuristic. Th
 | npm audit | **0** vulnerabilities reported |
 | WebKit twelfth scenario for this source | **NOT RUN** — authorized Windows WebKit host offline |
 
-Browser regression uses localhost only and intercepts five API routes before they reach GitHub/Redis; zero external browser requests, page errors or detected automated axe violations. This is test hardening only; the source-facing NEXUS UI and runtime API behavior are unchanged by this PR.
+Browser regression uses localhost only and intercepts five API routes before they reach GitHub/Redis; zero external browser requests, page errors or detected automated axe violations. This is test hardening only; the source-facing NEXUSENA UI and runtime API behavior are unchanged by this PR.
 
 ## Unresolved release/security gate
 

@@ -1,6 +1,6 @@
-# First contribution and maintainer onboarding — NEXUS Community
+# First contribution and maintainer onboarding — NEXUSENA Community
 
-**Status:** documentation for the source repository; **not** an assertion of a published Docker Community release. The first localhost-only installer is in `main` since [merged #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) (28 Oct 2026); structured issue and PR forms are now live on `main` after [merged #82](https://github.com/senanurcetin/nexus-devops-intelligence/pull/82). The Docker installer still needs separate runtime acceptance. Start with [CONTRIBUTING](../CONTRIBUTING.md) and [release decision](NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
+**Status:** documentation for the source repository; **not** an assertion of a published Docker Community release. The first localhost-only installer is in `main` since [merged #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) (28 Oct 2026); structured issue and PR forms are now live on `main` after [merged #82](https://github.com/senanurcetin/nexus-devops-intelligence/pull/82). The Docker installer still needs separate runtime acceptance. Start with [CONTRIBUTING](../CONTRIBUTING.md) and [release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
 
 ## 1. What the product actually does
 
@@ -24,7 +24,7 @@ npm run build
 npm run dev
 ```
 
-Use Node **22.16+**, a working network/npm registry and the committed `package-lock.json`. The commands are **instructions**, not recent execution evidence; consult [release decision](NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md). To work on changed files, create a personal branch and pin the baseline commit, then rerun affected tests. `npm run lint` is **not provided on audited main**; do not claim it passes.
+Use Node **22.16+**, a working network/npm registry and the committed `package-lock.json`. The commands are **instructions**, not recent execution evidence; consult [release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md). To work on changed files, create a personal branch and pin the baseline commit, then rerun affected tests. `npm run lint` is **not provided on audited main**; do not claim it passes.
 
 ## 3. A safe example workflow
 
@@ -44,7 +44,7 @@ For technical reproductions, use injected GitHub fetch mocks and the tests in `t
 2. Choose **one** area: a source-evidence claim, a focused API error-path test, a link/docs correction, one privacy-safe UX fix, or accessibility reproduction.
 3. Define before/after and a test that would demonstrate a behavioral defect. Use mocked GitHub API responses and tiny synthetic fixtures; no third-party customer data, private log snippets, real credentials or real quota-stress tests.
 4. Make changes to the source and targeted `tests/*.test.mjs`, run `npm test`, `npm run typecheck`, `npm run build`. For Docker changes, follow [issue #81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) and provide actual Compose/Windows/Ubuntu evidence. Explicitly mark missing tests `NOT RUN`, not PASS.
-5. Open a narrow PR **in this NEXUS repository only when ready**, following any current PR template and describing exact SHA, test commands, failures, user-visible effects and AI assistance honestly. No new upstream third-party PR as part of this Sprint.
+5. Open a narrow PR **in this NEXUSENA repository only when ready**, following any current PR template and describing exact SHA, test commands, failures, user-visible effects and AI assistance honestly. No new upstream third-party PR as part of this Sprint.
 6. Handle maintainers' comments without unnecessary empty/trigger commits. Do not change license, deploy, tag, move production aliases, widen rate limits, enable costly runners or request real Redis stress without owner approval.
 
 ## 5. Issue reporting and contributor safety
@@ -59,16 +59,16 @@ For security issues follow [SECURITY.md](../SECURITY.md) privately, not a public
 | --- | --- | --- |
 | UI / accessible evidence | `src/app/page.tsx`, `globals.css` | Source link, mobile/browser state, no UI-only false green |
 | GitHub fetch and limit/error classification | `src/lib/github-public-client.ts` | Fixed API host, bounded GET, retry/fault matrix |
-| Workflow data and trends | `src/lib/github-public-actions.ts`, `nexus-workflow-trends.ts` | Partial/unknown safely differentiated |
-| PR mergeability and evidence | `src/lib/nexus-public-prs.ts`, `nexus-pr-evidence.ts` | Draft/unknown/confirmed states disjoint |
+| Workflow data and trends | `src/lib/github-public-actions.ts`, `nexusena-workflow-trends.ts` | Partial/unknown safely differentiated |
+| PR mergeability and evidence | `src/lib/nexusena-public-prs.ts`, `nexusena-pr-evidence.ts` | Draft/unknown/confirmed states disjoint |
 | Five API handler entry points | `src/app/api/public-*/route.ts` | 400 before external calls; 429, 503/no-store attribution |
-| Local/Redis admission | `src/lib/nexus-public-gate.ts`, `nexus-shared-rate-limit.ts` | No unsafe live stress or fake cross-instance proof |
+| Local/Redis admission | `src/lib/nexusena-public-gate.ts`, `nexusena-shared-rate-limit.ts` | No unsafe live stress or fake cross-instance proof |
 | Human/browser source QA | `tests/*.test.mjs`, `scripts/manual-browser-f01-f05.mjs` | Exact SHA + actual executed engine; never browser simulation called production verification |
 | Proposed Docker acceptance | [merged #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) + [#81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) | Loopback/nonroot/image/host/2-OS checks, source-only not sufficient |
 
 ## 7. How to earn real first users without invented metrics
 
-- First satisfy the [no-go register](NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md). Keep one tested, copy/paste local install path, documented failure cases and a plain unsupported-feature list.
+- First satisfy the [no-go register](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md). Keep one tested, copy/paste local install path, documented failure cases and a plain unsupported-feature list.
 - Use the project's own public GitHub repos for **three actual, manually recorded** read-only review sessions with before/after decisions and GitHub source links. Empty/not-run sessions do not count.
 - Once approved, add one truthful screenshot and an executable walkthrough using only a public sample repo. Do not present staged UI fixtures as real GitHub results.
 - Publish release notes/changelog that tie a signed-off tag to full source SHA and image digest; add a clear issues/discussions path and private security reporting.

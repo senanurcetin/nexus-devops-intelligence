@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Standalone read-only JARVIS bridge. No NEXUS service or paid provider API needed.
+// Standalone read-only JARVIS bridge. No NEXUSENA service or paid provider API needed.
 // node scripts/jarvis-commit-checks.mjs --json owner/repo <full-commit-sha>
 import { readFileSync } from 'node:fs';
 import { collectCommitChecks, validateCommitTarget } from '../src/lib/nexus-commit-checks.mjs';
@@ -35,7 +35,7 @@ if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
     if (json) {
       process.stdout.write(JSON.stringify(result, null, 2) + '\n');
     } else {
-      process.stdout.write('NEXUS DevOps commit: ' + repository + '@' + sha.slice(0, 12) + '\n');
+      process.stdout.write('NEXUSENA DevOps commit: ' + repository + '@' + sha.slice(0, 12) + '\n');
       process.stdout.write('Coverage: ' + result.coverage + '\n');
       process.stdout.write('Observed: ' + result.counts.failure + ' failing, ' +
         result.counts.pending + ' pending, ' + result.counts.success + ' passing check/status records\n');

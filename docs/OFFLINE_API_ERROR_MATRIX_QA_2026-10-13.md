@@ -1,12 +1,12 @@
 # Q-03 — offline API error-contract and no-leak regression matrix
 
-**Date:** 13 October 2026 · **Scope:** NEXUS DevOps Intelligence public read-only Actions and PR routes, plus browser API adapter.
+**Date:** 13 October 2026 · **Scope:** NEXUSENA DevOps Intelligence public read-only Actions and PR routes, plus browser API adapter.
 
 ## Design change
 
-The browser previously copied any server JSON `error` string of length 1–300 into the visible UI. NEXUS's own route responses are curated, but an unexpected reverse-proxy payload, future upstream code regression, or test intermediary could carry internal diagnostics in a short string.
+The browser previously copied any server JSON `error` string of length 1–300 into the visible UI. NEXUSENA's own route responses are curated, but an unexpected reverse-proxy payload, future upstream code regression, or test intermediary could carry internal diagnostics in a short string.
 
-Now the browser displays **only recognized literal public NEXUS/GitHub error-contract messages**. An unfamiliar or unsafe message is replaced with the generic public fallback `GitHub data is temporarily unavailable.`. The existing known-public 404, 429, 503, timeout, JSON-malformed and invalid-sample semantics remain; no raw intermediary HTML, credentials, upstream diagnostics, or arbitrary error details are displayed. Rate-limiting always remains explicit and handles numeric bounded `Retry-After` without automatic replay.
+Now the browser displays **only recognized literal public NEXUSENA/GitHub error-contract messages**. An unfamiliar or unsafe message is replaced with the generic public fallback `GitHub data is temporarily unavailable.`. The existing known-public 404, 429, 503, timeout, JSON-malformed and invalid-sample semantics remain; no raw intermediary HTML, credentials, upstream diagnostics, or arbitrary error details are displayed. Rate-limiting always remains explicit and handles numeric bounded `Retry-After` without automatic replay.
 
 **No server-side endpoint behavior or Redis thresholds changed.** No dependency was added.
 

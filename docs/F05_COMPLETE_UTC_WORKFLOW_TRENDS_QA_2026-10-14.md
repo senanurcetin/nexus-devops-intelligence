@@ -8,7 +8,7 @@ GitHub's [list workflow runs for a repository](https://docs.github.com/en/rest/a
 
 **Scope decision: seven fully completed UTC calendar dates** ending no later than yesterday and at most 30 completed UTC dates ago. The browser selects yesterday; server parses and bounds `end=YYYY-MM-DD`, then builds the fixed UTC inclusive `created=YYYY-MM-DDT00:00:00Z..YYYY-MM-DDT23:59:59Z` range. No rolling-hour window, local DST conversion, arbitrary years, multi-page fanout or background poll.
 
-| Operation | New NEXUS requests | Configured shared Redis origin admissions | New uncached GitHub GETs |
+| Operation | New NEXUSENA requests | Configured shared Redis origin admissions | New uncached GitHub GETs |
 | --- | ---: | ---: | ---: |
 | Normal dashboard load / repo share URL / F-01 export / filters | **0** | **0** | **0** |
 | Explicit **Load 7-day UTC trend** click | **1** | **1** | **exactly 1 maximum** |

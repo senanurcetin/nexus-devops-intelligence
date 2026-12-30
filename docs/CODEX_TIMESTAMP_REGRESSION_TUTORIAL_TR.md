@@ -4,7 +4,7 @@
 
 ## 1. Problem ve neden önemli?
 
-NEXUS DevOps Intelligence, public GitHub Actions ve PR özetlerini okur. Tarayıcıdaki sınır denetimi, gelen zaman damgaları için yalnızca JavaScript Date.parse() sonucunun sonlu olmasına bakıyordu. Ancak Date.parse('1'), 2001-01-01 tarihine dönüşebilir; 2026-02-30 gibi imkânsız tarihler de sonraki aya taşınabilir. Bu nedenle güvenilmeyen bir API yanıtındaki sahte tarih, geçerli örnek olarak kabul edilebilirdi.
+NEXUSENA DevOps Intelligence, public GitHub Actions ve PR özetlerini okur. Tarayıcıdaki sınır denetimi, gelen zaman damgaları için yalnızca JavaScript Date.parse() sonucunun sonlu olmasına bakıyordu. Ancak Date.parse('1'), 2001-01-01 tarihine dönüşebilir; 2026-02-30 gibi imkânsız tarihler de sonraki aya taşınabilir. Bu nedenle güvenilmeyen bir API yanıtındaki sahte tarih, geçerli örnek olarak kabul edilebilirdi.
 
 Beklenen davranış: public GitHub verilerinde ISO 8601 UTC 'YYYY-MM-DDTHH:mm:ss[.fraction]Z' biçimi kabul edilmeli; tarih olmayan, takvimde geçersiz, alternatif RFC tarih biçimleri ve saat dilimi ofsetleri tarayıcı sınırında reddedilmeli. Bu, sunucu tarafındaki doğrulamaların yerini almaz.
 
@@ -13,17 +13,17 @@ Beklenen davranış: public GitHub verilerinde ISO 8601 UTC 'YYYY-MM-DDTHH:mm:ss
 - Hedef depo: https://github.com/senanurcetin/nexus-devops-intelligence
 - Referans ana dal commit'i: bb0500a75df5800fb6590d4398b0b7dc700eebf7
 - Başlangıç kaynak dosyası Git blob SHA: 8c03cb8d8e417338e6a8aa7d7df0bce0880af27a
-- Etkilenen kod: src/lib/nexus-panel-validation.ts, hem isPublicActionsSample hem isPublicPullSample.
+- Etkilenen kod: src/lib/nexusena-panel-validation.ts, hem isPublicActionsSample hem isPublicPullSample.
 - İzole dal: content/codex-timestamp-regression-20261027.
 - Mevcut taslak PR #80 Docker/self-hosting kapsamındadır; bu çalışma Docker, release, deployment veya ücretli hizmetleri değiştirmez.
 
 ## 3. Önce testi kır: gerçek çevrimdışı yeniden üretim
 
-Bağımsız dosya tests/nexus-panel-timestamps.test.mjs sentetik Actions ve PR yanıtları içerir. Geçerli örnekler 2026-10-13T11:00:00Z, 2026-10-13T11:00:00.123Z ve artık yıldaki 2024-02-29T23:59:59Z biçimleridir. Reddedilmesi gereken örnekler: '1', '2026-02-30T11:00:00Z', '2026-04-31T11:00:00Z', '+03:00' ofsetli zaman, RFC 1123 tarih ve yalnızca YYYY-MM-DD.
+Bağımsız dosya tests/nexusena-panel-timestamps.test.mjs sentetik Actions ve PR yanıtları içerir. Geçerli örnekler 2026-10-13T11:00:00Z, 2026-10-13T11:00:00.123Z ve artık yıldaki 2024-02-29T23:59:59Z biçimleridir. Reddedilmesi gereken örnekler: '1', '2026-02-30T11:00:00Z', '2026-04-31T11:00:00Z', '+03:00' ofsetli zaman, RFC 1123 tarih ve yalnızca YYYY-MM-DD.
 
 Başlangıç kaynak blob'uyla eşleştiği Git SHA üzerinden denetlenen yerel dosyada, yalnızca hedef test Node v22.16.0 ile çalıştırıldı:
 
-    node --experimental-strip-types --test tests/nexus-panel-timestamps.test.mjs
+    node --experimental-strip-types --test tests/nexusena-panel-timestamps.test.mjs
 
 **Önce:** 2 alt testten 1 PASS / 1 FAIL. Reddedilmesi beklenen '1' değerini Actions örneği için kabul ettiği doğrulandı ('true !== false'). Bu, tüm proje test paketi değildir.
 
@@ -39,14 +39,14 @@ Başlangıç kaynak blob'uyla eşleştiği Git SHA üzerinden denetlenen yerel d
 
 Yama uygulandıktan sonra aynı çevrimdışı hedef test Node v22.16.0 üzerinde yeniden çalıştırıldı: **2/2 PASS, 0 FAIL**.
 
-**Windows kaynak testleri (27 Ekim 2026):** İzole, temiz GitHub klonunda `ba1974f1cdbedc203f1730ea5c8b660f61e64bb6` commit'i, Node v24.13.0 ve npm 11.6.2 ile doğrulandı. `npm ci --ignore-scripts --no-audit --no-fund`: PASS; `node --import tsx --test tests/nexus-panel-timestamps.test.mjs`: **2/2 PASS**; `npm test`: **240/240 PASS**; `npm run typecheck`: PASS; `npm run build`: PASS (Next.js 15.5.27). Build kaynak kodu değiştirmedi; otomatik üretilen `next-env.d.ts` farkı yerel klonda geri alındı. Bunlar **CI veya Production kabulü değildir**.
+**Windows kaynak testleri (27 Ekim 2026):** İzole, temiz GitHub klonunda `ba1974f1cdbedc203f1730ea5c8b660f61e64bb6` commit'i, Node v24.13.0 ve npm 11.6.2 ile doğrulandı. `npm ci --ignore-scripts --no-audit --no-fund`: PASS; `node --import tsx --test tests/nexusena-panel-timestamps.test.mjs`: **2/2 PASS**; `npm test`: **240/240 PASS**; `npm run typecheck`: PASS; `npm run build`: PASS (Next.js 15.5.27). Build kaynak kodu değiştirmedi; otomatik üretilen `next-env.d.ts` farkı yerel klonda geri alındı. Bunlar **CI veya Production kabulü değildir**.
 
 **Tarihsel güvenlik bulgusu:** İlk testte `next@15.5.27` üzerinde `npm audit` bir kritik bulgu verdi ([GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw)). Bu bulgu **ayrı [PR #91](https://github.com/senanurcetin/nexus-devops-intelligence/pull/91)** ile Next.js `15.5.28`e geçilerek giderildi. PR #92'deki güncel test kaynak ağacında **241/241 test PASS**, TypeScript ve Next.js build PASS, `npm audit` **0 bulgu** doğrulandı. Bu sonuçlar Production deployment onayı değildir.
 
 Yeni test GitHub reposuna da eklendi. Normal paket bağımlılıklarının bulunduğu bir ortamda aşağıdaki komutlar ayrıca çalıştırılmalıdır:
 
     npm ci
-    node --import tsx --test tests/nexus-panel-timestamps.test.mjs
+    node --import tsx --test tests/nexusena-panel-timestamps.test.mjs
     npm test
     npm run typecheck
     npm run build
@@ -57,7 +57,7 @@ Yeni test GitHub reposuna da eklendi. Normal paket bağımlılıklarının bulun
 
 27 Ekim'de iki ayrı Codex katkısı gerçekleşti: [#92](https://github.com/senanurcetin/nexus-devops-intelligence/pull/92) için kaynak metninden altı tarih sınırı önerisi ve [ikinci bağımsız Codex CLI oturumu](CODEX_INDEPENDENT_TEST_FIRST_EVIDENCE_20261027.md) için bir sentetik test dosyası ile alternatif yama önerisi. İkinci çalışmada harici Node komutu önce **exit 1**, önerilen düzeltme haricen uygulandıktan sonra **2/2 PASS, exit 0** verdi. Bu, Codex'in kendi terminalinde testleri çalıştırdığı anlamına gelmez. Aynı iş akışını yeni, bağımsız bir kaynak klonunda tekrarlamak için aşağıdaki prompt kullanılabilir:
 
-> NEXUS DevOps Intelligence deposundaki src/lib/nexus-panel-validation.ts zaman damgası denetimini incele. Date.parse('1') ve 2026-02-30 örneklerini önce yalnızca çevrimdışı sentetik testlerle yeniden üret; başlangıç testini çalıştırıp çıktıyı kaydet. Sonra en küçük güvenli ISO 8601 UTC düzeltmesini yap, aynı testleri ve mevcut uygun doğrulamaları çalıştır. Başka branch'lere dokunma, Vercel/GitHub Actions tetikleme, Production'a deploy yapma, gizli bilgi isteme. Uygulanan komutları, başarısızlıkları, gerçek test çıktılarını ve commit SHA'yı açıkça raporla.
+> NEXUSENA DevOps Intelligence deposundaki src/lib/nexusena-panel-validation.ts zaman damgası denetimini incele. Date.parse('1') ve 2026-02-30 örneklerini önce yalnızca çevrimdışı sentetik testlerle yeniden üret; başlangıç testini çalıştırıp çıktıyı kaydet. Sonra en küçük güvenli ISO 8601 UTC düzeltmesini yap, aynı testleri ve mevcut uygun doğrulamaları çalıştır. Başka branch'lere dokunma, Vercel/GitHub Actions tetikleme, Production'a deploy yapma, gizli bilgi isteme. Uygulanan komutları, başarısızlıkları, gerçek test çıktılarını ve commit SHA'yı açıkça raporla.
 
 **Kanıt ayrımı:** Codex gerçekten yeni bir sentetik test dosyası üretti ve ikinci bir doğrulama algoritması önerdi. İlk uygulama düzeltmesinin [#90](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90) kodu ise **GPT-6 destekli** olarak yazıldı. Codex'in alternatif yaması yalnızca izole çalışma ve karşılaştırma için haricen uygulandı; mevcut `main` doğrulayıcısı geniş Codex testiyle de geçtiğinden gereksiz üretim değişikliği yapılmadı. Uygulanan gerçek komut, başarısızlık, SHA ve sınırlamalar [kanıt dosyasında](CODEX_INDEPENDENT_TEST_FIRST_EVIDENCE_20261027.md) açıklanır.
 

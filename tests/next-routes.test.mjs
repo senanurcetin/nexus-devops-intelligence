@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
 import { GET as actionsGET } from '../src/app/api/public-actions/route.ts';
 import { GET as pullsGET } from '../src/app/api/public-prs/route.ts';
-import { coordinatePublicQuery } from '../src/lib/nexus-public-gate.ts';
+import { coordinatePublicQuery } from '../src/lib/nexusena-public-gate.ts';
 
 // These are Next.js route-handler tests: requests pass through actual NextRequest
 // and NextResponse. Outbound calls are intercepted locally; no CI is invoked.

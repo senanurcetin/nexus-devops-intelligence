@@ -2,7 +2,7 @@
 
 > **Independent portfolio, not an OpenAI endorsement.** Application and selection status are not asserted. This page separates real Codex CLI execution from GPT-6-assisted code and from planned video/content. The open-source repository is MIT-licensed; no production deployment, external review approval or commercial readiness is implied.
 
-**Project:** [NEXUS DevOps Intelligence](../README.md), a read-only Next.js/TypeScript tool for bounded inspection of **public** GitHub Actions workflow runs and pull-request states. It provides source-linked, sample-limited evidence and never grants permission to merge or release.
+**Project:** [NEXUSENA DevOps Intelligence](../README.md), a read-only Next.js/TypeScript tool for bounded inspection of **public** GitHub Actions workflow runs and pull-request states. It provides source-linked, sample-limited evidence and never grants permission to merge or release.
 
 **Audience and contribution focus:** Turkish-speaking beginners and intermediate developers learning Codex-assisted software engineering, security boundaries, reproducible tests and responsible review. Practical examples also connect to data analysis and industrial-automation software quality. Content should be accessible without private data, a paid cloud account or hosted CI.
 
@@ -39,7 +39,7 @@ The distinction between original correction, later Codex suggestions and separat
 
 ## ~30-second introduction video — suggested Turkish narration
 
-> Merhaba, veri analizi ve endüstriyel otomasyon geçmişi olan bir açık kaynak geliştiricisiyim. NEXUS DevOps Intelligence üzerinde Codex kullanarak gerçek bir test-first hata ayıklama deneyimi yaptım. Önce hatayı gösteren testleri çalıştırdık, sonra düzeltmeyi doğruladık. Codex Ambassador olarak bu tür deneyleri herkesin tekrarlayabileceği Türkçe eğitimlere dönüştürmek, yeni geliştiricilerin güvenli ve kanıta dayalı kod yazmasına katkı sunmak istiyorum.
+> Merhaba, veri analizi ve endüstriyel otomasyon geçmişi olan bir açık kaynak geliştiricisiyim. NEXUSENA DevOps Intelligence üzerinde Codex kullanarak gerçek bir test-first hata ayıklama deneyimi yaptım. Önce hatayı gösteren testleri çalıştırdık, sonra düzeltmeyi doğruladık. Codex Ambassador olarak bu tür deneyleri herkesin tekrarlayabileceği Türkçe eğitimlere dönüştürmek, yeni geliştiricilerin güvenli ve kanıta dayalı kod yazmasına katkı sunmak istiyorum.
 
 **Recording requirements:** approximately 30 seconds, spoken naturally in Turkish. Screen/video must be recorded by the applicant and uploaded to an accessibly shared link; the video is not generated or uploaded by this repository. Remove any secret, private directory, API token or identifying local-session detail. The official application requires a video link accessible to anyone with the link; it need not be indexed publicly.
 
@@ -51,7 +51,7 @@ The distinction between original correction, later Codex suggestions and separat
 
 **First contribution (English, short form):**
 
-> I'll publish a Turkish, beginner-friendly test-first debugging walkthrough using real Codex CLI evidence from NEXUS DevOps Intelligence. It will show a failing GitHub timestamp fixture, a minimal fix, the same tests passing, source-linked PRs, limitations, and a reproducible exercise. I will share an accessible video/demo and gather actionable questions for a follow-up tutorial.
+> I'll publish a Turkish, beginner-friendly test-first debugging walkthrough using real Codex CLI evidence from NEXUSENA DevOps Intelligence. It will show a failing GitHub timestamp fixture, a minimal fix, the same tests passing, source-linked PRs, limitations, and a reproducible exercise. I will share an accessible video/demo and gather actionable questions for a follow-up tutorial.
 
 Responses should be edited to the applicant's own voice and checked against the form's field length and actual evidence. A draft is not proof of a submitted or accepted application.
 

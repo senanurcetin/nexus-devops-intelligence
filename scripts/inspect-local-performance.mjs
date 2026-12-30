@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
 import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
-import { summarizePublicPullRequests } from '../src/lib/nexus-public-prs.ts';
+import { summarizePublicPullRequests } from '../src/lib/nexusena-public-prs.ts';
 
 const input = new URL(process.env.NEXUS_BROWSER_BASE_URL || 'http://127.0.0.1:3000/');
 if (input.protocol !== 'http:' || !['127.0.0.1','localhost','[::1]'].includes(input.hostname) ||
@@ -53,16 +53,16 @@ try {
       let apiGets=0, externalBlocked=0;
       page.on('pageerror',err=>pageErrors.push(err.name));
       await ctx.addInitScript(() => {
-        window.__nexusLab = {lcpMs:null,cls:0};
+        window.__nexusenaLab = {lcpMs:null,cls:0};
         try {
           new PerformanceObserver(list=>{
-            for(const e of list.getEntries()) window.__nexusLab.lcpMs=e.startTime;
+            for(const e of list.getEntries()) window.__nexusenaLab.lcpMs=e.startTime;
           }).observe({type:'largest-contentful-paint',buffered:true});
         } catch {}
         try {
           new PerformanceObserver(list=>{
             for(const e of list.getEntries()){
-              if (!e.hadRecentInput) window.__nexusLab.cls+=e.value;
+              if (!e.hadRecentInput) window.__nexusenaLab.cls+=e.value;
             }
           }).observe({type:'layout-shift',buffered:true});
         } catch {}
@@ -97,8 +97,8 @@ try {
           const paint=performance.getEntriesByName('first-contentful-paint')[0];
           return {
             fcpMs:paint?.startTime??null,
-            lcpMs:window.__nexusLab?.lcpMs??null,
-            cls:window.__nexusLab?.cls??null,
+            lcpMs:window.__nexusenaLab?.lcpMs??null,
+            cls:window.__nexusenaLab?.cls??null,
             domContentLoadedMs:nav?.domContentLoadedEventEnd??null,
             loadMs:nav?.loadEventEnd??null,
             documentWidth:document.documentElement.scrollWidth,

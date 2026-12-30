@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Manual, CI-free HTTP smoke test against a running NEXUS production server.
+ * Manual, CI-free HTTP smoke test against a running NEXUSENA production server.
  * Never triggers a GitHub Actions or CircleCI workflow. Public GitHub API
  * requests are sampled, may be rate limited, and incur no billed CI minutes.
  *
@@ -28,7 +28,7 @@ async function request(path, expectedStatus, contentType) {
 }
 
 const page = await request('/', 200, /text\/html/);
-assert.match(page.body, /NEXUS/);
+assert.match(page.body, /NEXUSENA/);
 const defenses = [
   ['x-content-type-options', 'nosniff'],
   ['x-frame-options', 'DENY'],
@@ -38,7 +38,7 @@ for (const [name, expected] of defenses) {
   assert.equal(page.response.headers.get(name), expected, `Missing security header ${name}`);
 }
 assert.match(page.response.headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/);
-console.log('PASS: homepage renders NEXUS with anti-framing, nosniff and referrer headers (200).');
+console.log('PASS: homepage renders NEXUSENA with anti-framing, nosniff and referrer headers (200).');
 
 for (const api of ['/api/public-actions', '/api/public-prs']) {
   const invalid = await request(`${api}?repository=not-a-repository`, 400, /application\/json/);

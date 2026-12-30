@@ -1,4 +1,4 @@
-// Zero-cost, read-only GitHub commit-check collector for NEXUS JARVIS.
+// Zero-cost, read-only GitHub commit-check collector for NEXUSENA JARVIS.
 // Includes GitHub Checks (GitHub Actions / installed apps) and legacy commit statuses
 // (CircleCI publishes these by default). Anonymous by default; optional GitHub token
 // for private repositories is used only with NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN=1.
@@ -156,7 +156,7 @@ async function githubJson(fetcher, url, authorization) {
       headers: {
         Accept: 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'nexus-devops-jarvis-commit-checks',
+        'User-Agent': 'nexusena-devops-jarvis-commit-checks',
         ...(authorization ? { Authorization: 'Bearer ' + authorization } : {}),
       },
       redirect: 'error', signal: AbortSignal.timeout(12_000),

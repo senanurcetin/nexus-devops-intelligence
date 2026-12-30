@@ -13,7 +13,7 @@ Fill the `<...>` fields per engagement.
 | Repository reviewed | `<owner/name>` (public GitHub repository only) |
 | Requested by / reviewed by | `<name>` / `<human reviewer>` |
 | Review date (UTC) | `<YYYY-MM-DDTHH:MM:SSZ>` |
-| Tool version | NEXUS DevOps Intelligence `<git commit SHA>`, digest schema `nexus.devops.jarvis-digest/v1` |
+| Tool version | NEXUSENA DevOps Intelligence `<git commit SHA>`, digest schema `nexus.devops.jarvis-digest/v1` |
 | How it was produced | `devops_repo_digest` (Jarvis MCP) or `npm run jarvis:digest -- <owner/name>`; Evidence Brief / Investigation Handoff exports |
 
 ## 2. What this deliverable contains
@@ -42,7 +42,7 @@ Fill the `<...>` fields per engagement.
 
 ## 5. Data handling
 
-- The service runs on the customer's own machine (loopback `127.0.0.1` only); nothing is uploaded to a NEXUS service.
+- The service runs on the customer's own machine (loopback `127.0.0.1` only); nothing is uploaded to a NEXUSENA service.
 - The only outbound requests are anonymous reads of public GitHub endpoints. No credentials, tokens or private repositories.
 - No write action is possible through the adapter (`mode: read_only`, `write_actions: []`, `release_authorized: false`, `merge_approval: false`).
 
@@ -87,4 +87,4 @@ Open owner decisions: refund rule, invoicing entity, delivery targets, and wheth
 them. Prices and currency were approved on 18 Dec 2026.
 
 ---
-Related: `JARVIS_INTEGRATION.md` (digest contract, handoff, limits), `NEXUS_ADVANCED_PRODUCT_ARCHITECTURE_2026-10-27.md` (P1-P3 scope).
+Related: `JARVIS_INTEGRATION.md` (digest contract, handoff, limits), `NEXUSENA_ADVANCED_PRODUCT_ARCHITECTURE_2026-10-27.md` (P1-P3 scope).

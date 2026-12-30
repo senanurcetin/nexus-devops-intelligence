@@ -13,7 +13,7 @@ Schema `nexus.review-report/v1`. Generated 2026-12-18T14:48:11.362Z. Not a secur
 | Service | Snapshot review |
 | Requested by / reviewed by | Sample (no customer) / ... |
 | Review date (UTC) | 2026-12-18T14:48:11.362Z |
-| Tool version | NEXUS DevOps Intelligence 0.5.0 (50e969f0c603dec1ce4e3435a3be21fd39dfeb3f) |
+| Tool version | NEXUSENA DevOps Intelligence 0.5.0 (50e969f0c603dec1ce4e3435a3be21fd39dfeb3f) |
 | How it was produced | `npm run review:report -- senanurcetin/nexus-devops-intelligence` |
 | GitHub requests | 13 of a 18-request budget, anonymous GET only |
 

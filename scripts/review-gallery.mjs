@@ -7,8 +7,8 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { collectCommitChecks } from '../src/lib/nexus-commit-checks.mjs';
-import { formatSummary } from '../src/lib/nexus-action-commit-checks.mjs';
-import { markdownToPrintHtml, renderReportHtml, renderReportMarkdown, REVIEW_REPORT_SCHEMA } from '../src/lib/nexus-review-report.mjs';
+import { formatSummary } from '../src/lib/nexusena-action-commit-checks.mjs';
+import { markdownToPrintHtml, renderReportHtml, renderReportMarkdown, REVIEW_REPORT_SCHEMA } from '../src/lib/nexusena-review-report.mjs';
 
 const [reportPath, outDir, ...rest] = process.argv.slice(2);
 const opt = name => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : undefined; };
@@ -49,7 +49,7 @@ if (gateSha) {
   const gate = formatSummary(repository, gateSha.toLowerCase(), result);
   pages['gallery-4-deploy-gate-summary.html'] = markdownToPrintHtml('Deploy gate job summary', [
     '# Deploy gate: GitHub Actions job summary',
-    '> Text the NEXUS commit checks Action writes to the job summary, reproduced locally for one commit.',
+    '> Text the NEXUSENA commit checks Action writes to the job summary, reproduced locally for one commit.',
     gate.replace(/^### /m, '## '),
   ].join('\n'));
 }

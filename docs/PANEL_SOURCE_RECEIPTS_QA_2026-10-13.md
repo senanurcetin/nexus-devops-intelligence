@@ -1,6 +1,6 @@
 # Q-01 / Q-02 — independent panel receipts and browser race verification
 
-**Date:** 13 October 2026 · **Scope:** NEXUS read-only dashboard · **Manual CI-free testing only**
+**Date:** 13 October 2026 · **Scope:** NEXUSENA read-only dashboard · **Manual CI-free testing only**
 
 ## Change
 

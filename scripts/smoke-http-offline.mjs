@@ -39,7 +39,7 @@ async function check(path, status, type) {
     const parsed = JSON.parse(body);
     assert.equal(typeof parsed.error, 'string', path + ': safe error payload');
   } else {
-    assert.match(body, /NEXUS/, path + ': rendered title');
+    assert.match(body, /NEXUSENA/, path + ': rendered title');
     assert.equal(response.headers.get('x-frame-options'), 'DENY', path + ': anti-framing');
     assert.match(response.headers.get('content-security-policy') || '', /frame-ancestors 'none'/, path + ': CSP');
   }

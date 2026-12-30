@@ -1,6 +1,6 @@
 # Support
 
-NEXUS DevOps Intelligence is maintained in public on GitHub. All support happens
+NEXUSENA DevOps Intelligence is maintained in public on GitHub. All support happens
 there, so answers stay searchable for the next person.
 
 | You need… | Go to |

@@ -3,7 +3,7 @@ import { githubGet, upstreamError, type ApiResult, type GitHubFetcher } from './
 import {
   parsePublicRunId, validateFailedRunIdentity, summarizePublicRunEvidence,
   type PublicRunEvidence,
-} from './nexus-workflow-run-evidence.ts';
+} from './nexusena-workflow-run-evidence.ts';
 
 const invalid = (): ApiResult<never> => ({
   status: 502, body: { error: 'GitHub returned invalid workflow job evidence.' },

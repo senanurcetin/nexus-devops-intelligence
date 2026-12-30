@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence
+# NEXUSENA DevOps Intelligence
 
 [![Node quality](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml) [![CodeQL](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/senanurcetin/nexus-devops-intelligence/badge)](https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexus-devops-intelligence) [![Release](https://img.shields.io/github/v/release/senanurcetin/nexus-devops-intelligence)](https://github.com/senanurcetin/nexus-devops-intelligence/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -23,21 +23,21 @@ permissions:
   statuses: read
 
 steps:
-  - id: nexus
+  - id: nexusena
     uses: senanurcetin/nexus-devops-intelligence@v0.5.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
       fail-on-failure: "true"       # fail the step if a failing record is observed
       fail-on-pending: "false"      # "true": also fail while a record is still pending
-  - run: echo "failing=${{ steps.nexus.outputs.failure-count }} coverage=${{ steps.nexus.outputs.coverage }}"
+  - run: echo "failing=${{ steps.nexusena.outputs.failure-count }} coverage=${{ steps.nexusena.outputs.coverage }}"
 ```
 
 Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending, so `fail-on-pending: "true"` would always fail there; use it on another workflow's commit (for example a deploy gate, see [`examples/deploy-gate.yml`](examples/deploy-gate.yml)).
 
 **Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
 
-> ### NEXUS commit checks
+> ### NEXUSENA commit checks
 >
 > `senanurcetin/nexus-devops-intelligence@2397f4ba1000` · coverage: **both_sources**
 >
@@ -84,7 +84,7 @@ git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
 cd nexus-devops-intelligence
 git checkout v0.5.0
 docker compose up -d --build
-docker compose port nexus 3000   # must print 127.0.0.1:3000
+docker compose port nexusena 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
 ```
 
@@ -92,7 +92,7 @@ Or skip the build and use the published image (linux/amd64 and linux/arm64, SBOM
 
 ```bash
 docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0
-docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexus-devops-community:local
+docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexusena-devops-community:local
 docker compose up -d --no-build   # run inside the v0.5.0 checkout, which holds compose.yaml
 gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 --repo senanurcetin/nexus-devops-intelligence   # optional
 ```
@@ -108,7 +108,7 @@ Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned fo
 
 ## GitHub integration
 
-NEXUS DevOps Intelligence is a **read-only integration with the GitHub REST API**
+NEXUSENA DevOps Intelligence is a **read-only integration with the GitHub REST API**
 (`https://api.github.com`, API version `2022-11-28`). It never sends `POST`,
 `PATCH`, `PUT` or `DELETE` requests and uses no GraphQL mutations.
 

@@ -1,6 +1,6 @@
 import { parsePublicRepository, summarizePublicActions, type PublicActionsSummary } from './github-public-actions.ts';
-import { summarizePublicPullRequests, type PublicPullSummary } from './nexus-public-prs.ts';
-import { safeRetryAfterSeconds } from './nexus-retry-after.ts';
+import { summarizePublicPullRequests, type PublicPullSummary } from './nexusena-public-prs.ts';
+import { safeRetryAfterSeconds } from './nexusena-retry-after.ts';
 
 /** GitHub REST read-only adapter: testable without Next.js or a real network. */
 export type GitHubFetcher = (

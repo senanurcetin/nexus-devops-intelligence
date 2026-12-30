@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { cell, formatSummary, runAction } from '../src/lib/nexus-action-commit-checks.mjs';
+import { cell, formatSummary, runAction } from '../src/lib/nexusena-action-commit-checks.mjs';
 
 const SHA = 'a'.repeat(40);
 
@@ -12,7 +12,7 @@ function report(counts, attention = [], coverage = 'both_sources') {
 }
 
 function env(extra = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'nexus-action-'));
+  const dir = mkdtempSync(join(tmpdir(), 'nexusena-action-'));
   return {
     INPUT_REPOSITORY: 'octo/repo',
     INPUT_SHA: SHA,

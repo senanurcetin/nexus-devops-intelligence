@@ -6,9 +6,9 @@
 
 | Ay (önerilen) | Teknik hedef / öğrenme çıktısı | Kaynak | Kanıt / tamamlanma şartı | Durum |
 |---|---|---|---|---|
-| 2026-11 | Test-first regresyon: güvenilmeyen GitHub tarihini fail → pass doğrula | NEXUS DevOps Intelligence | Gerçek Codex oturumu + hedef/full test + PR + kamuya açık Türkçe eğitim | KOD + GITHUB EĞİTİMİ BİRLEŞTİ (#90–#92); tarihsel 241/241 test ve o gün audit 0; ayrı gerçek Codex MXC oturumunda 4 FAIL / 2 PASS → 6/6 PASS; [son CI](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184) 389/389 test PASS. **Yeni video veya topluluk yayını henüz yok** |
+| 2026-11 | Test-first regresyon: güvenilmeyen GitHub tarihini fail → pass doğrula | NEXUSENA DevOps Intelligence | Gerçek Codex oturumu + hedef/full test + PR + kamuya açık Türkçe eğitim | KOD + GITHUB EĞİTİMİ BİRLEŞTİ (#90–#92); tarihsel 241/241 test ve o gün audit 0; ayrı gerçek Codex MXC oturumunda 4 FAIL / 2 PASS → 6/6 PASS; [son CI](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184) 389/389 test PASS. **Yeni video veya topluluk yayını henüz yok** |
 | 2026-12 | Python'da gerçek hata analizi ve deterministik test | xarray / pyjanitor uygun issue | Açık issue, bağımsız Codex oturumu, pytest, maintainer review | PLAN |
-| 2027-01 | Var olan read-only GitHub Actions CI üzerinde güvenli test ve kaynak izi öğretimi | NEXUS veya izinli OSS repo | Mevcut CI YAML ve gerçek run kanıtının yorumlanması; yeni ücretli iş veya manuel dispatch ancak ayrı onayla | PLAN — otomatik Node quality CI Ekim 2026'da zaten kuruldu |
+| 2027-01 | Var olan read-only GitHub Actions CI üzerinde güvenli test ve kaynak izi öğretimi | NEXUSENA veya izinli OSS repo | Mevcut CI YAML ve gerçek run kanıtının yorumlanması; yeni ücretli iş veya manuel dispatch ancak ayrı onayla | PLAN — otomatik Node quality CI Ekim 2026'da zaten kuruldu |
 | 2027-02 | Veri bilimi reproducibility / sentetik fixture doğruluğu | Seçilecek açık kaynak data repo | Deterministik test, before/after, lisans uyumluluğu | PLAN |
 | 2027-03 | AI destekli yazılımda güvenlik ve kaynak doğrulaması | Public MIT proje | Güvenlik sınırları, testler, gerçek Codex ve inceleme | PLAN |
 | 2027-04 | Uçtan uca OSS PR ve geriye dönük dersler | Açık issue ve bakımlı upstream | Merge edilmeyi beklemeden açıklanan PR statüsü, bakımcı geri bildirimi | PLAN |

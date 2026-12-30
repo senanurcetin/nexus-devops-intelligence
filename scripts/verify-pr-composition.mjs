@@ -37,8 +37,8 @@ function mergeTree(cwd, left, right) {
 }
 function transientCommit(cwd, tree, parents, description) {
   const args = [
-    '-c', 'user.name=NEXUS Local QA',
-    '-c', 'user.email=nexus-qa@localhost.invalid',
+    '-c', 'user.name=NEXUSENA Local QA',
+    '-c', 'user.email=nexusena-qa@localhost.invalid',
     'commit-tree', tree,
     ...parents.flatMap(sha => ['-p', sha]),
     '-m', description,
@@ -88,7 +88,7 @@ export function checkThreePrComposition({ cwd = process.cwd(), base, product, co
   // Reproduce the tested order #95 product + #80 Community + #96 evidence.
   // The synthetic commits are unreachable objects: no refs or worktrees move.
   const first = transientCommit(repo, combinedPairs[0].tree,
-    [product, community], 'NEXUS local-only product and Community compatibility');
+    [product, community], 'NEXUSENA local-only product and Community compatibility');
   const threeTree = mergeTree(repo, first, evidence);
   return {
     schema_version: 1,

@@ -1,4 +1,4 @@
-You are reviewing a pull request to NEXUS DevOps Intelligence, a read-only GitHub CI and pull-request evidence tool (Next.js dashboard, a zero-dependency commit-checks library in `src/lib/nexus-commit-checks.mjs`, a CLI and a composite GitHub Action in `action.yml`).
+You are reviewing a pull request to NEXUSENA DevOps Intelligence, a read-only GitHub CI and pull-request evidence tool (Next.js dashboard, a zero-dependency commit-checks library in `src/lib/nexus-commit-checks.mjs`, a CLI and a composite GitHub Action in `action.yml`).
 
 Review ONLY the changes in the commit range given below (`git diff BASE...HEAD`). Read `AGENTS.md` for project rules.
 

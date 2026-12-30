@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence — Uygulama Planı
+# NEXUSENA DevOps Intelligence — Uygulama Planı
 
 **Güncelleme:** 13 Ekim 2026  
 **Kaynak repo:** https://github.com/senanurcetin/nexus-devops-intelligence  
@@ -58,7 +58,7 @@
 - [ ] Tam klavye ile uçtan uca dolaşma, görünür odak, yeni sekme bağlantıları ve gerektiğinde gerçek cihaz görsel kontrolü.
 - [ ] Kullanıcı deneyimi için farklı ağ gecikmeleri, stale-result yarışları, 404/429/5xx ve sıfır kayıt davranışlarını manuel browser ile tekrar denetle.
 - [ ] **Gerçek ekran görüntüleri:** geçici buluttan güvenilir biçimde dosyaya aktar, mobil/masaüstü görsellerini gözle incele ve doğrulanmış sürümle GitHub'a kaydet. Dosya transferi yapılamazsa tamamlandı olarak işaretleme.
-- [ ] Tasarımın NEXUS slate/cyan paletiyle tutarlılığını ve kolay okunurluğunu değerlendir.
+- [ ] Tasarımın NEXUSENA slate/cyan paletiyle tutarlılığını ve kolay okunurluğunu değerlendir.
 
 **Bitiş kriteri:** Erişilebilirlik raporu, browser test kanıtları ve doğrulanmış ekran görüntüleri; makine testinin insan ekran okuyucu testi yerine geçmediği açıkça yazılmış.
 
@@ -82,7 +82,7 @@
 - [ ] Kaynak ve yayınlanan sürümün commit SHA'sı aynı; son `npm ci/test/typecheck/build/audit/smoke` kontrolleri tekrarlanmış.
 - [ ] README, `CHANGELOG.md`, güvenlik/erişilebilirlik sınırları, ürün kullanım rehberi, gerçek ekran görüntüleri ve geri alma adımları güncel.
 - [ ] Yalnızca tamamlanan P0 şartlarından sonra `v0.1.0` etiketi/release oluştur.
-- [ ] NEXUS portfolyo/ürün sunumunu gerçek çalışan demo bağlantısı ve ölçülebilir MVP kapsamı üzerinden hazırlama.
+- [ ] NEXUSENA portfolyo/ürün sunumunu gerçek çalışan demo bağlantısı ve ölçülebilir MVP kapsamı üzerinden hazırlama.
 
 ## Faz 5 — Sonraki ürün genişlemesi (P2)
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { isPublicCommitChecks } from '../src/lib/nexus-commit-checks-guard.ts';
 import { buildCommitCheckReport } from '../src/lib/nexus-commit-checks.mjs';
-import { readPublicPanel } from '../src/lib/nexus-panel-request.ts';
+import { readPublicPanel } from '../src/lib/nexusena-panel-request.ts';
 
 const repo = 'owner/example';
 const sha = 'a'.repeat(40);

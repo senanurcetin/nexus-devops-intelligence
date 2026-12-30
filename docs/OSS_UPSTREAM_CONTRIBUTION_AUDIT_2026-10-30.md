@@ -30,11 +30,11 @@ See the [33-row upstream PR review and CI matrix](OSS_UPSTREAM_PR_REVIEW_MATRIX_
 | [Seaborn #4025](https://github.com/mwaskom/seaborn/pull/4025) | Open and mergeable; no review returned | Monitor genuine reviewer requests |
 | [Folium #2323](https://github.com/python-visualization/folium/pull/2323) | Open and mergeable; PR body contains pasted HTML | Markdown metadata repair blocked by GitHub integration 403; owner UI may be needed |
 
-Third-party repositories control their own approvals/merges. Connected GitHub write privileges on NEXUS do **not** confer upstream maintainer authority. Do not generate trivial PRs, duplicate reports, automated mass comments or fake adopters.
+Third-party repositories control their own approvals/merges. Connected GitHub write privileges on NEXUSENA do **not** confer upstream maintainer authority. Do not generate trivial PRs, duplicate reports, automated mass comments or fake adopters.
 
 ## Reproducible collector
 
-From NEXUS repository root on Node 22.16+:
+From NEXUSENA repository root on Node 22.16+:
 
 ```bash
 node --test tests/oss-upstream-pr-audit.test.mjs

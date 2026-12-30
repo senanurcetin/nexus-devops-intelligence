@@ -1,4 +1,4 @@
-# NEXUS — Manuel erişilebilirlik ve ekran okuyucu kabul kontrol listesi
+# NEXUSENA — Manuel erişilebilirlik ve ekran okuyucu kabul kontrol listesi
 
 **Hazırlanma:** 13 Ekim 2026  
 **Kapsam:** `senanurcetin/nexus-devops-intelligence` MVP (Actions ve PR salt okunur panelleri)  

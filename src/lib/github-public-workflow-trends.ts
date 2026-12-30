@@ -2,7 +2,7 @@ import { parsePublicRepository } from './github-public-actions.ts';
 import { githubGet, upstreamError, type GitHubFetcher, type ApiResult } from './github-public-client.ts';
 import {
   trendWindow, summarizePublicWorkflowTrend, type PublicWorkflowTrend,
-} from './nexus-workflow-trends.ts';
+} from './nexusena-workflow-trends.ts';
 
 /** Exactly one anonymous, fixed-host, created-filtered GitHub REST call. */
 export async function loadPublicWorkflowTrend(

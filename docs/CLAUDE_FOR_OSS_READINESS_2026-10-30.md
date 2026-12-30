@@ -1,6 +1,6 @@
 # Claude for Open Source — evidence-first readiness (2026-10-30)
 
-**Status: application research, not an eligibility or acceptance claim.** Project: [NEXUS DevOps Intelligence](https://github.com/senanurcetin/nexus-devops-intelligence). Program: [Anthropic's official terms](https://www.anthropic.com/claude-for-oss-terms) and [application](https://claude.com/contact-sales/claude-for-oss). **Benefit verification update (2026-10-31 UTC):** the current public program page and linked terms both describe **six months of Claude Ultra**, resolving the previously recorded **2026-10-30 Max 20x / Ultra wording discrepancy**. This is a subscription benefit, **not API credits**. The terms allow possible usage overages; confirm the actual awarded plan and billing terms during application/activation. The program may change or close, and acceptance is not guaranteed. See the [evidence-based application draft](CLAUDE_FOR_OSS_APPLICATION_DRAFT_2026-10-30.md).
+**Status: application research, not an eligibility or acceptance claim.** Project: [NEXUSENA DevOps Intelligence](https://github.com/senanurcetin/nexus-devops-intelligence). Program: [Anthropic's official terms](https://www.anthropic.com/claude-for-oss-terms) and [application](https://claude.com/contact-sales/claude-for-oss). **Benefit verification update (2026-10-31 UTC):** the current public program page and linked terms both describe **six months of Claude Ultra**, resolving the previously recorded **2026-10-30 Max 20x / Ultra wording discrepancy**. This is a subscription benefit, **not API credits**. The terms allow possible usage overages; confirm the actual awarded plan and billing terms during application/activation. The program may change or close, and acceptance is not guaranteed. See the [evidence-based application draft](CLAUDE_FOR_OSS_APPLICATION_DRAFT_2026-10-30.md).
 
 ## Current verified repository facts
 
@@ -18,7 +18,7 @@
 | At least one project with an OSI-approved license | **MIT repo present**. | Verify source and license provenance before submitting. |
 | 500 downstream repos / 100 downstream packages | **NOT VERIFIED**. | GitHub dependency graph or package registry statistics. |
 | 200,000 monthly registry downloads | **NOT VERIFIED**; this package is marked `private` in `package.json`. | Real registry listings and download records. |
-| 100 merged PRs into other owners' repos in preceding 12 months | **NOT VERIFIED**. PRs in this NEXUS repo do not qualify. | Public PR list across third-party repositories, filtered by merged date and author. |
+| 100 merged PRs into other owners' repos in preceding 12 months | **NOT VERIFIED**. PRs in this NEXUSENA repo do not qualify. | Public PR list across third-party repositories, filtered by merged date and author. |
 | 20 unique external merged-PR contributors in preceding 12 months | **NOT VERIFIED**. | GitHub PR author, merge date and verified non-maintainer/collaborator status. |
 | OpenSSF criticality >= 0.4 | **NOT VERIFIED**. | Actual OpenSSF criticality tool report, pinned to the repo. |
 | Ecosystem Impact discretionary track | **NO CURRENT EVIDENCE OF DOWNSTREAM DEPENDENCE**. | Real adoption, downstream integrators, third-party use and criticality of the function. |

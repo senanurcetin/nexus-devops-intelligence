@@ -1,4 +1,4 @@
-# NEXUS DevOps — Offline three-PR composition preflight
+# NEXUSENA DevOps — Offline three-PR composition preflight
 
 **Status (28 October 2026):** Source-only, non-authorizing verification helper in draft PR #96. No GitHub merge, CI activation, Vercel deployment, Docker image, privileged access, live Redis requests or billing changes are initiated by this script.
 

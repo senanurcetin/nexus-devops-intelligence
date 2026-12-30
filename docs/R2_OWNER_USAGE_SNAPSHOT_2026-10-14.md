@@ -2,7 +2,7 @@
 
 **Date supplied:** 14 October 2026.  
 **Project:** `senanurcetin/nexus-devops-intelligence`.  
-**Source:** Ten owner-uploaded screenshots across two batches reviewed within the NEXUS development conversation. The screenshots have not been published in the repository. This record stores **only non-secret displayed totals**; it does not contain private API tokens or dashboard links.
+**Source:** Ten owner-uploaded screenshots across two batches reviewed within the NEXUSENA development conversation. The screenshots have not been published in the repository. This record stores **only non-secret displayed totals**; it does not contain private API tokens or dashboard links.
 **Snapshot caveat:** Screenshots do not contain a reliable explicit UTC capture timestamp for all vendor counters; values are **rounded displays**, not precise underlying API account measurements. Upstash is **current month**, Vercel screenshots use **last 30 days**, whereas the Vercel function consumption may be on its own billing reset period. Do not silently equate their periods.
 
 ## 1. Actual Upstash Free database snapshot
@@ -20,7 +20,7 @@ The database Settings screenshot also shows primary region **Frankfurt, Germany 
 
 ## 2. Vercel project-specific and whole-team snapshots (Last 30 Days)
 
-| Usage metric | NEXUS project screenshot | Whole-team/general screenshot |
+| Usage metric | NEXUSENA project screenshot | Whole-team/general screenshot |
 | --- | ---: | ---: |
 | Fast Data Transfer | **1.26 MB** | **1.01 GB / 100 GB** |
 | Fast Origin Transfer | **270.57 KB** | **157.28 MB / 10 GB** |
@@ -57,9 +57,9 @@ The project, runtime, type, and outcome partitions independently reconcile with 
 
 ## New Fluid Functions screenshot evidence — 14 October
 
-The team-wide Fluid Active CPU display reads **23m 29s / 4h** (1,409 seconds = **0.391389 CPU-hours**, 9.78% of vendor cap). The NEXUS project uses **8 seconds**. Its project and region breakdowns reconcile to 23m 29s.
+The team-wide Fluid Active CPU display reads **23m 29s / 4h** (1,409 seconds = **0.391389 CPU-hours**, 9.78% of vendor cap). The NEXUSENA project uses **8 seconds**. Its project and region breakdowns reconcile to 23m 29s.
 
-The team-wide Fluid Provisioned Memory display reads **2.0 / 360 GB-hours** (0.56% of vendor cap). NEXUS uses **0.01 GB-hours**. Per-project memory numbers are rounded; use the displayed team total for budgeting.
+The team-wide Fluid Provisioned Memory display reads **2.0 / 360 GB-hours** (0.56% of vendor cap). NEXUSENA uses **0.01 GB-hours**. Per-project memory numbers are rounded; use the displayed team total for budgeting.
 
 Combining these with the prior owner Usage screenshots gives all **six** G02 metric amounts: Upstash **118 / 500,000 monthly commands**, **0 B / 250 MB storage**, **10 KB / 10 GB bandwidth**; Vercel **9,329 / 1,000,000 invocations**, **23m29s / 4h active CPU**, **2.0 / 360 GB-hours memory**.
 
@@ -98,9 +98,9 @@ remains a separate gate.
 | --- | --- |
 | Upstash database monthly commands, storage, bandwidth and displayed cost | **PARTIALLY OBSERVED from account UI**, source period noted, rounded values |
 | Whole-team Vercel data/origin transfer, CDN and ISR | **OBSERVED**, last 30 days |
-| Whole-team Vercel **Function Invocations** | **OBSERVED: 9,329 / 1,000,000**, including NEXUS project 66; exact reset window not confirmed |
-| Whole-team Vercel **Active Function CPU** | **OBSERVED: 23m 29s of 4 hours**; NEXUS 8 seconds |
-| Whole-team Vercel **Provisioned Function Memory GB-hours** | **OBSERVED: 2.0 of 360 GB-hours**; NEXUS 0.01 GB-hours |
+| Whole-team Vercel **Function Invocations** | **OBSERVED: 9,329 / 1,000,000**, including NEXUSENA project 66; exact reset window not confirmed |
+| Whole-team Vercel **Active Function CPU** | **OBSERVED: 23m 29s of 4 hours**; NEXUSENA 8 seconds |
+| Whole-team Vercel **Provisioned Function Memory GB-hours** | **OBSERVED: 2.0 of 360 GB-hours**; NEXUSENA 0.01 GB-hours |
 | Exact UTC snapshot time, Vercel relevant quota reset window and agreed origin-GET budget | **NOT VERIFIED** |
 | Combined `capacity:offline` release review | **INCOMPLETE**, cannot legitimately fill unknowns with zero |
 | Protected Preview / actual Redis multi-instance / Production authorization | **NOT PROVIDED** |
@@ -117,4 +117,4 @@ budget, and the relevant provider UTC accounting interval. The 25-request
 scenario above is not permission to conduct a Redis limit/stress test.
 Even a capacity review pass is **not** Production authorization.
 
-**Reference:** [G02 full checklist](G02_CAPACITY_PREFLIGHT_2026-10-14.md), [R2 management API reader](R2_AUTOMATED_UPSTASH_MANAGEMENT_USAGE_2026-10-14.md), [master remediation plan](NEXUS_MASTER_REMEDIATION_PLAN_2026-10-14.md), [release issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49).
+**Reference:** [G02 full checklist](G02_CAPACITY_PREFLIGHT_2026-10-14.md), [R2 management API reader](R2_AUTOMATED_UPSTASH_MANAGEMENT_USAGE_2026-10-14.md), [master remediation plan](NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md), [release issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49).

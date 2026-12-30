@@ -1,6 +1,6 @@
 ## Scope
 
-Explain the user problem and the exact files/routes changed. Keep this PR limited to NEXUS DevOps Intelligence.
+Explain the user problem and the exact files/routes changed. Keep this PR limited to NEXUSENA DevOps Intelligence.
 
 ## Verification (report actual results, not assumptions)
 

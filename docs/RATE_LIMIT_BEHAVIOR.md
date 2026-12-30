@@ -1,4 +1,4 @@
-# NEXUS public API rate-limit behavior
+# NEXUSENA public API rate-limit behavior
 
 **Verified:** 13 October 2026 · Manual cloud verification, no CI  
 **Scope:** The independent read-only GitHub Actions and public PR endpoints.

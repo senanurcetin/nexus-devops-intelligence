@@ -20,10 +20,10 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
-import { summarizePublicPullRequests } from '../src/lib/nexus-public-prs.ts';
-import { summarizePublicPrVerification } from '../src/lib/nexus-pr-evidence.ts';
-import { summarizePublicRunEvidence } from '../src/lib/nexus-workflow-run-evidence.ts';
-import { summarizePublicWorkflowTrend } from '../src/lib/nexus-workflow-trends.ts';
+import { summarizePublicPullRequests } from '../src/lib/nexusena-public-prs.ts';
+import { summarizePublicPrVerification } from '../src/lib/nexusena-pr-evidence.ts';
+import { summarizePublicRunEvidence } from '../src/lib/nexusena-workflow-run-evidence.ts';
+import { summarizePublicWorkflowTrend } from '../src/lib/nexusena-workflow-trends.ts';
 
 const require = createRequire(import.meta.url);
 const source = new URL(process.env.NEXUS_BROWSER_BASE_URL || 'http://127.0.0.1:3000/');
@@ -147,8 +147,8 @@ async function runJourney(browser, name, width, scenario) {
       Object.defineProperty(navigator, 'clipboard', {
         configurable:true,
         value:{writeText:() => new Promise((resolve,reject) => {
-          window.__nexusResolveClipboard = resolve;
-          window.__nexusRejectClipboard = reject;
+          window.__nexusenaResolveClipboard = resolve;
+          window.__nexusenaRejectClipboard = reject;
         })},
       });
     });
@@ -231,9 +231,9 @@ async function runJourney(browser, name, width, scenario) {
       await page.waitForTimeout(150);
       const geometry = await page.evaluate(() => {
         const width = document.documentElement.clientWidth;
-        const nav = document.querySelector('.nexus-devops-command-nav');
+        const nav = document.querySelector('.nexusena-devops-command-nav');
         const controls = [...document.querySelectorAll(
-          '.nexus-devops-export-button, .nexus-devops-trend-button',
+          '.nexusena-devops-export-button, .nexusena-devops-trend-button',
         )].map(el => {
           const rect = el.getBoundingClientRect();
           return {left:rect.left, right:rect.right, width:rect.width};
@@ -256,13 +256,13 @@ async function runJourney(browser, name, width, scenario) {
     } else if (scenario === 'clipboard-race') {
       await ready(repoA);
       await page.getByText('Request diagnostics · no new requests', {exact:true}).click();
-      const diagnostics = page.locator('.nexus-devops-diagnostics');
+      const diagnostics = page.locator('.nexusena-devops-diagnostics');
       await diagnostics.getByRole('button', {name:'Copy safe diagnostics · no API requests'}).click();
-      assert.equal(await page.evaluate(() => typeof window.__nexusResolveClipboard), 'function');
+      assert.equal(await page.evaluate(() => typeof window.__nexusenaResolveClipboard), 'function');
       await page.getByRole('textbox', {name:/Public GitHub repository/}).fill(repoB);
       await page.getByRole('button', {name:/Analyze repository/}).click();
       await ready(repoB);
-      await page.evaluate(() => window.__nexusResolveClipboard());
+      await page.evaluate(() => window.__nexusenaResolveClipboard());
       await page.waitForTimeout(90);
       assert.equal(await diagnostics.locator('[role="status"]').count(), 0,
         'resolved old repository clipboard must not claim new source was copied');
@@ -273,11 +273,11 @@ async function runJourney(browser, name, width, scenario) {
       await page.getByRole('button', {name:/Analyze repository/}).click();
       await ready(repoA);
       await diagnostics.getByRole('button', {name:'Copy safe diagnostics · no API requests'}).click();
-      assert.equal(await page.evaluate(() => typeof window.__nexusRejectClipboard), 'function');
+      assert.equal(await page.evaluate(() => typeof window.__nexusenaRejectClipboard), 'function');
       await page.getByRole('textbox', {name:/Public GitHub repository/}).fill(repoB);
       await page.getByRole('button', {name:/Analyze repository/}).click();
       await ready(repoB);
-      await page.evaluate(() => window.__nexusRejectClipboard(new Error('permission denied')));
+      await page.evaluate(() => window.__nexusenaRejectClipboard(new Error('permission denied')));
       await page.waitForTimeout(90);
       assert.equal(await diagnostics.locator('[role="status"]').count(), 0,
         'rejected old repository clipboard must not show stale Safari fallback');
@@ -329,8 +329,8 @@ async function runJourney(browser, name, width, scenario) {
       assert.match(await posture.innerText(), /1 failed/);
       assert.match(await posture.innerText(), /1 conflicts/);
       const chartMeasures = await page.evaluate(() => ({
-        bars:[...document.querySelectorAll('.nexus-devops-outcome-bar, .nexus-devops-pr-bar')].map(node => node.getBoundingClientRect().height),
-        cells:document.querySelectorAll('.nexus-devops-composition-item').length,
+        bars:[...document.querySelectorAll('.nexusena-devops-outcome-bar, .nexusena-devops-pr-bar')].map(node => node.getBoundingClientRect().height),
+        cells:document.querySelectorAll('.nexusena-devops-composition-item').length,
       }));
       assert.equal(chartMeasures.bars.length, 2, 'both independent source charts rendered');
       assert.ok(chartMeasures.bars.every(h => h >= 22), 'sample chart height must remain readable');
@@ -344,13 +344,13 @@ async function runJourney(browser, name, width, scenario) {
       assert.match(csv, /"'=HYPERLINK\(/, 'CSV injection neutralized');
       assert.match(csv, /"'\+cmd\|powershell"/);
       const brief = await download('Audit Brief (.md)');
-      assert.match(brief, /NEXUS DevOps — Evidence Brief/);
+      assert.match(brief, /NEXUSENA DevOps — Evidence Brief/);
       assert.match(brief, /Inspected: 2 of 2 matching runs/);
       assert.match(brief, /https:\/\/github.com\/owner\/one\/actions\/runs\/91/);
       assert.match(brief, /https:\/\/github.com\/owner\/one\/pull\/21/);
       assert.match(brief, /Not established by this bounded sample/);
       const triage = await download('Download source-linked investigation handoff Markdown');
-      assert.match(triage, /NEXUS DevOps — Investigation Handoff/);
+      assert.match(triage, /NEXUSENA DevOps — Investigation Handoff/);
       assert.match(triage, /https:\/\/github.com\/owner\/one\/pull\/21/);
       assert.match(triage, /https:\/\/github.com\/owner\/one\/actions\/runs\/91/);
       assert.match(triage, /Next manual verification:/);
@@ -376,7 +376,7 @@ async function runJourney(browser, name, width, scenario) {
         const tableMeasures = await table.evaluate(node => ({
           viewport: node.clientWidth,
           content: node.scrollWidth,
-          trackHeights:[...node.querySelectorAll('.nexus-devops-trend-track')].map(x => x.getBoundingClientRect().height),
+          trackHeights:[...node.querySelectorAll('.nexusena-devops-trend-track')].map(x => x.getBoundingClientRect().height),
           headerSize:getComputedStyle(node.querySelector('thead th')).fontSize,
         }));
         assert.ok(tableMeasures.trackHeights.every(h => h >= 16), 'UTC bars must be >= 16px');
@@ -389,7 +389,7 @@ async function runJourney(browser, name, width, scenario) {
       if (captureDir) {
         await mkdir(captureDir, {recursive:true});
         await page.screenshot({
-          path:join(captureDir, 'nexus-'+engineName+'-'+exactSourceTag+'-'+name+'-'+width+'px-utc-expanded.png'),
+          path:join(captureDir, 'nexusena-'+engineName+'-'+exactSourceTag+'-'+name+'-'+width+'px-utc-expanded.png'),
           fullPage:true, animations:'disabled',
         });
       }
@@ -417,12 +417,12 @@ async function runJourney(browser, name, width, scenario) {
     // absolute document offsets: preceding scenario actions may have scrolled.
     if (scenario === 'complete' && (width === 320 || width === 375)) {
       const placement = await page.evaluate(() => {
-        const hero = document.querySelector('.nexus-devops-hero');
-        const search = document.querySelector('.nexus-devops-search');
-        const boundary = document.querySelector('.nexus-devops-boundary-copy');
-        const receipts = document.querySelectorAll('.nexus-devops-received-at');
-        const share = document.querySelector('.nexus-devops-share');
-        const shareCopy = document.querySelector('.nexus-devops-share > p');
+        const hero = document.querySelector('.nexusena-devops-hero');
+        const search = document.querySelector('.nexusena-devops-search');
+        const boundary = document.querySelector('.nexusena-devops-boundary-copy');
+        const receipts = document.querySelectorAll('.nexusena-devops-received-at');
+        const share = document.querySelector('.nexusena-devops-share');
+        const shareCopy = document.querySelector('.nexusena-devops-share > p');
         if (!hero || !search || !boundary || !share || !shareCopy) return null;
         const heroBox = hero.getBoundingClientRect();
         const searchBox = search.getBoundingClientRect();
@@ -452,7 +452,7 @@ async function runJourney(browser, name, width, scenario) {
     if (scenario === 'complete' && width === 375) {
       const before = calls.length;
       await page.getByText('Request diagnostics · no new requests', {exact:true}).click();
-      const diagnostics = page.locator('.nexus-devops-diagnostics');
+      const diagnostics = page.locator('.nexusena-devops-diagnostics');
       assert.equal(await diagnostics.getByText(
         'HTTP 200 · CDN MISS · admission inactive · limit source not reported',
         {exact:true}).count(),2,
@@ -491,7 +491,7 @@ async function runJourney(browser, name, width, scenario) {
     let screenshot = null;
     if (captureDir) {
       await mkdir(captureDir, {recursive:true});
-      screenshot = join(captureDir, 'nexus-'+engineName+'-'+exactSourceTag+'-'+name+'-'+width+'px.png');
+      screenshot = join(captureDir, 'nexusena-'+engineName+'-'+exactSourceTag+'-'+name+'-'+width+'px.png');
       await page.screenshot({path:screenshot, fullPage:true, animations:'disabled'});
     }
     console.log(JSON.stringify({

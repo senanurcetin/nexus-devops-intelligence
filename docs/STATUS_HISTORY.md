@@ -4,14 +4,14 @@
 
 The detailed, dated release and QA history follows below.
 
-> **Technical review first (2 November 2026):** This repository contains a **read-only GitHub Actions and PR investigation MVP**, a proposed local Community installation and a substantial archive of dated QA/release work. Navigate by question: [current source features](#current-source-scope--public-read-only-mvp) · [run locally](#run-locally) · [Community installation candidate](docs/COMMUNITY_SELF_HOSTED.md) · [release requirements](docs/COMMUNITY_RELEASE_CHECKLIST.md) · [remediation plan](docs/NEXUS_MASTER_REMEDIATION_PLAN_2026-10-14.md).
+> **Technical review first (2 November 2026):** This repository contains a **read-only GitHub Actions and PR investigation MVP**, a proposed local Community installation and a substantial archive of dated QA/release work. Navigate by question: [current source features](#current-source-scope--public-read-only-mvp) · [run locally](#run-locally) · [Community installation candidate](docs/COMMUNITY_SELF_HOSTED.md) · [release requirements](docs/COMMUNITY_RELEASE_CHECKLIST.md) · [remediation plan](docs/NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md).
 >
 > **Interpretation:** dates and commit hashes matter. A test result on an old revision, an SSO-protected Preview marked READY, or a Docker configuration merged into main does **not** prove today’s live deployment, cross-instance Redis safety, accessibility acceptance, Windows/Ubuntu runtime acceptance, or commercial readiness. The public MIT Community source must not be represented as a licensed Pro product. This overview adds **no new release or deployment assertion**.
 
 
 > **Developer education:** [Codex CLI test-first evidence and the public learning portfolio](docs/CODEX_AMBASSADOR_PUBLIC_PORTFOLIO_20261030.md) · [share-ready TR/EN community workshop](docs/CODEX_NATIVE_MXC_COMMUNITY_POST_TR_EN.md) · [six-month content evidence ledger](docs/CODEX_COMMUNITY_CADENCE_TR_EN.md) · [10-minute hands-on Turkish timestamp workshop](docs/CODEX_TIMESTAMP_10_MIN_WORKSHOP_TR.md). This is independent open-source work, **not an OpenAI endorsement or Ambassador acceptance**.
 
-> **15 Oct 2026 — COMMERCIAL PREPARATION / NO REQUIRED PILOT USERS:** NEXUS will be prepared for direct commercial sales without a mandatory free-beta recruitment phase. The first proposed paid SKU is a verified, customer-hosted installation + bounded CI/PR review deliverable; NEXUS Pro software licensing requires **genuinely new rights-cleared premium functionality** in a separately approved private codebase. The existing public MIT Community license remains intact. Internal source-linked usage and exact-SHA security/OS QA remain required, while outside pilot users are optional (zero acceptable). **No paid product, checkout, Pro license or Cloud SaaS is live or ready to sell yet.** See the [commercial sales plan](docs/NEXUS_COMMERCIAL_NO_PILOT_GO_TO_MARKET_2026-10-15.md) and [zero-spend roadmap](docs/NEXUS_ZERO_BUDGET_COMMUNITY_PRODUCT_ROADMAP_2026-10-15.md). Docker PR #80 is merged into `main` (28 Oct 2026) but the Windows/Ubuntu acceptance issue #81 and the hosted release gates remain open; Vercel Hobby must not host a commercial SaaS.
+> **15 Oct 2026 — COMMERCIAL PREPARATION / NO REQUIRED PILOT USERS:** NEXUSENA will be prepared for direct commercial sales without a mandatory free-beta recruitment phase. The first proposed paid SKU is a verified, customer-hosted installation + bounded CI/PR review deliverable; NEXUSENA Pro software licensing requires **genuinely new rights-cleared premium functionality** in a separately approved private codebase. The existing public MIT Community license remains intact. Internal source-linked usage and exact-SHA security/OS QA remain required, while outside pilot users are optional (zero acceptable). **No paid product, checkout, Pro license or Cloud SaaS is live or ready to sell yet.** See the [commercial sales plan](docs/NEXUSENA_COMMERCIAL_NO_PILOT_GO_TO_MARKET_2026-10-15.md) and [zero-spend roadmap](docs/NEXUSENA_ZERO_BUDGET_COMMUNITY_PRODUCT_ROADMAP_2026-10-15.md). Docker PR #80 is merged into `main` (28 Oct 2026) but the Windows/Ubuntu acceptance issue #81 and the hosted release gates remain open; Vercel Hobby must not host a commercial SaaS.
 
 > **Unreleased local Community candidate (PR #80, merged into `main` on 28 Oct 2026):** The localhost-only Docker Compose installation is in source, but not published or accepted on Windows/Ubuntu (acceptance issue #81 is open). See [candidate installation](docs/COMMUNITY_SELF_HOSTED.md) and [version/release gates](docs/COMMUNITY_VERSIONING_AND_INSTALLATION.md). No release tag, Docker runtime acceptance, Vercel Preview or Production deployment is authorized by that merge.
 
@@ -19,7 +19,7 @@ An independent, read-only dashboard for inspecting recent GitHub Actions workflo
 and pull request merge state. **This is not part of Ops-Copilot.**
 
 > **CURRENT SOURCE / RELEASE STATUS — 14 October 2026:** GitHub's current F01–F05
-> source has advanced beyond the previously audited [`599ced7` candidate](docs/NEXUS_RELEASE_CANDIDATE_MANIFEST_2026-10-14.md).
+> source has advanced beyond the previously audited [`599ced7` candidate](docs/NEXUSENA_RELEASE_CANDIDATE_MANIFEST_2026-10-14.md).
 > The offline integrated F01–F05 milestone recorded **187/187 Node tests**, TypeScript,
 > build and measured bundle budget with no reported audit findings **at that checkpoint**;
 > these results are not a fresh verification of every later documentation commit.
@@ -31,11 +31,11 @@ and pull request merge state. **This is not part of Ops-Copilot.**
 > proof and shared Upstash Free usage all remain **unverified**. The Vercel Hobby rate
 > limit rule is **Log-only**; it is not an enforcing 429 edge WAF.
 >
-> **Prioritized development and gap-closure plan:** [NEXUS master remediation plan](docs/NEXUS_MASTER_REMEDIATION_PLAN_2026-10-14.md) — P0 blockers, P1 visual/data quality, exact-SHA acceptance, human signoff and non-spend restrictions.
-> **Source of truth for next work:** [current release work plan](docs/NEXUS_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md),
+> **Prioritized development and gap-closure plan:** [NEXUSENA master remediation plan](docs/NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md) — P0 blockers, P1 visual/data quality, exact-SHA acceptance, human signoff and non-spend restrictions.
+> **Source of truth for next work:** [current release work plan](docs/NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md),
 > [current Preview/human acceptance issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49),
 > [shared Redis issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7),
-> and [manual release/rollback](docs/NEXUS_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
+> and [manual release/rollback](docs/NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
 > **30 Oct 2026 source-quality update:** [Node quality GitHub Actions](.github/workflows/ci.yml) now runs locked dependency installation, offline Node tests, TypeScript checks and a Next.js build on PRs and `main` pushes. [Final PR #100 CI](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184) passed **389/389 tests**, `npm ci`, typecheck and build. This **does not** authorize paid protection, live shared Redis stress, Ubuntu Docker acceptance or Production deployment.
 
 **Historical engineering milestones below** describe earlier commits and test sessions;
@@ -209,10 +209,10 @@ for human assistive technology or a production release.
 
 In source-only PR following #75, async Safari-style clipboard permission results are ignored after the selected public GitHub repository changes. Three copy handlers check a per-selection generation to prevent a copied notice or old fallback from reappearing on a new repo. An intercepted mobile Playwright scenario tests delayed permission success **and** denial: **12/12 Chromium, 12/12 Firefox**, 227/227 Node, 16/16 offline HTTP; WebKit 12th scenario **NOT RUN** because the connected host was offline. Read the [exact-SHA test evidence](docs/G04_CLIPBOARD_SOURCE_SWITCH_RACE_QA_2026-10-15.md). This is not deployed to the still-older SSO Preview; G04/G05/G06 live acceptance remains OPEN.
 
-## 15 October: NEXUS DevOps single-project execution plan
+## 15 October: NEXUSENA DevOps single-project execution plan
 
 **Only this repository is in scope:** `senanurcetin/nexus-devops-intelligence`.
-The [15 October execution plan](docs/NEXUS_SINGLE_PROJECT_EXECUTION_PLAN_2026-10-15.md)
+The [15 October execution plan](docs/NEXUSENA_SINGLE_PROJECT_EXECUTION_PLAN_2026-10-15.md)
 tracks verified source `27018f829a6f1ba1f6e30ca21939138199ead164`,
 P0 protected Preview G04 and independent-instance Redis G06, G05 human
 accessibility, real-user performance and separately authorized Production.
@@ -222,7 +222,7 @@ than source main; merging docs/code does not automatically deploy them.
 
 ## Current release blockers and safe next actions (14 October 2026)
 
-[Latest gate-by-gate closure ledger](docs/NEXUS_RELEASE_BLOCKER_CLOSURE_2026-10-14.md):
+[Latest gate-by-gate closure ledger](docs/NEXUSENA_RELEASE_BLOCKER_CLOSURE_2026-10-14.md):
 source G04 response diagnostics and R11 local lab passed on exact SHA
 `8bb2e7c...` and were merged in PR #70. The existing protected
 Preview still runs **older application SHA `2b5fb7c...`**. An
@@ -299,12 +299,12 @@ record](docs/R1_EXACT_MAIN_SOURCE_QA_2026-10-14.md).
 **This is source-only acceptance**. Current deployed Preview/Production
 remain older source SHAs. No new deployment, real Upstash Free probing,
 WebKit/Safari/VoiceOver human test or Production release was performed.
-The [master remediation plan](docs/NEXUS_MASTER_REMEDIATION_PLAN_2026-10-14.md)
+The [master remediation plan](docs/NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md)
 keeps these separate owner-dependent gates open.
 
 ## Mobile evidence-first layout quality (R4)
 
-The compact 320–640px NEXUS hero prioritizes the repository input while keeping
+The compact 320–640px NEXUSENA hero prioritizes the repository input while keeping
 **both source receipt timestamps, the up-to-10 Actions/up-to-5 PR sample limit,
 read-only data boundaries, and partial/error recovery** visible. Mobile share
 guidance no longer occupies a cramped half-width text sidebar. The existing
@@ -360,7 +360,7 @@ shared Upstash Free **118/500K monthly commands**, **10 KB/10 GB**
 bandwidth, **0 B / 250 MB** displayed storage and **$0.00**; entire
 Vercel Hobby team 30-day **1.01 GB / 100 GB Fast Data Transfer**, **157.28
 MB / 10 GB Fast Origin Transfer**, **23K CDN requests**, and **642 ISR reads**.
-The NEXUS project-specific counters are also documented, but these
+The NEXUSENA project-specific counters are also documented, but these
 are **not** sufficient for a Vercel **Function Invocations, Active CPU or
 Provisioned Memory** quota screen. The code's old historical 256 MB
 Upstash storage assumption was reduced to the actual UI **250 MB**.
@@ -406,7 +406,7 @@ dashboards first; actual current usage was not available from this connector.
 The [committed real-Chromium fixture regression runner](scripts/manual-browser-f01-f05.mjs)
 can be invoked manually with `npm run test:browser:manual` after installing
 optional `playwright-core@1.64.0` and `axe-core@4.11.0` locally in a short-lived
-sandbox. It refuses non-loopback origins, intercepts **all five** NEXUS API routes,
+sandbox. It refuses non-loopback origins, intercepts **all five** NEXUSENA API routes,
 blocks off-origin requests and service workers, and makes **no valid live GitHub
 or Upstash API calls**. The persisted runner now checks **11 journeys**,
 including native CSV/JSON downloads, explicit PR/run drilldowns, complete versus
@@ -416,7 +416,7 @@ layouts, and simulated **200%/400% text-only zoom at 320px**. Optional
 PNG screens including the expanded seven-day matrix. **Two consecutive complete
 11-journey Chromium runs passed** at the [T-02 QA checkpoint](docs/T02_EDITORIAL_RESPONSIVE_QA_2026-10-14.md);
 the earlier [T-01 source-only results](docs/T01_PERSISTENT_BROWSER_REGRESSION_QA_2026-10-14.md)
-are retained for history. The NEXUS chart/UTC table hierarchy has also been
+are retained for history. The NEXUSENA chart/UTC table hierarchy has also been
 refined; fixture screenshots are not human editorial or actual
 Safari/mobile/NVDA/VoiceOver acceptance.
 
@@ -427,7 +427,7 @@ covers Chromium screen widths, invalid repository validation, rapid repo switchi
 and an axe-core WCAG 2/2.1 A/AA scan. These manual checks are separate from the
 **33 automated Node.js tests at that historical stage** and require no GitHub Actions or CircleCI.
 
-**Current release gate:** The latest merged application implements **Redis-first shared origin admission** for both APIs when Upstash is configured; an older per-process fallback remains for unconfigured environments. This is **not** Vercel edge WAF enforcement. Existing Production is on an older SHA, and its behavior does not prove the latest implementation. [Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) tracks the remaining live cross-instance proof; final human accessibility and manually authorized protected Preview verification are also outstanding. See the [current status register](docs/NEXUS_ACCEPTANCE_STATUS_2026-10-14.md).
+**Current release gate:** The latest merged application implements **Redis-first shared origin admission** for both APIs when Upstash is configured; an older per-process fallback remains for unconfigured environments. This is **not** Vercel edge WAF enforcement. Existing Production is on an older SHA, and its behavior does not prove the latest implementation. [Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) tracks the remaining live cross-instance proof; final human accessibility and manually authorized protected Preview verification are also outstanding. See the [current status register](docs/NEXUSENA_ACCEPTANCE_STATUS_2026-10-14.md).
 
 ### Independent panels and edge rate limiting
 
@@ -459,7 +459,7 @@ with `npm run start`, then run `npm run smoke:http` to check live HTTP routes.
 
 The repository has a **working public Production URL serving old source**, not a release of the latest app. The old SSO-protected Preview also predates F01–F05. The **current F01–F05 source is implemented and previously tested offline, but not deployment-accepted**. Do not use Production screenshots to review the newer UI, assume the 187-test milestone passed on a newly selected SHA, or present automated accessibility fixtures as real-device acceptance.
 
-Follow the [current release work plan](docs/NEXUS_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md) for immutable source pinning, exact-build rerun, Free Redis usage checks, separately authorized protected Preview, real network/visual testing, human screen-reader/device review, Vercel cross-instance Redis proof, and separately approved Production/rollback.
+Follow the [current release work plan](docs/NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md) for immutable source pinning, exact-build rerun, Free Redis usage checks, separately authorized protected Preview, real network/visual testing, human screen-reader/device review, Vercel cross-instance Redis proof, and separately approved Production/rollback.
 
 ## Roadmap
 
@@ -476,13 +476,13 @@ Do not disclose GitHub tokens or private CI logs in public issues.
 
 ## Archived cloud verification (13 October 2026)
 
-An **early independent-repository snapshot** at `e51b38057dbc3be35fed4020e7b42434071c7783` was verified manually in a disposable Node 24 Vercel Sandbox, with **24** tests, TypeScript/build and a bounded public GitHub HTTP smoke. The dependency lockfile was committed at that milestone. These observations did **not** exercise today's F01–F05 source, newer Redis gate, live Preview, human accessibility or current Production. Later milestone results are recorded in [the integrated QA report](docs/F01_F05_INTEGRATED_RELEASE_QA_2026-10-14.md) and [release register](docs/NEXUS_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md). No hosted GitHub Actions or CircleCI jobs were used.
+An **early independent-repository snapshot** at `e51b38057dbc3be35fed4020e7b42434071c7783` was verified manually in a disposable Node 24 Vercel Sandbox, with **24** tests, TypeScript/build and a bounded public GitHub HTTP smoke. The dependency lockfile was committed at that milestone. These observations did **not** exercise today's F01–F05 source, newer Redis gate, live Preview, human accessibility or current Production. Later milestone results are recorded in [the integrated QA report](docs/F01_F05_INTEGRATED_RELEASE_QA_2026-10-14.md) and [release register](docs/NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md). No hosted GitHub Actions or CircleCI jobs were used.
 
 ## Contributor onboarding and Community release evidence (updated 26 October 2026)
 
 The structured [bug/feature issue forms and PR template](https://github.com/senanurcetin/nexus-devops-intelligence/pull/82) were merged into `main` on **26 October 2026**. Security reports are routed away from public issues. The Docker installer is **merged into `main` but unreleased and not accepted**: [PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) was merged on 28 October 2026 and the [Windows/Ubuntu acceptance issue #81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) is still open.
 
-- [Current Community release decision: NO-GO, exact SHA, verification matrix](docs/NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md)
+- [Current Community release decision: NO-GO, exact SHA, verification matrix](docs/NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md)
 - [Reproducible local installation, maintenance, release notes and rollback playbook](docs/COMMUNITY_MAINTENANCE_AND_RELEASE.md) (**future acceptance instructions**, not completed tests)
 - [First contribution and public-repository example](docs/COMMUNITY_FIRST_CONTRIBUTION.md)
 - [Updated architecture: five read-only routes and release surfaces](docs/architecture.md)

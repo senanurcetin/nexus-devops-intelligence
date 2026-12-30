@@ -2,7 +2,7 @@
 
 ## Scope and correctness
 
-The NEXUS dashboard renders an **evidence-only open PR sample landscape** based exclusively on the existing validated `/api/public-prs` JSON. It does not infer a full repository risk score, CI success, merge approval or human review status.
+The NEXUSENA dashboard renders an **evidence-only open PR sample landscape** based exclusively on the existing validated `/api/public-prs` JSON. It does not infer a full repository risk score, CI success, merge approval or human review status.
 
 - **Maximum sample size: 5 recently listed open PRs**. The `more_open_prs` signal is displayed; visual percentages use only `inspected_prs > 0`, never a full-repository denominator.
 - Five mutually exclusive source-derived statuses: **reported conflicts** (`conflict`), **restrictions/checks** (`blocked`, `behind`, `unstable`), **unverified** (`unknown`), **clean reported by GitHub** (`clear`), and **draft** (`draft`). Unknown and draft do not become confirmed blockers; clean is **not** approval.

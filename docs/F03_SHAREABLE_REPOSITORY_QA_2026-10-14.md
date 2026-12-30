@@ -1,10 +1,10 @@
 # F-03 — shareable public repository link QA
 
-**Date:** 14 October 2026 · **Scope:** NEXUS DevOps Intelligence · **Release state: GitHub development only; NOT deployed**.
+**Date:** 14 October 2026 · **Scope:** NEXUSENA DevOps Intelligence · **Release state: GitHub development only; NOT deployed**.
 
 ## Behavior contract
 
-A public NEXUS page can be shared as `https://<nexus-host>/?repo=owner%2Frepository`. This is a **selection**, not a saved dataset, a snapshot, a private GitHub credential, or a guarantee of current repository availability. The recipient's browser requests a **fresh bounded read-only public sample** through the existing Actions and PR NEXUS API routes, not any new endpoint.
+A public NEXUSENA page can be shared as `https://<nexusena-host>/?repo=owner%2Frepository`. This is a **selection**, not a saved dataset, a snapshot, a private GitHub credential, or a guarantee of current repository availability. The recipient's browser requests a **fresh bounded read-only public sample** through the existing Actions and PR NEXUSENA API routes, not any new endpoint.
 
 - On `/` with **no `repo`** parameter: preserve the existing default public source `senanurcetin/ot-sentinel`.
 - On exactly **one valid** `repo` parameter: use existing `parsePublicRepository` validation and request exactly **one Actions and one PR panel**.

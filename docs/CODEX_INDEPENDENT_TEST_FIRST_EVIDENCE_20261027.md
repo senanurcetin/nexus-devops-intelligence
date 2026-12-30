@@ -4,7 +4,7 @@
 
 ## Kaynak ve ortam
 
-- Açık kaynak depo: [NEXUS DevOps Intelligence](https://github.com/senanurcetin/nexus-devops-intelligence)
+- Açık kaynak depo: [NEXUSENA DevOps Intelligence](https://github.com/senanurcetin/nexus-devops-intelligence)
 - Bağımsız testin başlangıç SHA'sı: `bb0500a75df5800fb6590d4398b0b7dc700eebf7`; başlangıç dalı ayrı, `main` değiştirilmedi.
 - Araç: **OpenAI Codex CLI 0.164.0**, ChatGPT oturumu, CLI'nin bildirdiği model `gpt-6.1-sol`.
 - Başlangıçta hesap kullanım sınırı nedeniyle oturum ilerlemedi. Sonraki denemede Windows eski sandbox ACL başlatması `helper_sandbox_lock_failed` (error 5) döndürdü.
@@ -15,8 +15,8 @@
 
 | Adım | Gerçekte yapan | Sonuç |
 |---|---|---|
-| Yeni sentetik Actions/PR UTC regresyon testi tasarımı ve dosyaya yazılması | **Codex CLI, MXC** | `tests/nexus-panel-timestamp-regression.test.mjs` yerel izole klonda oluştu |
-| Yeni testin düzeltilmemiş başlangıç kodunda çalıştırılması | **Bağımsız Windows Node 24 çalıştırıcısı** | `node --experimental-strip-types --test tests/nexus-panel-timestamp-regression.test.mjs`: **exit 1**, iki alt testten biri FAIL; `1`, `2026-02-30T11:00:00Z` gibi değerlerin kabul edildiği gerçek hata çıktısında görüldü |
+| Yeni sentetik Actions/PR UTC regresyon testi tasarımı ve dosyaya yazılması | **Codex CLI, MXC** | `tests/nexusena-panel-timestamp-regression.test.mjs` yerel izole klonda oluştu |
+| Yeni testin düzeltilmemiş başlangıç kodunda çalıştırılması | **Bağımsız Windows Node 24 çalıştırıcısı** | `node --experimental-strip-types --test tests/nexusena-panel-timestamp-regression.test.mjs`: **exit 1**, iki alt testten biri FAIL; `1`, `2026-02-30T11:00:00Z` gibi değerlerin kabul edildiği gerçek hata çıktısında görüldü |
 | Sıkı ISO UTC ve takvim denetimi yama fikri | **Codex CLI, MXC** | Regex ve milisaniyeye normalize edilmiş `Date.parse`/`toISOString` round-trip içeren kod önerisi üretildi |
 | Önerilen yamayı dosyaya yazmak | **Bağımsız Windows aracı** | Codex içindeki `apply_patch` ve PowerShell yazımı Windows sandbox/alt süreç hatalarıyla sonuçlandığından yama haricen uygulandı; tamamlayıcı tam eşleşme denetimi de korundu |
 | Değişiklik sonrası **aynı** sentetik test | **Bağımsız Windows Node 24 çalıştırıcısı** | **2/2 PASS, exit 0**; başarısız/başarılı döngüsü gerçekten gözlendi |
@@ -28,8 +28,8 @@
 
 İzole deneyin GitHub'a kaydedilmiş **arşiv dalı**, birleşmiş kaynak dalı **değildir**:
 
-- <https://github.com/senanurcetin/nexus-devops-intelligence/blob/content/codex-timestamp-regression-20261027/tests/nexus-panel-timestamps.test.mjs> — Codex'in hazırladığı geniş test fikstürünün gözden geçirilmiş sürümü
-- <https://github.com/senanurcetin/nexus-devops-intelligence/blob/content/codex-timestamp-regression-20261027/src/lib/nexus-panel-validation.ts> — Codex'in önerdiği alternatif doğrulama yaklaşımının haricen uygulanmış sürümü
+- <https://github.com/senanurcetin/nexus-devops-intelligence/blob/content/codex-timestamp-regression-20261027/tests/nexusena-panel-timestamps.test.mjs> — Codex'in hazırladığı geniş test fikstürünün gözden geçirilmiş sürümü
+- <https://github.com/senanurcetin/nexus-devops-intelligence/blob/content/codex-timestamp-regression-20261027/src/lib/nexusena-panel-validation.ts> — Codex'in önerdiği alternatif doğrulama yaklaşımının haricen uygulanmış sürümü
 - Dosya Git blob SHA'ları: test `cf41a9ff8225f8fcedd0b6ce470981d08de2fea1`; öneri yaması `3efa57d1c0ec65c9829b8fb94d7be1f63a52a664`.
 - İlgili birleşmiş çalışmalar: [#90 ilk GPT-6 test/düzeltme](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90), [#91 Next.js 15.5.28 güvenlik yaması](https://github.com/senanurcetin/nexus-devops-intelligence/pull/91), [#92 Codex kaynak-metin önerileriyle altı sınır durumu](https://github.com/senanurcetin/nexus-devops-intelligence/pull/92).
 

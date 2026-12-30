@@ -2,7 +2,7 @@
 
 **Tarih:** 27 Ekim 2026  
 **Geliştirme türü:** Kaynağa dayalı, gerçek Codex CLI kod düzenlemesi ve terminal testi  
-**Kapsam:** Yerel, izole, kamuya açık NEXUS DevOps Intelligence klonu. Production, GitHub Actions, Vercel veya ücretli altyapı değişmedi.
+**Kapsam:** Yerel, izole, kamuya açık NEXUSENA DevOps Intelligence klonu. Production, GitHub Actions, Vercel veya ücretli altyapı değişmedi.
 
 ## Neden ayrıca belgelendi?
 
@@ -23,12 +23,12 @@
 | Sıra | İşlem | Sonuç |
 |---|---|---|
 | 1 | `git rev-parse HEAD`, branch ve temiz çalışma ağacını doğrulama | PASS |
-| 2 | `src/lib/nexus-panel-validation.ts` tarih kontrolünün incelenmesi | `Date.parse` hatası mevcut |
-| 3 | `tests/nexus-panel-timestamp-regression.test.mjs` sentetik dosyasının **Codex tarafından yazılması** | PASS |
-| 4 | `node --experimental-strip-types --test tests/nexus-panel-timestamp-regression.test.mjs` — ilk çalıştırma | **4 FAIL, 2 PASS; exit 1** |
-| 5 | `src/lib/nexus-panel-validation.ts` içerisine sıkı ISO UTC / takvim dönüşü kontrolünün **Codex tarafından uygulanması** | PASS |
+| 2 | `src/lib/nexusena-panel-validation.ts` tarih kontrolünün incelenmesi | `Date.parse` hatası mevcut |
+| 3 | `tests/nexusena-panel-timestamp-regression.test.mjs` sentetik dosyasının **Codex tarafından yazılması** | PASS |
+| 4 | `node --experimental-strip-types --test tests/nexusena-panel-timestamp-regression.test.mjs` — ilk çalıştırma | **4 FAIL, 2 PASS; exit 1** |
+| 5 | `src/lib/nexusena-panel-validation.ts` içerisine sıkı ISO UTC / takvim dönüşü kontrolünün **Codex tarafından uygulanması** | PASS |
 | 6 | Aynı test dosyasının tekrar çalıştırılması | **6 PASS; exit 0** |
-| 7 | Var olan `tests/nexus-panel-validation.test.mjs` | **6 PASS; exit 0** |
+| 7 | Var olan `tests/nexusena-panel-validation.test.mjs` | **6 PASS; exit 0** |
 | 8 | `git diff --check` | PASS; exit 0 |
 
 İlk başarısızlıkta hem Actions hem PR doğrulayıcısının tarih olmayan `1` değerini ve olmayan `2026-02-30T11:00:00Z` tarihini kabul ettiği gösterildi. Sonrasında geçerli `2026-10-13T11:00:00Z` örneği korunurken bu iki hatalı girdi reddedildi.

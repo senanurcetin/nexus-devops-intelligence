@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping prioritize NEXUS Community. Do not include private
+        Thanks for helping prioritize NEXUSENA Community. Do not include private
         repository information, credentials or identifiable customer data.
         Private repository access, hosted SaaS and billing are not available today.
   - type: dropdown

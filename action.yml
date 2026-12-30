@@ -1,4 +1,4 @@
-name: NEXUS commit checks
+name: NEXUSENA commit checks
 description: Read-only summary of the GitHub Checks and commit statuses reported for one exact commit SHA.
 author: senanurcetin
 branding:

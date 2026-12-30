@@ -13,7 +13,7 @@ USD 300. Sales channel, delivery days, refund rule, terms and tax setup are **pr
 | E1 | All docs, README and tests show exactly the three approved prices; nothing else claims to be decided | Done | PR #226: `docs/pricing.json`, `tests/pricing-guard.test.mjs` |
 | E2 | Each service has a written scope: inputs, deliverable, delivery target (calendar days, proposal), exclusions, re-run rule, acceptance | Done | `docs/services/SERVICES.md` (M2 PR) |
 | E3 | One command produces a customer report from a public repository, deterministic and tested offline | Done | `npm run review:report`, `tests/review-report.test.mjs` (golden md/json, rate-limit, token checks). Live run on `senanurcetin/nexus-devops-intelligence`, 18 Dec 2026: 5 GitHub requests (budget 9), all 4 sources verified, exit 0 |
-| E4 | The report includes read-only workflow-file observations, labelled not an audit | Done | `src/lib/nexus-workflow-hygiene.mjs`, `tests/workflow-hygiene.test.mjs`. Live run on `senanurcetin/nexus-devops-intelligence`, 18 Dec 2026 14:38 UTC: 13 GitHub requests (budget 18, anonymous quota 55 to 42), 8 workflow files read, 3 observations, each checked against the file |
+| E4 | The report includes read-only workflow-file observations, labelled not an audit | Done | `src/lib/nexusena-workflow-hygiene.mjs`, `tests/workflow-hygiene.test.mjs`. Live run on `senanurcetin/nexus-devops-intelligence`, 18 Dec 2026 14:38 UTC: 13 GitHub requests (budget 18, anonymous quota 55 to 42), 8 workflow files read, 3 observations, each checked against the file |
 | E5 | Sample report from Sena's own public repository, gallery images and a PDF | Done | [`docs/samples/`](samples/README.md): Markdown, JSON, 3-page PDF and 4 gallery PNGs (2400 x 1800), labelled SAMPLE and unsigned. Made 18 Dec 2026 with 13 + 2 anonymous GETs; all 5 report links returned HTTP 200 |
 | E6 | Intake questions, delivery runbook with measured time per service, handover message drafts | Open | M6 |
 | E7 | Service terms, data-handling note and refund proposal as marked DRAFTS | Open | M7 |
@@ -43,7 +43,7 @@ Node v24.13.0, npm 11.6.2, Git Bash.
 | `npm run build` | PASS | Next.js 16.5.1 production build. Side effect: the build rewrites the tracked `AGENTS.md`, `next-env.d.ts` and `tsconfig.json`; they were restored with `git checkout`. To fix in M9. |
 | `npm audit --omit=dev` / `npm audit` | PASS | 0 vulnerabilities each. |
 
-**Windows test result.** The failure reported on 17 Dec 2026 in `tests/nexus-local-check.test.mjs` does not reproduce
+**Windows test result.** The failure reported on 17 Dec 2026 in `tests/nexusena-local-check.test.mjs` does not reproduce
 at this SHA: that file passes 13/13. Its name and error were not recorded at the time, so the earlier cause is
 unknown. No test fails on this machine now. The 6 skips are all symlink tests that skip themselves because this
 Windows host refuses symlink creation (`EPERM`, no Developer Mode); Linux CI runs them:

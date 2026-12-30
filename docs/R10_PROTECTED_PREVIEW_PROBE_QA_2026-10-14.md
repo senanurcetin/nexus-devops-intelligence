@@ -4,7 +4,7 @@
 **Result:** Manual diagnostic source defect fixed and verified **offline only**. No actual SSO Preview, Upstash Free, two-instance or Production acceptance is claimed.
 
 ## Confirmed source defect
-Since merged PR #57, all five public APIs reject any query parameter other than their expected fields. The historical manual diagnostic **scripts/verify-protected-redis-preview.mjs** still sent the unrecognized **_nexus_rate_check** query on both Actions and PR GETs. Thus a current-version Preview would return **400/no-store BEFORE Redis**, making the existing diagnostic incapable of checking the Redis gate. No live Preview was called to make this finding; it is established from the actual source contracts.
+Since merged PR #57, all five public APIs reject any query parameter other than their expected fields. The historical manual diagnostic **scripts/verify-protected-redis-preview.mjs** still sent the unrecognized **_nexusena_rate_check** query on both Actions and PR GETs. Thus a current-version Preview would return **400/no-store BEFORE Redis**, making the existing diagnostic incapable of checking the Redis gate. No live Preview was called to make this finding; it is established from the actual source contracts.
 
 ## Fixed
 - The diagnostic now sends **one and only one repository** parameter; no nonce or unrecognized cache-busting query fields.
@@ -24,4 +24,4 @@ In the disposable Node 24 Linux sandbox, checked out **3779071524633694157adc05b
 ## Kept open
 R2/G02 owner account usage; R3 WebKit compatible host, Safari and human access; R6/G03 owner-approved exact-SHA SSO Preview; R7/G04 bounded live acceptance; R9/G06 actual independent Vercel function instances and real Redis evidence in issue #7; R12/G07 separate Production authorization. No paid features/CI changes.
 
-**Source evidence:** [PR #57 strict API](https://github.com/senanurcetin/nexus-devops-intelligence/pull/57), [current release plan](NEXUS_MASTER_REMEDIATION_PLAN_2026-10-14.md), [Redis issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+**Source evidence:** [PR #57 strict API](https://github.com/senanurcetin/nexus-devops-intelligence/pull/57), [current release plan](NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md), [Redis issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).

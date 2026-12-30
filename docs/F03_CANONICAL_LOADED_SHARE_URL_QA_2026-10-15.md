@@ -6,7 +6,7 @@
 
 ## Real source-level issue
 
-F03 created clean share links (`?repo=owner%2Frepo`) when copied or manually submitted, but on initial hydration and Back/Forward the existing `readRepositoryLink` deliberately accepted extra URL query parameters. Opening `/?repo=owner%2Frepo&api_token=PRIVATE#fragment` selected the correct public repo **while leaving unrelated parameters in the current address/history entry**. Invalid shared links could also retain untrusted query fields. Such fields are unnecessary for the NEXUS public-repo-only UI and retaining credential-shaped text is a privacy/copying risk. This does **not** establish credential exfiltration or indicate that previously served URLs/remote server logs can be retroactively scrubbed.
+F03 created clean share links (`?repo=owner%2Frepo`) when copied or manually submitted, but on initial hydration and Back/Forward the existing `readRepositoryLink` deliberately accepted extra URL query parameters. Opening `/?repo=owner%2Frepo&api_token=PRIVATE#fragment` selected the correct public repo **while leaving unrelated parameters in the current address/history entry**. Invalid shared links could also retain untrusted query fields. Such fields are unnecessary for the NEXUSENA public-repo-only UI and retaining credential-shaped text is a privacy/copying risk. This does **not** establish credential exfiltration or indicate that previously served URLs/remote server logs can be retroactively scrubbed.
 
 ## Implemented safely
 

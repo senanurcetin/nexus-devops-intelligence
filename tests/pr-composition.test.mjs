@@ -12,12 +12,12 @@ const git = (cwd, ...args) => execFileSync('git', args, {
 const commitFile = async (dir, file, value) => {
   await writeFile(join(dir, file), value);
   git(dir, 'add', file);
-  git(dir, '-c', 'user.name=NEXUS Test', '-c', 'user.email=local@localhost.invalid',
+  git(dir, '-c', 'user.name=NEXUSENA Test', '-c', 'user.email=local@localhost.invalid',
     'commit', '-q', '-m', 'Commit ' + file);
   return git(dir, 'rev-parse', 'HEAD');
 };
 async function fixture(callback, { conflict = false } = {}) {
-  const dir = await mkdtemp(join(tmpdir(), 'nexus-merge-'));
+  const dir = await mkdtemp(join(tmpdir(), 'nexusena-merge-'));
   try {
     git(dir, 'init', '-q', '-b', 'main');
     const base = await commitFile(dir, 'readme.txt', 'main\n');

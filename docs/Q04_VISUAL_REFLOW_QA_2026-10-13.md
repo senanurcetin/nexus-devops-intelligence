@@ -1,6 +1,6 @@
 # Q-04 — long-source-label reflow and zoom QA
 
-**Date:** 13 October 2026 · **Scope:** NEXUS DevOps Intelligence's local Next.js production dashboard, no Vercel Preview/Production deployment.
+**Date:** 13 October 2026 · **Scope:** NEXUSENA DevOps Intelligence's local Next.js production dashboard, no Vercel Preview/Production deployment.
 
 ## Concrete defect
 
@@ -16,7 +16,7 @@ Real Chromium reproduced a serious horizontal overflow with *valid-looking, boun
 
 ## Reproducible manual QA
 
-Ran in two short-lived **CI-free, disposable Vercel Sandboxes** with Node 24 and locally served Next.js production builds. Fixtures were intercepted in the Chromium browser before any NEXUS API request reached its server. All 10 workflow rows, five PR rows and investigation cards used deliberately long/unbroken text. They are **synthetic QA stress text**, **not real GitHub activity data**. Actual GitHub HTTP smoke was a separate, read-only validation.
+Ran in two short-lived **CI-free, disposable Vercel Sandboxes** with Node 24 and locally served Next.js production builds. Fixtures were intercepted in the Chromium browser before any NEXUSENA API request reached its server. All 10 workflow rows, five PR rows and investigation cards used deliberately long/unbroken text. They are **synthetic QA stress text**, **not real GitHub activity data**. Actual GitHub HTTP smoke was a separate, read-only validation.
 
 | Check | Observed result |
 | --- | --- |

@@ -1,4 +1,4 @@
-# NEXUS Release Evidence Gate — 27 October 2026
+# NEXUSENA Release Evidence Gate — 27 October 2026
 
 Status: **source-only candidate**. This is a read-only, local evidence checker, not a release controller or trusted attestation system. It does not execute tests, install packages, send traffic, contact GitHub/Vercel/Redis, deploy, merge, or authorize payments or releases.
 

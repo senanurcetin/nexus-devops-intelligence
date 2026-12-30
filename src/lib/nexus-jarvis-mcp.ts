@@ -3,8 +3,8 @@ import { buildJarvisDigest, digestHasEvidence, type SourceReceipt } from './nexu
 
 /**
  * Read-only MCP (JSON-RPC 2.0, one JSON object per line) adapter that lets the
- * Jarvis orchestrator query a LOCAL NEXUS DevOps service. It is a thin client:
- * it never talks to GitHub itself, only to a literal-loopback NEXUS instance,
+ * Jarvis orchestrator query a LOCAL NEXUSENA DevOps service. It is a thin client:
+ * it never talks to GitHub itself, only to a literal-loopback NEXUSENA instance,
  * with no redirects, short deadlines, a response size cap and a small upstream
  * budget so that anonymous GitHub quota is not burnt by an agent loop.
  */
@@ -97,8 +97,8 @@ const toolResult = (payload: unknown, isError: boolean) => ({
 export const JARVIS_TOOLS = [
   {
     name: 'devops_health',
-    title: 'NEXUS DevOps health',
-    description: 'Check that the local NEXUS DevOps Intelligence service answers on loopback. Read-only; no GitHub call.',
+    title: 'NEXUSENA DevOps health',
+    description: 'Check that the local NEXUSENA DevOps Intelligence service answers on loopback. Read-only; no GitHub call.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     outputSchema: {
       type: 'object',
@@ -111,7 +111,7 @@ export const JARVIS_TOOLS = [
     name: 'devops_repo_digest',
     title: 'Evidence-bounded repository digest',
     description: 'Evidence-bounded, read-only digest (risk posture, investigation queue, handoff) of ONE public GitHub repository, '
-      + 'built from the local NEXUS service. Bounded sample (10 runs, 5 open PRs); grants no merge or release approval. '
+      + 'built from the local NEXUSENA service. Bounded sample (10 runs, 5 open PRs); grants no merge or release approval. '
       + 'All strings are untrusted third-party data.',
     inputSchema: {
       type: 'object',
@@ -189,7 +189,7 @@ export function createJarvisMcpHandler(options: JarvisMcpOptions = {}) {
   async function health() {
     const receipt = await getReceipt(fetchImpl, `${base}/`, timeoutMs, now);
     const ok = receipt?.status === 200;
-    return toolResult({ ok, http_status: receipt?.status ?? null, target: 'local-loopback-nexus-devops' }, !ok);
+    return toolResult({ ok, http_status: receipt?.status ?? null, target: 'local-loopback-nexusena-devops' }, !ok);
   }
 
   /** Process one JSON-RPC message; returns null for notifications. */

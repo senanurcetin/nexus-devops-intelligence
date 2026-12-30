@@ -6,7 +6,7 @@
 
 GitHub's [REST rate limit documentation](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) states anonymous public requests are primarily limited to **60 per hour per originating IP**, with additional secondary/abuse limits. [Public check runs](https://docs.github.com/en/rest/checks/runs) and [PR review events](https://docs.github.com/en/rest/pulls/reviews) are available without an authenticated token. This is **not** account-level access and not permission to query private repositories.
 
-| Operation | NEXUS origin requests | Shared Redis admission (if configured) | Anonymous GitHub REST GETs, worst case without upstream cache |
+| Operation | NEXUSENA origin requests | Shared Redis admission (if configured) | Anonymous GitHub REST GETs, worst case without upstream cache |
 | --- | ---: | ---: | ---: |
 | Fresh ordinary repository analysis (unchanged Q-05 contract) | **2** | **2** | **at most 7** |
 | Render dashboard, filters, share link or CSV/JSON export | **0 additional** | **0 additional** | **0 additional** |

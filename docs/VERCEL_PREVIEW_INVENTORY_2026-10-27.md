@@ -1,4 +1,4 @@
-# NEXUS DevOps — Vercel Preview SHA drift (27 October 2026)
+# NEXUSENA DevOps — Vercel Preview SHA drift (27 October 2026)
 
 **Status:** Read-only Vercel inventory; NOT an authenticated live acceptance or release approval.
 

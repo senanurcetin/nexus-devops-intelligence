@@ -6,15 +6,15 @@ body { margin: 0; background: #020617; color: #f8fafc; font-family: ui-sans-seri
 a { text-underline-offset: 3px; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
 
-/* NEXUS portfolio production visual treatment. Functional API panels unchanged. */
+/* NEXUSENA portfolio production visual treatment. Functional API panels unchanged. */
 :root { color-scheme: dark; }
 body { background: #071829; color: #eff5ff; }
-.nexus-devops {
+.nexusena-devops {
   background: radial-gradient(ellipse at 87% 0%, rgba(78,168,255,.13), transparent 37%),
               radial-gradient(ellipse at 12% 90%, rgba(143,155,255,.055), transparent 42%),
               #071829 !important;
 }
-.nexus-devops-hero {
+.nexusena-devops-hero {
   position: relative;
   padding: clamp(23px, 3vw, 42px);
   border: 1px solid #2e567c;
@@ -23,161 +23,161 @@ body { background: #071829; color: #eff5ff; }
   background: linear-gradient(113deg, #123451, #0b2540 57%, #0b1b34);
   box-shadow: 0 24px 54px rgba(0,8,23,.24), inset 0 1px 0 rgba(160,207,255,.09);
 }
-.nexus-devops-hero::after {
+.nexusena-devops-hero::after {
   content: ""; position: absolute; width: 340px; height: 340px;
   top: -228px; right: -62px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle,rgba(78,168,255,.23),transparent 72%);
 }
-.nexus-devops-hero > * { position: relative; z-index: 1; }
-.nexus-devops-card {
+.nexusena-devops-hero > * { position: relative; z-index: 1; }
+.nexusena-devops-card {
   border-color: #294b6b;
   border-top: 2px solid rgba(78,168,255,.55);
   background: linear-gradient(145deg, #12314c, #0e243c);
   box-shadow: 0 15px 30px rgba(0,7,22,.20), inset 0 1px 0 rgba(191,211,250,.055);
 }
-.nexus-devops input { color: #f1f7ff; }
-.nexus-devops :focus-visible { outline: 2px solid #4ea8ff; outline-offset: 3px; }
+.nexusena-devops input { color: #f1f7ff; }
+.nexusena-devops :focus-visible { outline: 2px solid #4ea8ff; outline-offset: 3px; }
 @media (max-width: 680px) {
-  .nexus-devops-hero { padding: 19px 17px; border-radius: 16px; }
-  .nexus-devops-card { border-radius: 14px; }
+  .nexusena-devops-hero { padding: 19px 17px; border-radius: 16px; }
+  .nexusena-devops-card { border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nexus-devops *, .nexus-devops *::before, .nexus-devops *::after { transition-duration: .01ms!important; animation-duration: .01ms!important; }
+  .nexusena-devops *, .nexusena-devops *::before, .nexusena-devops *::after { transition-duration: .01ms!important; animation-duration: .01ms!important; }
 }
 
 /* Explicit executive hierarchy and contextual warning meaning. */
-.nexus-devops-section {
+.nexusena-devops-section {
   color:#9bcdff; font-size:.71rem; font-weight:760;
   letter-spacing:.14em; text-transform:uppercase;
 }
-.nexus-devops-warning { border-top-color:rgba(246,185,95,.85); }
-.nexus-devops form button[type="submit"] { box-shadow:0 8px 22px rgba(46,119,209,.18); }
-.nexus-devops form button[type="submit"]:focus-visible { outline:2px solid #c3e6ff;outline-offset:3px; }
-.nexus-devops section[aria-label="Repository search"] {
+.nexusena-devops-warning { border-top-color:rgba(246,185,95,.85); }
+.nexusena-devops form button[type="submit"] { box-shadow:0 8px 22px rgba(46,119,209,.18); }
+.nexusena-devops form button[type="submit"]:focus-visible { outline:2px solid #c3e6ff;outline-offset:3px; }
+.nexusena-devops section[aria-label="Repository search"] {
   background:linear-gradient(115deg,rgba(16,43,69,.95),rgba(10,30,51,.98));
   border-color:#315477;
   box-shadow:0 10px 30px rgba(0,6,22,.14);
 }
 @media(max-width:680px) {
-  .nexus-devops-section { font-size:.65rem;line-height:1.55; }
-  .nexus-devops form button[type="submit"] { width:100%; }
+  .nexusena-devops-section { font-size:.65rem;line-height:1.55; }
+  .nexusena-devops form button[type="submit"] { width:100%; }
 }
 
-/* NEXUS executive grid: evidence and investigation areas share the same
+/* NEXUSENA executive grid: evidence and investigation areas share the same
    layered blue surface as the metric cards and masthead. */
-.nexus-devops-eyebrow {
+.nexusena-devops-eyebrow {
   display:flex;align-items:center;gap:10px;
   color:#91caff;font-size:.7rem;font-weight:770;letter-spacing:.15em;text-transform:uppercase;
 }
-.nexus-devops-eyebrow::before { content:"";width:20px;height:2px;background:#4ea8ff; }
-.nexus-devops-evidence,.nexus-devops-investigations {
+.nexusena-devops-eyebrow::before { content:"";width:20px;height:2px;background:#4ea8ff; }
+.nexusena-devops-evidence,.nexusena-devops-investigations {
   background:linear-gradient(148deg,rgba(17,46,74,.96),rgba(9,29,49,.98));
   border:1px solid #2b5073;
   box-shadow:0 14px 34px rgba(0,7,22,.18),inset 0 1px 0 rgba(190,216,251,.05);
 }
-.nexus-devops-evidence > div:first-child { background:rgba(8,27,47,.31);border-bottom-color:#284c71; }
-.nexus-devops-event {
+.nexusena-devops-evidence > div:first-child { background:rgba(8,27,47,.31);border-bottom-color:#284c71; }
+.nexusena-devops-event {
   transition:background-color .16s ease;
   border-bottom-color:rgba(89,134,179,.21);
 }
 @media(hover:hover) {
-  .nexus-devops-event:hover { background:rgba(78,168,255,.085); }
+  .nexusena-devops-event:hover { background:rgba(78,168,255,.085); }
 }
-.nexus-devops-investigations ol li {
+.nexusena-devops-investigations ol li {
   border-color:#294b70;background:rgba(7,24,42,.71);border-radius:12px;
 }
-.nexus-devops-investigations ol li:hover { border-color:rgba(78,168,255,.44); }
-.nexus-devops-search input { font-variant-ligatures:none; }
-.nexus-devops a:focus-visible,.nexus-devops button:focus-visible {
+.nexusena-devops-investigations ol li:hover { border-color:rgba(78,168,255,.44); }
+.nexusena-devops-search input { font-variant-ligatures:none; }
+.nexusena-devops a:focus-visible,.nexusena-devops button:focus-visible {
   outline:2px solid #85c6ff;outline-offset:3px;
 }
 @media(max-width:640px) {
-  .nexus-devops-evidence > div:first-child { align-items:start; }
-  .nexus-devops-evidence .nexus-devops-event { padding:14px; }
-  .nexus-devops-eyebrow { font-size:.63rem; }
+  .nexusena-devops-evidence > div:first-child { align-items:start; }
+  .nexusena-devops-evidence .nexusena-devops-event { padding:14px; }
+  .nexusena-devops-eyebrow { font-size:.63rem; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .nexus-devops-event { transition:none; }
+  .nexusena-devops-event { transition:none; }
 }
 
-/* Shared NEXUS typographic lockup, matching the portfolio's cover motif. */
-.nexus-devops-brand { text-decoration:none; flex-shrink:0; }
-.nexus-devops-mark {
+/* Shared NEXUSENA typographic lockup, matching the portfolio's cover motif. */
+.nexusena-devops-brand { text-decoration:none; flex-shrink:0; }
+.nexusena-devops-mark {
   display:inline-flex;align-items:center;justify-content:center;
   width:41px;height:41px;border:1px solid rgba(145,195,255,.4);border-radius:11px;
   background:linear-gradient(125deg,#256fb7,#243a7b);
   color:#f2f8ff;font-size:.8rem;font-weight:870;letter-spacing:.025em;
   box-shadow:0 0 0 4px rgba(78,168,255,.07);
 }
-.nexus-devops-lockup { display:flex;flex-direction:column;gap:5px; }
-.nexus-devops-company { font-size:.78rem;line-height:1;font-weight:850;letter-spacing:.21em;color:#8ac9ff; }
-.nexus-devops-sublabel { font-size:.62rem;line-height:1;font-weight:720;letter-spacing:.08em;color:#d0e4fb; }
-.nexus-devops-evidence-note {
+.nexusena-devops-lockup { display:flex;flex-direction:column;gap:5px; }
+.nexusena-devops-company { font-size:.78rem;line-height:1;font-weight:850;letter-spacing:.21em;color:#8ac9ff; }
+.nexusena-devops-sublabel { font-size:.62rem;line-height:1;font-weight:720;letter-spacing:.08em;color:#d0e4fb; }
+.nexusena-devops-evidence-note {
   background:linear-gradient(150deg,rgba(18,53,84,.78),rgba(8,31,54,.86));
   border-color:#2d557a;
   color:#b8d2ef;
   box-shadow:inset 0 1px 0 rgba(184,216,255,.065);
 }
 @media(max-width:420px) {
-  .nexus-devops-mark { width:36px;height:36px; }
-  .nexus-devops-company { font-size:.7rem; }
-  .nexus-devops-sublabel { font-size:.55rem; }
+  .nexusena-devops-mark { width:36px;height:36px; }
+  .nexusena-devops-company { font-size:.7rem; }
+  .nexusena-devops-sublabel { font-size:.55rem; }
 }
 
 /* Executive provenance indicator: represents successful API reads, not CI health. */
-.nexus-devops-data-state {
+.nexusena-devops-data-state {
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   margin-top:15px;padding-top:13px;border-top:1px solid rgba(132,171,212,.2);
   font-size:.65rem;font-weight:760;letter-spacing:.07em;color:#b3cae3;
 }
-.nexus-devops-state-dot { width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#93aeca; }
-.nexus-devops-data-state[data-state="loading"] { color:#a3d5ff; }
-.nexus-devops-data-state[data-state="loading"] .nexus-devops-state-dot { background:#4ea8ff; }
-.nexus-devops-data-state[data-state="ready"] { color:#8bdfbc; }
-.nexus-devops-data-state[data-state="ready"] .nexus-devops-state-dot { background:#43c99d; }
-.nexus-devops-data-state[data-state="warning"] { color:#f2c886; }
-.nexus-devops-data-state[data-state="warning"] .nexus-devops-state-dot { background:#f6b95f; }
+.nexusena-devops-state-dot { width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#93aeca; }
+.nexusena-devops-data-state[data-state="loading"] { color:#a3d5ff; }
+.nexusena-devops-data-state[data-state="loading"] .nexusena-devops-state-dot { background:#4ea8ff; }
+.nexusena-devops-data-state[data-state="ready"] { color:#8bdfbc; }
+.nexusena-devops-data-state[data-state="ready"] .nexusena-devops-state-dot { background:#43c99d; }
+.nexusena-devops-data-state[data-state="warning"] { color:#f2c886; }
+.nexusena-devops-data-state[data-state="warning"] .nexusena-devops-state-dot { background:#f6b95f; }
 
 /* Do not describe two failed GitHub API panels as a partial success. */
-.nexus-devops-data-state[data-state="failed"] { color:#ffb2be; }
-.nexus-devops-data-state[data-state="failed"] .nexus-devops-state-dot { background:#f37a88; }
+.nexusena-devops-data-state[data-state="failed"] { color:#ffb2be; }
+.nexusena-devops-data-state[data-state="failed"] .nexusena-devops-state-dot { background:#f37a88; }
 
 /* Explicit receipt time is about this browser session, not GitHub event freshness. */
-.nexus-devops-received-at {
+.nexusena-devops-received-at {
   margin-top:9px;color:#adc7e2;font-size:.72rem;line-height:1.55;
   font-variant-numeric:tabular-nums;
 }
 @media(max-width:640px) {
-  .nexus-devops-received-at { font-size:.7rem; }
+  .nexusena-devops-received-at { font-size:.7rem; }
 }
 
 /* Read-only source recovery: explicit API retry on partial/total failures. */
-.nexus-devops-retry {
+.nexusena-devops-retry {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   margin-top:12px; padding:9px 13px; min-height:42px;
   border:1px solid #4076a3; border-radius:10px;
   background:rgba(38,108,178,.18); color:#cae5ff;
   font-size:.76rem; font-weight:720; transition:background-color .18s;
 }
-.nexus-devops-retry:hover { background:rgba(78,168,255,.23); }
-.nexus-devops-retry:focus-visible { outline:2px solid #4ea8ff; outline-offset:3px; }
-@media(prefers-reduced-motion:reduce) { .nexus-devops-retry { transition:none; } }
+.nexusena-devops-retry:hover { background:rgba(78,168,255,.23); }
+.nexusena-devops-retry:focus-visible { outline:2px solid #4ea8ff; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .nexusena-devops-retry { transition:none; } }
 
 /* Sample-only Actions Intelligence: deliberately not a historical trend chart. */
-.nexus-devops-insights {
+.nexusena-devops-insights {
   border: 1px solid #315a7d;
   background:
     radial-gradient(ellipse at 94% 4%, rgba(78,168,255,.13), transparent 43%),
     linear-gradient(140deg, #143552 0%, #0a223a 62%, #0b1b30 100%);
   box-shadow: 0 20px 46px rgba(0,7,22,.22), inset 0 1px 0 rgba(197,224,255,.065);
 }
-.nexus-devops-insights-kicker {
+.nexusena-devops-insights-kicker {
   color: #9bd0ff;
   font-size: .66rem;
   font-weight: 750;
   letter-spacing: .15em;
 }
-.nexus-devops-sample-tag {
+.nexusena-devops-sample-tag {
   display: inline-flex;
   align-items: center;
   min-height: 31px;
@@ -190,7 +190,7 @@ body { background: #071829; color: #eff5ff; }
   color: #d1e8ff;
   font-variant-numeric: tabular-nums;
 }
-.nexus-devops-outcome-bar {
+.nexusena-devops-outcome-bar {
   display: flex;
   overflow: hidden;
   width: 100%;
@@ -200,29 +200,29 @@ body { background: #071829; color: #eff5ff; }
   background: rgba(4,13,26,.8);
   gap: 3px;
 }
-.nexus-devops-outcome-fill {
+.nexusena-devops-outcome-fill {
   display: block;
   height: 100%;
   min-width: 0;
 }
-.nexus-devops-outcome-fill--success { background: #5cdeb2; }
-.nexus-devops-outcome-fill--failed { background: #f58398; }
-.nexus-devops-outcome-fill--pending { background: #f6c276; }
-.nexus-devops-outcome-fill--other { background: #8aaacf; }
-.nexus-devops-outcome-dot {
+.nexusena-devops-outcome-fill--success { background: #5cdeb2; }
+.nexusena-devops-outcome-fill--failed { background: #f58398; }
+.nexusena-devops-outcome-fill--pending { background: #f6c276; }
+.nexusena-devops-outcome-fill--other { background: #8aaacf; }
+.nexusena-devops-outcome-dot {
   display: inline-block;
   width: 8px;
   height: 8px;
   flex: 0 0 8px;
   border-radius: 50%;
 }
-.nexus-devops-run-sequence {
+.nexusena-devops-run-sequence {
   border: 1px solid #2c4a68;
   border-radius: 14px;
   padding: 17px;
   background: rgba(4,18,33,.44);
 }
-.nexus-devops-run-tick {
+.nexusena-devops-run-tick {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -236,16 +236,16 @@ body { background: #071829; color: #eff5ff; }
   font-variant-numeric: tabular-nums;
   transition: transform .16s, border-color .16s, background-color .16s;
 }
-.nexus-devops-run-tick:hover { transform: translateY(-2px); border-color: #e1f0ff; }
-.nexus-devops-run-tick--success { color: #c3ffe8; border-bottom: 3px solid #5cdeb2; }
-.nexus-devops-run-tick--failed { color: #ffd2db; border-bottom: 3px solid #f58398; }
-.nexus-devops-run-tick--pending { color: #ffdfad; border-bottom: 3px solid #f6c276; }
-.nexus-devops-run-tick--other { color: #d2e5fa; border-bottom: 3px solid #8aaacf; }
-.nexus-devops-outcome-text--success { color: #91f0c4; }
-.nexus-devops-outcome-text--failed { color: #ffa5b4; }
-.nexus-devops-outcome-text--pending { color: #f6d49f; }
-.nexus-devops-outcome-text--other { color: #bdd3eb; }
-.nexus-devops-filter {
+.nexusena-devops-run-tick:hover { transform: translateY(-2px); border-color: #e1f0ff; }
+.nexusena-devops-run-tick--success { color: #c3ffe8; border-bottom: 3px solid #5cdeb2; }
+.nexusena-devops-run-tick--failed { color: #ffd2db; border-bottom: 3px solid #f58398; }
+.nexusena-devops-run-tick--pending { color: #ffdfad; border-bottom: 3px solid #f6c276; }
+.nexusena-devops-run-tick--other { color: #d2e5fa; border-bottom: 3px solid #8aaacf; }
+.nexusena-devops-outcome-text--success { color: #91f0c4; }
+.nexusena-devops-outcome-text--failed { color: #ffa5b4; }
+.nexusena-devops-outcome-text--pending { color: #f6d49f; }
+.nexusena-devops-outcome-text--other { color: #bdd3eb; }
+.nexusena-devops-filter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -259,42 +259,42 @@ body { background: #071829; color: #eff5ff; }
   font-weight: 650;
   transition: background-color .15s, border-color .15s;
 }
-.nexus-devops-filter:hover { background: rgba(58,111,160,.34); }
-.nexus-devops-filter[aria-pressed="true"] {
+.nexusena-devops-filter:hover { background: rgba(58,111,160,.34); }
+.nexusena-devops-filter[aria-pressed="true"] {
   border-color: #80c0ff;
   color: #fff;
   background: #265985;
   box-shadow: inset 0 1px 0 rgba(231,244,255,.16);
 }
 @media(prefers-reduced-motion:reduce) {
-  .nexus-devops-run-tick,.nexus-devops-filter { transition: none; }
-  .nexus-devops-run-tick:hover { transform: none; }
+  .nexusena-devops-run-tick,.nexusena-devops-filter { transition: none; }
+  .nexusena-devops-run-tick:hover { transform: none; }
 }
 
 /* PR sample analytics: categorical, source-linked statuses instead of a speculative risk score. */
-.nexus-devops-pr-insights {
+.nexusena-devops-pr-insights {
   border: 1px solid #345c81;
   background:
     radial-gradient(ellipse at 4% 10%, rgba(111,173,236,.13), transparent 44%),
     linear-gradient(148deg, #102e4b 0%, #0c223b 58%, #101d34 100%);
   box-shadow: 0 20px 44px rgba(0,7,22,.21), inset 0 1px 0 rgba(197,224,255,.055);
 }
-.nexus-devops-pr-bar {
+.nexusena-devops-pr-bar {
   display:flex;overflow:hidden;width:100%;height:18px;
   border:1px solid rgba(160,197,234,.17);border-radius:999px;
   background:rgba(4,13,26,.8);gap:3px;
 }
-.nexus-devops-pr-fill { display:block;height:100%;min-width:0; }
-.nexus-devops-pr-fill--conflict { background:#f58398; }
-.nexus-devops-pr-fill--restrictions { background:#f6bd75; }
-.nexus-devops-pr-fill--unverified { background:#a6b8d6; }
-.nexus-devops-pr-fill--clean { background:#60dbae; }
-.nexus-devops-pr-fill--draft { background:#7998c0; }
-.nexus-devops-pr-dot { display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%; }
-.nexus-devops-pr-sequence {
+.nexusena-devops-pr-fill { display:block;height:100%;min-width:0; }
+.nexusena-devops-pr-fill--conflict { background:#f58398; }
+.nexusena-devops-pr-fill--restrictions { background:#f6bd75; }
+.nexusena-devops-pr-fill--unverified { background:#a6b8d6; }
+.nexusena-devops-pr-fill--clean { background:#60dbae; }
+.nexusena-devops-pr-fill--draft { background:#7998c0; }
+.nexusena-devops-pr-dot { display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%; }
+.nexusena-devops-pr-sequence {
   border:1px solid #2e506e;border-radius:14px;padding:17px;background:rgba(4,18,33,.42);
 }
-.nexus-devops-pr-tick {
+.nexusena-devops-pr-tick {
   display:flex;align-items:center;justify-content:center;min-height:46px;
   width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;
   border:1px solid rgba(231,240,251,.22);border-radius:9px;
@@ -302,26 +302,26 @@ body { background: #071829; color: #eff5ff; }
   font-variant-numeric:tabular-nums;
   transition:transform .16s,border-color .16s;
 }
-.nexus-devops-pr-tick:hover { transform:translateY(-2px);border-color:#e1f0ff; }
-.nexus-devops-pr-tick--conflict { color:#ffc7d1;border-bottom:3px solid #f58398; }
-.nexus-devops-pr-tick--restrictions { color:#ffddae;border-bottom:3px solid #f6bd75; }
-.nexus-devops-pr-tick--unverified { color:#dbe5f8;border-bottom:3px solid #a6b8d6; }
-.nexus-devops-pr-tick--clean { color:#c2ffe3;border-bottom:3px solid #60dbae; }
-.nexus-devops-pr-tick--draft { color:#d1e2fc;border-bottom:3px solid #7998c0; }
+.nexusena-devops-pr-tick:hover { transform:translateY(-2px);border-color:#e1f0ff; }
+.nexusena-devops-pr-tick--conflict { color:#ffc7d1;border-bottom:3px solid #f58398; }
+.nexusena-devops-pr-tick--restrictions { color:#ffddae;border-bottom:3px solid #f6bd75; }
+.nexusena-devops-pr-tick--unverified { color:#dbe5f8;border-bottom:3px solid #a6b8d6; }
+.nexusena-devops-pr-tick--clean { color:#c2ffe3;border-bottom:3px solid #60dbae; }
+.nexusena-devops-pr-tick--draft { color:#d1e2fc;border-bottom:3px solid #7998c0; }
 @media(prefers-reduced-motion:reduce) {
-  .nexus-devops-pr-tick { transition:none; }
-  .nexus-devops-pr-tick:hover { transform:none; }
+  .nexusena-devops-pr-tick { transition:none; }
+  .nexusena-devops-pr-tick:hover { transform:none; }
 }
 
-/* NEXUS executive command deck — cohesive hierarchy, not a data simulation. */
-.nexus-devops {
-  --nexus-hairline: rgba(135, 183, 226, .19);
-  --nexus-luminous: #8cc9ff;
+/* NEXUSENA executive command deck — cohesive hierarchy, not a data simulation. */
+.nexusena-devops {
+  --nexusena-hairline: rgba(135, 183, 226, .19);
+  --nexusena-luminous: #8cc9ff;
   background:
     radial-gradient(ellipse at 70% -7%, rgba(61, 143, 215, .15), transparent 43%),
     linear-gradient(180deg, #071629 0%, #07192b 42%, #081626 100%) !important;
 }
-.nexus-devops-hero {
+.nexusena-devops-hero {
   border-color: #476b90;
   border-radius: 24px;
   background:
@@ -329,12 +329,12 @@ body { background: #071829; color: #eff5ff; }
     linear-gradient(128deg, #14395a 0%, #102e4c 45%, #0b1d32 100%);
   box-shadow: 0 28px 74px rgba(1, 8, 21, .35), inset 0 1px 0 rgba(206, 231, 254, .12);
 }
-.nexus-devops-hero h1 {
+.nexusena-devops-hero h1 {
   font-size: clamp(2.15rem, 3.6vw, 3.65rem);
   line-height: 1.11;
   letter-spacing: -.035em;
 }
-.nexus-devops-hero-facts {
+.nexusena-devops-hero-facts {
   display: flex;
   gap: 8px 18px;
   flex-wrap: wrap;
@@ -345,26 +345,26 @@ body { background: #071829; color: #eff5ff; }
   font-size: .72rem;
   font-weight: 550;
 }
-.nexus-devops-hero-facts > span { display: inline-flex; align-items: center; gap: 8px; }
-.nexus-devops-fact-dot {
+.nexusena-devops-hero-facts > span { display: inline-flex; align-items: center; gap: 8px; }
+.nexusena-devops-fact-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #67e3bc;
   box-shadow: 0 0 0 3px rgba(103,227,188,.12);
 }
-.nexus-devops-evidence-note {
+.nexusena-devops-evidence-note {
   border-color: #47698c;
   background: linear-gradient(160deg, rgba(8,27,47,.88), rgba(12,41,65,.85));
   box-shadow: inset 0 1px 0 rgba(192,225,255,.1);
 }
-.nexus-devops-search {
+.nexusena-devops-search {
   position: relative;
   overflow: hidden;
   border-color: #355f83 !important;
   background: linear-gradient(120deg, #0e2e4c, #0b223b) !important;
 }
-.nexus-devops-search::before {
+.nexusena-devops-search::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -374,7 +374,7 @@ body { background: #071829; color: #eff5ff; }
 }
 /* Navigation intentionally uses native anchors: keyboard, browser history,
    motion preferences and screen readers work without JS or extra API calls. */
-.nexus-devops-command-nav {
+.nexusena-devops-command-nav {
   position: sticky;
   top: 10px;
   z-index: 20;
@@ -392,7 +392,7 @@ body { background: #071829; color: #eff5ff; }
   scrollbar-width: thin;
   scrollbar-color: #4c789e transparent;
 }
-.nexus-devops-command-nav-caption {
+.nexusena-devops-command-nav-caption {
   flex: 0 0 auto;
   color: #83b7e5;
   font-size: .61rem;
@@ -400,7 +400,7 @@ body { background: #071829; color: #eff5ff; }
   font-weight: 800;
   padding: 8px 9px 8px 1px;
 }
-.nexus-devops-command-link {
+.nexusena-devops-command-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -414,17 +414,17 @@ body { background: #071829; color: #eff5ff; }
   white-space: nowrap;
   transition: color .16s, border-color .16s, background-color .16s;
 }
-.nexus-devops-command-link > span {
+.nexusena-devops-command-link > span {
   color: #7bbcf9;
   font-size: .66rem;
   font-variant-numeric: tabular-nums;
 }
-.nexus-devops-command-link:hover, .nexus-devops-command-link:focus-visible {
+.nexusena-devops-command-link:hover, .nexusena-devops-command-link:focus-visible {
   color: #fff;
   border-color: #487ca9;
   background: rgba(60,130,196,.2);
 }
-.nexus-devops-command-current {
+.nexusena-devops-command-current {
   margin-left: auto;
   padding: 8px 4px 8px 16px;
   border-left: 1px solid rgba(132,170,201,.2);
@@ -436,9 +436,9 @@ body { background: #071829; color: #eff5ff; }
   white-space: nowrap;
   max-width: 260px;
 }
-.nexus-devops #overview, .nexus-devops #intelligence,
-.nexus-devops #investigations, .nexus-devops #evidence { scroll-margin-top: 95px; }
-.nexus-devops-section {
+.nexusena-devops #overview, .nexusena-devops #intelligence,
+.nexusena-devops #investigations, .nexusena-devops #evidence { scroll-margin-top: 95px; }
+.nexusena-devops-section {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -446,13 +446,13 @@ body { background: #071829; color: #eff5ff; }
   color: #acd8ff;
   letter-spacing: .13em;
 }
-.nexus-devops-section::after {
+.nexusena-devops-section::after {
   content: "";
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, rgba(117,175,226,.35), transparent);
 }
-.nexus-devops-card {
+.nexusena-devops-card {
   min-width: 0;
   min-height: 158px;
   border: 1px solid #385c7c;
@@ -460,13 +460,13 @@ body { background: #071829; color: #eff5ff; }
   background: linear-gradient(145deg, #123653 0%, #0d2842 66%, #0b233a 100%);
   box-shadow: 0 15px 35px rgba(0, 8, 23, .2), inset 0 1px 0 rgba(195,224,255,.07);
 }
-.nexus-devops-card-head {
+.nexusena-devops-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
 }
-.nexus-devops-card-index {
+.nexusena-devops-card-index {
   color: #6eaee4;
   font-weight: 780;
   font-size: .68rem;
@@ -474,9 +474,9 @@ body { background: #071829; color: #eff5ff; }
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.nexus-devops-card-value { font-size: 2.2rem; line-height: 1.1; letter-spacing: -.028em; }
-.nexus-devops-card-detail { max-width: 27ch; }
-.nexus-devops-warning {
+.nexusena-devops-card-value { font-size: 2.2rem; line-height: 1.1; letter-spacing: -.028em; }
+.nexusena-devops-card-detail { max-width: 27ch; }
+.nexusena-devops-warning {
   border-color: #716046;
   border-top-color: #e9bb74;
   background: linear-gradient(145deg, #313a43 0%, #1b2d3b 60%, #14263b 100%);
@@ -487,51 +487,51 @@ body { background: #071829; color: #eff5ff; }
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
 }
-.nexus-devops-insights, .nexus-devops-pr-insights {
+.nexusena-devops-insights, .nexusena-devops-pr-insights {
   min-width: 0;
   border-radius: 19px;
   box-shadow: 0 19px 45px rgba(0, 8, 24, .22), inset 0 1px 0 rgba(192,224,255,.07);
 }
-.nexus-devops-insights { border-color: #366a89; }
-.nexus-devops-pr-insights { border-color: #4a6689; }
-.nexus-devops-insight-body {
+.nexusena-devops-insights { border-color: #366a89; }
+.nexusena-devops-pr-insights { border-color: #4a6689; }
+.nexusena-devops-insight-body {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
 }
-.nexus-devops-outcome-bar, .nexus-devops-pr-bar { height: 15px; gap: 2px; }
-.nexus-devops-run-sequence, .nexus-devops-pr-sequence {
+.nexusena-devops-outcome-bar, .nexusena-devops-pr-bar { height: 15px; gap: 2px; }
+.nexusena-devops-run-sequence, .nexusena-devops-pr-sequence {
   border-color: #385b7b;
   background: rgba(4,17,32,.49);
   border-radius: 13px;
 }
-.nexus-devops-investigations {
+.nexusena-devops-investigations {
   border-color: #507396;
   background:
     radial-gradient(ellipse at 97% 0%, rgba(93,154,205,.13), transparent 42%),
     linear-gradient(140deg, #123451 0%, #0c223b 100%);
   box-shadow: 0 20px 45px rgba(0,6,23,.23);
 }
-.nexus-devops-queue { list-style: none; }
-.nexus-devops-queue-item {
+.nexusena-devops-queue { list-style: none; }
+.nexusena-devops-queue-item {
   min-width: 0;
   border-color: #375978;
   background: rgba(4,19,35,.63);
   border-left: 3px solid #809cb8;
   transition: border-color .14s, background-color .14s;
 }
-.nexus-devops-queue-item[data-severity="high"] { border-left-color: #f69b9d; }
-.nexus-devops-queue-item[data-severity="medium"] { border-left-color: #f7c578; }
-.nexus-devops-queue-item[data-severity="info"] { border-left-color: #8fc6f5; }
-.nexus-devops-queue-severity {
+.nexusena-devops-queue-item[data-severity="high"] { border-left-color: #f69b9d; }
+.nexusena-devops-queue-item[data-severity="medium"] { border-left-color: #f7c578; }
+.nexusena-devops-queue-item[data-severity="info"] { border-left-color: #8fc6f5; }
+.nexusena-devops-queue-severity {
   font-size: .6rem;
   font-weight: 800;
   letter-spacing: .13em;
   text-transform: uppercase;
   color: #b9cfeb;
 }
-.nexus-devops-queue-item[data-severity="high"] .nexus-devops-queue-severity { color: #ffb2ba; }
-.nexus-devops-queue-item[data-severity="medium"] .nexus-devops-queue-severity { color: #ffda9b; }
-.nexus-devops-evidence {
+.nexusena-devops-queue-item[data-severity="high"] .nexusena-devops-queue-severity { color: #ffb2ba; }
+.nexusena-devops-queue-item[data-severity="medium"] .nexusena-devops-queue-severity { color: #ffda9b; }
+.nexusena-devops-evidence {
   border-color: #395c7a;
   box-shadow: 0 16px 32px rgba(0,8,24,.2);
 }
@@ -539,78 +539,78 @@ body { background: #071829; color: #eff5ff; }
   .nexus-devops-intelligence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .nexus-devops-command-nav { top: 5px; padding: 7px; gap: 3px; }
-  .nexus-devops-command-current, .nexus-devops-command-nav-caption { display: none; }
-  .nexus-devops-command-link { padding: 10px 9px; font-size: .7rem; }
-  .nexus-devops #overview, .nexus-devops #intelligence,
-  .nexus-devops #investigations, .nexus-devops #evidence { scroll-margin-top: 70px; }
-  .nexus-devops-section { font-size: .64rem; }
-  .nexus-devops-card { min-height: 148px; }
+  .nexusena-devops-command-nav { top: 5px; padding: 7px; gap: 3px; }
+  .nexusena-devops-command-current, .nexusena-devops-command-nav-caption { display: none; }
+  .nexusena-devops-command-link { padding: 10px 9px; font-size: .7rem; }
+  .nexusena-devops #overview, .nexusena-devops #intelligence,
+  .nexusena-devops #investigations, .nexusena-devops #evidence { scroll-margin-top: 70px; }
+  .nexusena-devops-section { font-size: .64rem; }
+  .nexusena-devops-card { min-height: 148px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .nexus-devops-command-link, .nexus-devops-queue-item { transition: none; }
+  .nexusena-devops-command-link, .nexusena-devops-queue-item { transition: none; }
 }
 
 /* Q-04: preserve all verified GitHub evidence when titles and repositories are
    long / unbroken. No clipping or artificial ellipses in primary source data. */
-.nexus-devops-queue-item,
-.nexus-devops-event,
-.nexus-devops-hero,
-.nexus-devops-insights,
-.nexus-devops-pr-insights,
-.nexus-devops-evidence,
-.nexus-devops-receipts,
-.nexus-devops-card,
-.nexus-devops-search {
+.nexusena-devops-queue-item,
+.nexusena-devops-event,
+.nexusena-devops-hero,
+.nexusena-devops-insights,
+.nexusena-devops-pr-insights,
+.nexusena-devops-evidence,
+.nexusena-devops-receipts,
+.nexusena-devops-card,
+.nexusena-devops-search {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.nexus-devops-queue-item > div,
-.nexus-devops-event > div,
-.nexus-devops-evidence > div,
-.nexus-devops-source-title {
+.nexusena-devops-queue-item > div,
+.nexusena-devops-event > div,
+.nexusena-devops-evidence > div,
+.nexusena-devops-source-title {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.nexus-devops-source-title { white-space: normal; }
-.nexus-devops-run-actions,
-.nexus-devops-evidence-controls {
+.nexusena-devops-source-title { white-space: normal; }
+.nexusena-devops-run-actions,
+.nexusena-devops-evidence-controls {
   min-width: 0;
   max-width: 100%;
 }
 /* Tile density adapts to available *text* size, including 200%/400% zoom. */
-.nexus-devops-run-sequence ol,
-.nexus-devops-pr-sequence ol {
+.nexusena-devops-run-sequence ol,
+.nexusena-devops-pr-sequence ol {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));
 }
-.nexus-devops-run-tick,
-.nexus-devops-pr-tick {
+.nexusena-devops-run-tick,
+.nexusena-devops-pr-tick {
   min-width: 0;
   overflow-wrap: anywhere;
   text-align: center;
 }
-.nexus-devops-brand { min-width: 0; max-width: 100%; flex-shrink: 1; }
-.nexus-devops-mark { flex-shrink: 0; }
-.nexus-devops-lockup { min-width: 0; overflow-wrap: anywhere; }
+.nexusena-devops-brand { min-width: 0; max-width: 100%; flex-shrink: 1; }
+.nexusena-devops-mark { flex-shrink: 0; }
+.nexusena-devops-lockup { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 420px) {
-  .nexus-devops-company,
-  .nexus-devops-sublabel { overflow-wrap: anywhere; }
+  .nexusena-devops-company,
+  .nexusena-devops-sublabel { overflow-wrap: anywhere; }
 }
 
 /* Text-only zoom safety: investigation header can become wider than its
    panel because a flex heading otherwise keeps its full min-content width. */
-.nexus-devops-investigations > div:first-child > div {
+.nexusena-devops-investigations > div:first-child > div {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.nexus-devops-investigations h2 { flex-wrap: wrap; min-width: 0; }
-.nexus-devops-evidence > div:first-child { flex-wrap: wrap; }
-.nexus-devops-evidence > div:first-child > div:first-child {
+.nexusena-devops-investigations h2 { flex-wrap: wrap; min-width: 0; }
+.nexusena-devops-evidence > div:first-child { flex-wrap: wrap; }
+.nexusena-devops-evidence > div:first-child > div:first-child {
   min-width: 0;
   max-width: 100%;
 }
-.nexus-devops-event span.rounded-full {
+.nexusena-devops-event span.rounded-full {
   max-width: 100%;
   flex-shrink: 1;
   white-space: normal;
@@ -619,24 +619,24 @@ body { background: #071829; color: #eff5ff; }
 @media (max-width: 640px) {
   /* Fixed rem padding expands four-fold under text-only zoom; viewport
      padding must remain bounded so controls can reflow at 320 CSS px. */
-  .nexus-devops > div {
+  .nexusena-devops > div {
     padding-left: clamp(12px, 4vw, 28px);
     padding-right: clamp(12px, 4vw, 28px);
   }
-  .nexus-devops-search,
-  .nexus-devops-investigations,
-  .nexus-devops-insights,
-  .nexus-devops-pr-insights,
-  .nexus-devops-run-sequence,
-  .nexus-devops-pr-sequence,
-  .nexus-devops-evidence > div:first-child,
-  .nexus-devops-evidence .nexus-devops-event,
-  .nexus-devops-card {
+  .nexusena-devops-search,
+  .nexusena-devops-investigations,
+  .nexusena-devops-insights,
+  .nexusena-devops-pr-insights,
+  .nexusena-devops-run-sequence,
+  .nexusena-devops-pr-sequence,
+  .nexusena-devops-evidence > div:first-child,
+  .nexusena-devops-evidence .nexusena-devops-event,
+  .nexusena-devops-card {
     padding: clamp(12px, 3vw, 24px);
   }
-  .nexus-devops-command-nav { min-width: 0; max-width: 100%; }
-  .nexus-devops-evidence-controls { width: auto; max-width: 100%; }
-  .nexus-devops-evidence-controls > button {
+  .nexusena-devops-command-nav { min-width: 0; max-width: 100%; }
+  .nexusena-devops-evidence-controls { width: auto; max-width: 100%; }
+  .nexusena-devops-evidence-controls > button {
     min-width: 40px;
     min-height: 40px;
   }
@@ -645,22 +645,22 @@ body { background: #071829; color: #eff5ff; }
 /* Extreme text-only zoom: prevent grid items and small status pills from
    imposing an intrinsic minimum width on the 320 CSS-pixel page. */
 @media (max-width: 640px) {
-  .nexus-devops-hero {
+  .nexusena-devops-hero {
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
     max-width: 100%;
   }
-  .nexus-devops-hero > div {
+  .nexusena-devops-hero > div {
     min-width: 0;
     max-width: 100%;
   }
-  .nexus-devops-eyebrow { display: block; overflow-wrap: anywhere; }
-  .nexus-devops-hero .inline-flex {
+  .nexusena-devops-eyebrow { display: block; overflow-wrap: anywhere; }
+  .nexusena-devops-hero .inline-flex {
     max-width: 100%;
     flex-wrap: wrap;
     white-space: normal;
   }
-  .nexus-devops-hero-facts > span {
+  .nexusena-devops-hero-facts > span {
     max-width: 100%;
     min-width: 0;
     flex-wrap: wrap;
@@ -668,7 +668,7 @@ body { background: #071829; color: #eff5ff; }
 }
 
 /* F-01: export is a local, source-verified browser action, not an API endpoint. */
-.nexus-devops-export {
+.nexusena-devops-export {
   min-width: 0;
   border: 1px solid #42688c;
   background:
@@ -677,31 +677,31 @@ body { background: #071829; color: #eff5ff; }
   box-shadow: inset 0 1px 0 rgba(193, 229, 255, .08), 0 12px 30px rgba(0, 8, 24, .16);
   overflow-wrap: anywhere;
 }
-.nexus-devops-export-button {
+.nexusena-devops-export-button {
   border: 1px solid #6185a7;
   background: #193e60;
   color: #e7f4ff;
   transition: background-color .16s, border-color .16s;
 }
-.nexus-devops-export-button:hover:not(:disabled) {
+.nexusena-devops-export-button:hover:not(:disabled) {
   background: #2a5e8d;
   border-color: #99cefc;
 }
-.nexus-devops-export-button:focus-visible {
+.nexusena-devops-export-button:focus-visible {
   outline: 2px solid #9edcff;
   outline-offset: 3px;
 }
-.nexus-devops-export-button:disabled {
+.nexusena-devops-export-button:disabled {
   cursor: not-allowed;
   opacity: .45;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nexus-devops-export-button { transition: none; }
+  .nexusena-devops-export-button { transition: none; }
 }
 
 /* F-02: source provenance and human-verifiable next steps for sampled records. */
-.nexus-devops-queue-meta { min-width: 0; overflow-wrap: anywhere; }
-.nexus-devops-queue-source {
+.nexusena-devops-queue-meta { min-width: 0; overflow-wrap: anywhere; }
+.nexusena-devops-queue-source {
   border: 1px solid rgba(113, 165, 214, .32);
   border-radius: 9999px;
   padding: .15rem .55rem;
@@ -711,129 +711,129 @@ body { background: #071829; color: #eff5ff; }
   letter-spacing: .025em;
   color: #b6d7f5;
 }
-.nexus-devops-queue-actions {
+.nexusena-devops-queue-actions {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   border-top: 1px solid rgba(125, 172, 213, .16);
   padding-top: .75rem;
 }
-.nexus-devops-queue-action {
+.nexusena-devops-queue-action {
   padding: .42rem .7rem;
   border-radius: .55rem;
   border: 1px solid rgba(110, 163, 209, .34);
   background: rgba(11, 35, 56, .6);
   overflow-wrap: anywhere;
 }
-.nexus-devops-queue-action:hover { border-color: rgba(161, 211, 255, .7); }
-.nexus-devops-queue-action:focus-visible {
+.nexusena-devops-queue-action:hover { border-color: rgba(161, 211, 255, .7); }
+.nexusena-devops-queue-action:focus-visible {
   outline: 2px solid #9edcff;
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nexus-devops-queue-action { scroll-behavior: auto; }
+  .nexusena-devops-queue-action { scroll-behavior: auto; }
 }
 
 /* F-03: low-cost, accessible share control; no server-side share endpoint. */
-.nexus-devops-share {
+.nexusena-devops-share {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.nexus-devops-share-button {
+.nexusena-devops-share-button {
   border: 1px solid #4b7ba6;
   background: rgba(40, 95, 145, .28);
   color: #cce9ff;
 }
-.nexus-devops-share-button:hover:not(:disabled) {
+.nexusena-devops-share-button:hover:not(:disabled) {
   border-color: #9ed5ff;
   background: rgba(56, 117, 174, .45);
 }
-.nexus-devops-share-button:focus-visible {
+.nexusena-devops-share-button:focus-visible {
   outline: 2px solid #9edcff;
   outline-offset: 3px;
 }
-.nexus-devops-share-button:disabled {
+.nexusena-devops-share-button:disabled {
   opacity: .45;
   cursor: not-allowed;
 }
 
 /* F-04: on-demand read-only GitHub checks/reviews detail; no auto-fanout. */
-.nexus-devops-pr-verify-btn {
+.nexusena-devops-pr-verify-btn {
   border: 1px solid #507ca0;
   background: rgba(38, 93, 136, .23);
   color: #bbdfff;
 }
-.nexus-devops-pr-verify-btn:hover:not(:disabled) {
+.nexusena-devops-pr-verify-btn:hover:not(:disabled) {
   border-color: #9fd9ff;
   background: rgba(67, 141, 200, .28);
 }
-.nexus-devops-pr-verify-btn:focus-visible {
+.nexusena-devops-pr-verify-btn:focus-visible {
   outline: 2px solid #9dd9ff;
   outline-offset: 3px;
 }
-.nexus-devops-pr-verify-btn:disabled { opacity: .45; cursor: wait; }
-.nexus-devops-pr-verification {
+.nexusena-devops-pr-verify-btn:disabled { opacity: .45; cursor: wait; }
+.nexusena-devops-pr-verification {
   min-width: 0;
   border: 1px solid rgba(95, 154, 203, .40);
   background: linear-gradient(120deg, rgba(9, 31, 54, .96), rgba(17, 48, 74, .84));
   overflow-wrap: anywhere;
 }
-.nexus-devops-pr-verification li { overflow-wrap: anywhere; }
+.nexusena-devops-pr-verification li { overflow-wrap: anywhere; }
 
 /* F-04 phase 2: bounded, explicitly requested workflow job evidence. */
-.nexus-devops-run-inspect {
+.nexusena-devops-run-inspect {
   border: 1px solid #527ca7;
   background: rgba(42, 96, 143, .23);
   color: #c3e4ff;
 }
-.nexus-devops-run-inspect:hover:not(:disabled) {
+.nexusena-devops-run-inspect:hover:not(:disabled) {
   border-color: #a6dcff;
   background: rgba(64, 133, 191, .30);
 }
-.nexus-devops-run-inspect:focus-visible {
+.nexusena-devops-run-inspect:focus-visible {
   outline: 2px solid #9edcff;
   outline-offset: 3px;
 }
-.nexus-devops-run-inspect:disabled { cursor: wait; opacity: .45; }
-.nexus-devops-run-details {
+.nexusena-devops-run-inspect:disabled { cursor: wait; opacity: .45; }
+.nexusena-devops-run-details {
   min-width: 0;
   overflow-wrap: anywhere;
   border: 1px solid rgba(103, 161, 204, .38);
   background: linear-gradient(118deg, rgba(10, 31, 54, .97), rgba(18, 51, 77, .90));
 }
-.nexus-devops-run-details li { overflow-wrap: anywhere; }
+.nexusena-devops-run-details li { overflow-wrap: anywhere; }
 
 /* F-05: opt-in fully validated UTC window; no hidden background requests. */
-.nexus-devops-trend {
+.nexusena-devops-trend {
   min-width: 0;
   border: 1px solid rgba(108, 158, 207, .43);
   background: linear-gradient(128deg, #0e2b47, #0b2138);
 }
-.nexus-devops-trend-button {
+.nexusena-devops-trend-button {
   border: 1px solid #6b96bb;
   background: rgba(55, 126, 176, .26);
   color: #d9efff;
 }
-.nexus-devops-trend-button:hover:not(:disabled) {
+.nexusena-devops-trend-button:hover:not(:disabled) {
   background: rgba(81, 151, 207, .37);
   border-color: #abd9ff;
 }
-.nexus-devops-trend-button:disabled { opacity: .5; cursor: wait; }
-.nexus-devops-trend-button:focus-visible {
+.nexusena-devops-trend-button:disabled { opacity: .5; cursor: wait; }
+.nexusena-devops-trend-button:focus-visible {
   outline: 2px solid #aadfff;
   outline-offset: 3px;
 }
-.nexus-devops-trend-table th, .nexus-devops-trend-table td {
+.nexusena-devops-trend-table th, .nexusena-devops-trend-table td {
   border-bottom: 1px solid rgba(131, 180, 218, .16);
   padding: .62rem .35rem;
   color: #dfedfa;
 }
-.nexus-devops-trend-table thead th {
+.nexusena-devops-trend-table thead th {
   color: #b2d3f1;
   font-size: .7rem;
   white-space: nowrap;
 }
-.nexus-devops-trend-track {
+.nexusena-devops-trend-track {
   min-width: 3.5rem;
   flex: 1;
   display: flex;
@@ -843,9 +843,9 @@ body { background: #071829; color: #eff5ff; }
   border-radius: .4rem;
   background: rgba(116, 155, 188, .13);
 }
-.nexus-devops-trend-track span { height: 100%; }
+.nexusena-devops-trend-track span { height: 100%; }
 
-.nexus-devops-trend-scroll:focus-visible {
+.nexusena-devops-trend-scroll:focus-visible {
   outline: 2px solid #9edcff;
   outline-offset: 2px;
   border-radius: .4rem;
@@ -857,8 +857,8 @@ body { background: #071829; color: #eff5ff; }
  * changing underlying GitHub sample counts, classifications, or fetch budget.
  * Every chart retains exact counts alongside colour, including zero values.
  */
-.nexus-devops-outcome-bar,
-.nexus-devops-pr-bar {
+.nexusena-devops-outcome-bar,
+.nexusena-devops-pr-bar {
   height: 25px;
   gap: 3px;
   padding: 3px;
@@ -867,21 +867,21 @@ body { background: #071829; color: #eff5ff; }
   background: #061827;
   box-shadow: inset 0 2px 8px rgba(0, 8, 23, .52);
 }
-.nexus-devops-outcome-fill,
-.nexus-devops-pr-fill {
+.nexusena-devops-outcome-fill,
+.nexusena-devops-pr-fill {
   border-radius: 3px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
 }
-.nexus-devops-chart-caption {
+.nexusena-devops-chart-caption {
   color: #cee7ff;
   font-size: .78rem;
   line-height: 1.45;
   letter-spacing: .095em;
 }
-.nexus-devops-composition-grid {
+.nexusena-devops-composition-grid {
   align-items: stretch;
 }
-.nexus-devops-composition-item {
+.nexusena-devops-composition-item {
   position: relative;
   padding: 14px 14px 13px;
   border: 1px solid rgba(102, 150, 196, .32);
@@ -889,44 +889,44 @@ body { background: #071829; color: #eff5ff; }
   background: linear-gradient(155deg, rgba(9, 32, 54, .87), rgba(8, 24, 43, .74));
   box-shadow: inset 0 1px 0 rgba(161, 201, 241, .035);
 }
-.nexus-devops-composition-item > p:first-child {
+.nexusena-devops-composition-item > p:first-child {
   color: #c8dcf1;
   font-size: .79rem;
   font-weight: 600;
   line-height: 1.4;
 }
-.nexus-devops-composition-item > p:nth-child(2) {
+.nexusena-devops-composition-item > p:nth-child(2) {
   font-size: 1.8rem;
   letter-spacing: -.035em;
   line-height: 1.2;
 }
-.nexus-devops-composition-item > p:nth-child(2) > span {
+.nexusena-devops-composition-item > p:nth-child(2) > span {
   display: inline-block;
   margin-left: 7px;
   font-size: .78rem;
   color: #c0d3e6;
 }
-.nexus-devops-run-sequence,
-.nexus-devops-pr-sequence {
+.nexusena-devops-run-sequence,
+.nexusena-devops-pr-sequence {
   border-color: #3b688b;
   background: linear-gradient(145deg, rgba(5, 25, 45, .84), rgba(8, 29, 48, .66));
 }
-.nexus-devops-run-tick,
-.nexus-devops-pr-tick {
+.nexusena-devops-run-tick,
+.nexusena-devops-pr-tick {
   background: linear-gradient(180deg, rgba(39, 88, 120, .74), rgba(17, 47, 76, .82));
   border-color: rgba(154, 196, 230, .34);
   font-size: .78rem;
   letter-spacing: .025em;
 }
-.nexus-devops-run-tick:focus-visible,
-.nexus-devops-pr-tick:focus-visible {
+.nexusena-devops-run-tick:focus-visible,
+.nexusena-devops-pr-tick:focus-visible {
   outline: 2px solid #c6e8ff;
   outline-offset: 3px;
 }
 
 /* UTC table: 7 complete creation days, not a reliability time series.
    Preserve explicit numeric columns and a meaningful 0-volume day. */
-.nexus-devops-trend-scroll {
+.nexusena-devops-trend-scroll {
   max-width: 100%;
   border: 1px solid rgba(121, 166, 210, .33);
   border-radius: 13px;
@@ -934,13 +934,13 @@ body { background: #071829; color: #eff5ff; }
   scrollbar-color: #76a7d2 #09263e;
   scrollbar-width: thin;
 }
-.nexus-devops-trend-table {
+.nexusena-devops-trend-table {
   border-collapse: separate;
   border-spacing: 0;
   font-size: .78rem;
   font-variant-numeric: tabular-nums;
 }
-.nexus-devops-trend-table thead th {
+.nexusena-devops-trend-table thead th {
   position: relative;
   padding: 13px 11px;
   background: #163550;
@@ -950,29 +950,29 @@ body { background: #071829; color: #eff5ff; }
   font-weight: 730;
   letter-spacing: .025em;
 }
-.nexus-devops-trend-table tbody th,
-.nexus-devops-trend-table tbody td {
+.nexusena-devops-trend-table tbody th,
+.nexusena-devops-trend-table tbody td {
   padding: 12px 11px;
   border-bottom: 1px solid rgba(114, 158, 200, .22);
   color: #e5f1ff;
   font-size: .8rem;
   line-height: 1.55;
 }
-.nexus-devops-trend-table tbody tr:nth-child(even) td {
+.nexusena-devops-trend-table tbody tr:nth-child(even) td {
   background: rgba(54, 110, 153, .09);
 }
-.nexus-devops-trend-table tbody tr:hover td {
+.nexusena-devops-trend-table tbody tr:hover td {
   background: rgba(75, 148, 207, .16);
 }
-.nexus-devops-trend-table tbody tr:last-child th,
-.nexus-devops-trend-table tbody tr:last-child td {
+.nexusena-devops-trend-table tbody tr:last-child th,
+.nexusena-devops-trend-table tbody tr:last-child td {
   border-bottom: 0;
 }
-.nexus-devops-trend-table tbody td:not(:nth-child(2)) {
+.nexusena-devops-trend-table tbody td:not(:nth-child(2)) {
   text-align: right;
   font-weight: 650;
 }
-.nexus-devops-trend-table th:first-child {
+.nexusena-devops-trend-table th:first-child {
   position: sticky;
   left: 0;
   z-index: 2;
@@ -980,20 +980,20 @@ body { background: #071829; color: #eff5ff; }
   white-space: nowrap;
   background: #102b45;
 }
-.nexus-devops-trend-table thead th:first-child {
+.nexusena-devops-trend-table thead th:first-child {
   z-index: 3;
   background: #163550;
 }
-.nexus-devops-trend-table tbody tr:nth-child(even) th:first-child {
+.nexusena-devops-trend-table tbody tr:nth-child(even) th:first-child {
   background: #17334b;
 }
-.nexus-devops-trend-total {
+.nexusena-devops-trend-total {
   min-width: 2ch;
   font-weight: 800;
   color: #fff;
   text-align: right;
 }
-.nexus-devops-trend-track {
+.nexusena-devops-trend-track {
   min-width: 142px;
   height: 17px;
   flex: 1 0 142px;
@@ -1002,60 +1002,60 @@ body { background: #071829; color: #eff5ff; }
   background: #081b30;
   box-shadow: inset 0 1px 3px rgba(0, 9, 24, .5);
 }
-.nexus-devops-trend-track span {
+.nexusena-devops-trend-track span {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
 }
 
 /* Data provenance and panel labels need to remain readable at 375 px. */
-.nexus-devops .nexus-devops-section {
+.nexusena-devops .nexusena-devops-section {
   font-size: .78rem;
   line-height: 1.6;
 }
-.nexus-devops-insights-kicker {
+.nexusena-devops-insights-kicker {
   font-size: .76rem;
   line-height: 1.6;
   letter-spacing: .11em;
 }
-.nexus-devops-queue-severity {
+.nexusena-devops-queue-severity {
   font-size: .73rem;
 }
-.nexus-devops-command-nav-caption,
-.nexus-devops-command-link > span,
-.nexus-devops-card-index {
+.nexusena-devops-command-nav-caption,
+.nexusena-devops-command-link > span,
+.nexusena-devops-card-index {
   font-size: .73rem;
 }
 @media (max-width: 680px) {
-  .nexus-devops .nexus-devops-section { font-size: .75rem; }
-  .nexus-devops-composition-item { padding: 12px 11px; }
-  .nexus-devops-composition-item > p:nth-child(2) { font-size: 1.6rem; }
-  .nexus-devops-outcome-bar, .nexus-devops-pr-bar { height: 24px; }
+  .nexusena-devops .nexusena-devops-section { font-size: .75rem; }
+  .nexusena-devops-composition-item { padding: 12px 11px; }
+  .nexusena-devops-composition-item > p:nth-child(2) { font-size: 1.6rem; }
+  .nexusena-devops-outcome-bar, .nexusena-devops-pr-bar { height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nexus-devops-run-tick, .nexus-devops-pr-tick { transition: none; }
+  .nexusena-devops-run-tick, .nexusena-devops-pr-tick { transition: none; }
 }
 
 /* 400% text-only zoom and narrow viewport: sections and on-demand controls
    must reflow instead of widening the whole document. This also preserves
    horizontal scrolling ONLY inside intentionally scrollable data tables/nav. */
-.nexus-devops .nexus-devops-section {
+.nexusena-devops .nexusena-devops-section {
   min-width: 0;
   flex-wrap: wrap;
   overflow-wrap: anywhere;
 }
-.nexus-devops .nexus-devops-section::after {
+.nexusena-devops .nexusena-devops-section::after {
   flex: 1 1 20px;
   min-width: 14px;
 }
 @media (max-width: 640px) {
   /* Keep the sticky, horizontally scrollable command nav inside the viewport.
      'clip' is not a scroll container; the nav and UTC table still scroll. */
-  .nexus-devops { overflow-x: clip; }
-  .nexus-devops-export > div:last-child {
+  .nexusena-devops { overflow-x: clip; }
+  .nexusena-devops-export > div:last-child {
     flex: 1 1 100%;
     min-width: 0;
     width: 100%;
   }
-  .nexus-devops-export-button {
+  .nexusena-devops-export-button {
     min-width: 0;
     max-width: 100%;
     flex: 1 1 100%;
@@ -1066,8 +1066,8 @@ body { background: #071829; color: #eff5ff; }
     overflow-wrap: anywhere;
     text-align: center;
   }
-  .nexus-devops-trend > div:first-child { min-width: 0; }
-  .nexus-devops-trend-button {
+  .nexusena-devops-trend > div:first-child { min-width: 0; }
+  .nexusena-devops-trend-button {
     width: 100%;
     min-width: 0;
     max-width: 100%;
@@ -1083,7 +1083,7 @@ body { background: #071829; color: #eff5ff; }
 /* R4: evidence-first mobile hierarchy. Keep all sample boundaries, live source
    state and receipt timestamps visible; reduce redundant vertical chrome.
    The desktop executive layout and measured source data stay unchanged. */
-.nexus-devops-receipts-heading {
+.nexusena-devops-receipts-heading {
   margin-top: 10px;
   color: #b9d1e9;
   font-size: .71rem;
@@ -1091,59 +1091,59 @@ body { background: #071829; color: #eff5ff; }
   letter-spacing: .01em;
 }
 @media (max-width: 640px) {
-  .nexus-devops-hero {
+  .nexusena-devops-hero {
     gap: 14px;
     margin-bottom: 18px;
     padding: 16px 15px;
   }
-  .nexus-devops-hero .nexus-devops-eyebrow { margin-bottom: 9px; }
-  .nexus-devops-hero-badge {
+  .nexusena-devops-hero .nexusena-devops-eyebrow { margin-bottom: 9px; }
+  .nexusena-devops-hero-badge {
     margin-bottom: 10px;
     padding-top: 5px;
     padding-bottom: 5px;
     font-size: .68rem;
     letter-spacing: .055em;
   }
-  .nexus-devops-hero h1 {
+  .nexusena-devops-hero h1 {
     font-size: clamp(1.84rem, 8vw, 2.2rem);
     line-height: 1.09;
     letter-spacing: -.03em;
   }
-  .nexus-devops-hero-description {
+  .nexusena-devops-hero-description {
     margin-top: 12px;
     font-size: .875rem;
     line-height: 1.55;
   }
-  .nexus-devops-hero-facts {
+  .nexusena-devops-hero-facts {
     gap: 5px 12px;
     margin-top: 14px;
     padding-top: 12px;
     font-size: .7rem;
     line-height: 1.4;
   }
-  .nexus-devops-evidence-note {
+  .nexusena-devops-evidence-note {
     padding: 12px 13px;
     font-size: .78rem;
     line-height: 1.5;
   }
-  .nexus-devops-note-title { margin-bottom: 6px; }
-  .nexus-devops-data-state {
+  .nexusena-devops-note-title { margin-bottom: 6px; }
+  .nexusena-devops-data-state {
     margin-top: 10px;
     padding-top: 9px;
     font-size: .68rem;
     letter-spacing: .045em;
   }
-  .nexus-devops-receipts {
+  .nexusena-devops-receipts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 12px;
   }
-  .nexus-devops-receipts-heading {
+  .nexusena-devops-receipts-heading {
     grid-column: 1 / -1;
     margin-top: 9px;
     font-size: .69rem;
   }
-  .nexus-devops-received-at {
+  .nexusena-devops-received-at {
     min-width: 0;
     margin-top: 4px;
     font-size: .71rem;
@@ -1151,25 +1151,25 @@ body { background: #071829; color: #eff5ff; }
   }
   /* Share context should read as editorial copy beneath the action, not
      a cramped half-width sidebar alongside the action button. */
-  .nexus-devops-share {
+  .nexusena-devops-share {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
-  .nexus-devops-share > p {
+  .nexusena-devops-share > p {
     flex: none;
     width: 100%;
     max-width: 100%;
     line-height: 1.55;
   }
-  .nexus-devops-share-button { align-self: flex-start; max-width: 100%; }
+  .nexusena-devops-share-button { align-self: flex-start; max-width: 100%; }
 }
 @media (max-width: 360px) {
-  .nexus-devops-receipts { grid-template-columns: minmax(0, 1fr); }
+  .nexusena-devops-receipts { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* 3D signal scene (three.js / react-three-fiber), decorative twin of the sample tables. */
-.nexus-devops-signal-scene {
+.nexusena-devops-signal-scene {
   position: relative;
   margin: 0;
   height: 15rem;
@@ -1180,15 +1180,15 @@ body { background: #071829; color: #eff5ff; }
     radial-gradient(120% 90% at 50% 0%, rgb(78 168 255 / 0.16), transparent 60%),
     linear-gradient(180deg, #08111f 0%, #050b14 100%);
 }
-.nexus-devops-signal-canvas { position: absolute; inset: 0; }
-.nexus-devops-signal-fallback,
-.nexus-devops-signal-loading {
+.nexusena-devops-signal-canvas { position: absolute; inset: 0; }
+.nexusena-devops-signal-fallback,
+.nexusena-devops-signal-loading {
   background:
     repeating-linear-gradient(90deg, rgb(78 168 255 / 0.06) 0 1px, transparent 1px 2rem),
     linear-gradient(180deg, #08111f 0%, #050b14 100%);
 }
-.nexus-devops-signal-fallback { position: absolute; inset: 0; }
-.nexus-devops-signal-caption {
+.nexusena-devops-signal-fallback { position: absolute; inset: 0; }
+.nexusena-devops-signal-caption {
   position: absolute;
   left: 0.875rem;
   bottom: 0.625rem;
@@ -1199,5 +1199,5 @@ body { background: #071829; color: #eff5ff; }
   pointer-events: none;
 }
 @media (max-width: 640px) {
-  .nexus-devops-signal-scene { height: 11rem; }
+  .nexusena-devops-signal-scene { height: 11rem; }
 }

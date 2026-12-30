@@ -1,4 +1,4 @@
-// Repeatable end-to-end check of the Jarvis MCP adapter against a RUNNING loopback NEXUS DevOps service.
+// Repeatable end-to-end check of the Jarvis MCP adapter against a RUNNING loopback NEXUSENA DevOps service.
 // Run: npm run jarvis:verify                      (no GitHub request: protocol, tool surface, health, negative cases)
 //      npm run jarvis:verify -- --repository owner/name   (also asks for one digest; the local service then calls GitHub)
 // Env/flag: NEXUS_DEVOPS_BASE_URL or --base-url (literal loopback only; the adapter itself enforces this).

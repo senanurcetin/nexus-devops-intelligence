@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Opt-in, READ-ONLY acceptance for an ALREADY RUNNING NEXUS Community
+ * Opt-in, READ-ONLY acceptance for an ALREADY RUNNING NEXUSENA Community
  * Docker container. Never builds, starts, pulls, restarts or changes it.
  * Does not touch GitHub/Redis: HTTP probes use only invalid repository IDs.
  */
@@ -11,10 +11,10 @@ import { resolve } from 'node:path';
 import { verifyCommunityLocalhost } from './verify-community-localhost.mjs';
 
 const COMPOSE_FILE = 'compose.yaml';
-const EXPECTED_IMAGE = 'nexus-devops-community:local';
+const EXPECTED_IMAGE = 'nexusena-devops-community:local';
 // Matches the executable and healthcheck in the reviewed Dockerfile / compose.yaml.
 // Checking only State.Health=healthy is unsafe: an overridden check can return
-// success without ever probing the NEXUS application.
+// success without ever probing the NEXUSENA application.
 const EXPECTED_HEALTHCHECK = [
   'CMD', '/nodejs/bin/node', '-e',
   "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))",
@@ -36,8 +36,8 @@ export function parseEngineVersion(raw) {
 
 export function verifyComposeConfig(doc) {
   assert.ok(doc && typeof doc === 'object', 'Invalid Compose configuration');
-  assert.deepEqual(Object.keys(doc.services || {}).sort(), ['nexus'], 'Unexpected Compose services');
-  const service = doc.services.nexus;
+  assert.deepEqual(Object.keys(doc.services || {}).sort(), ['nexusena'], 'Unexpected Compose services');
+  const service = doc.services.nexusena;
   // Compose config is validated before Docker inspect. Do not accept an
   // overridden image, Dockerfile or build context, or injection of environment
   // files/commands, even when a running container happens to look healthy.
@@ -95,8 +95,8 @@ export function verifyComposeConfig(doc) {
 }
 
 export function verifyRuntimeInspection(container) {
-  assert.equal(container.State?.Running, true, 'NEXUS container is not running');
-  assert.equal(container.State?.Health?.Status, 'healthy', 'NEXUS container is not healthy');
+  assert.equal(container.State?.Running, true, 'NEXUSENA container is not running');
+  assert.equal(container.State?.Health?.Status, 'healthy', 'NEXUSENA container is not healthy');
   // Compose config describes a prospective service; inspect what is actually
   // running, which can be a stale/different image, command, or healthcheck.
   assert.equal(container.Config?.Image, EXPECTED_IMAGE,
@@ -106,7 +106,7 @@ export function verifyRuntimeInspection(container) {
   assert.deepEqual(container.Config?.Healthcheck?.Test, EXPECTED_HEALTHCHECK,
     'Running container healthcheck differs from the reviewed Compose probe');
   assert.ok(['node', '1000', '1000:1000', '65532', '65532:65532'].includes(container.Config?.User),
-    'NEXUS must run as non-root node user');
+    'NEXUSENA must run as non-root node user');
   const host = container.HostConfig || {};
   assert.equal(host.Privileged, false, 'Privileged container is forbidden');
   assert.equal(host.ReadonlyRootfs, true, 'Container root filesystem must be read-only');
@@ -205,9 +205,9 @@ export async function verifyCommunityRuntime({
   const engine = parseEngineVersion(docker(['version', '--format', '{{.Server.Version}}']));
   const composeArgs = ['compose', '-f', COMPOSE_FILE];
   verifyComposeConfig(JSON.parse(docker([...composeArgs, 'config', '--format', 'json'])));
-  const containerId = docker([...composeArgs, 'ps', '-q', 'nexus']);
+  const containerId = docker([...composeArgs, 'ps', '-q', 'nexusena']);
   if (!/^[a-f0-9]{12,64}$/i.test(containerId)) {
-    throw new Error('Expected exactly one existing NEXUS container.');
+    throw new Error('Expected exactly one existing NEXUSENA container.');
   }
   // Inspect the ID returned by *this project's* Compose, never an arbitrary
   // user-supplied container or a remotely provided URL.
@@ -219,7 +219,7 @@ export async function verifyCommunityRuntime({
     'image', 'inspect', '--format', '{{json .}}', EXPECTED_IMAGE,
   ]));
   verifyImageIdentity(inspected, taggedImage);
-  assert.equal(docker([...composeArgs, 'port', 'nexus', '3000']),
+  assert.equal(docker([...composeArgs, 'port', 'nexusena', '3000']),
     '127.0.0.1:3000', 'Docker Compose reports a non-localhost published port');
   const requests = await verifyCommunityLocalhost({ port: 3000, fetchImpl });
   assert.equal(requests.length, 6);
@@ -229,12 +229,12 @@ export async function verifyCommunityRuntime({
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const result = await verifyCommunityRuntime();
-    console.log('PASS: existing NEXUS Community container; Docker Engine ' +
+    console.log('PASS: existing NEXUSENA Community container; Docker Engine ' +
       result.engine + '; loopback port and non-root runtime verified; ' +
       result.checks + ' local HTTP checks. No container lifecycle or upstream GitHub requests.');
   } catch {
     console.error('FAIL: Community runtime acceptance incomplete or unsafe. ' +
-      'Verify Docker Engine 28+, a running healthy NEXUS container, localhost binding and permissions. ' +
+      'Verify Docker Engine 28+, a running healthy NEXUSENA container, localhost binding and permissions. ' +
       'Do not label this a release PASS.');
     process.exitCode = 1;
   }

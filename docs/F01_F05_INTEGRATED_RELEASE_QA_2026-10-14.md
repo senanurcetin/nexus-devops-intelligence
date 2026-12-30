@@ -1,10 +1,10 @@
 # F-01–F-05 integrated regression & pre-release QA — 14 October 2026
 
-**Scope:** NEXUS DevOps Intelligence GitHub `main` source `9414a382e3d223cde83550ad49beea402926db8f`, plus **five new cross-feature Node contract tests** in this QA branch. **NO Preview or Production redeployment. No hosted CI, actual Upstash command or live GitHub API smoke.**
+**Scope:** NEXUSENA DevOps Intelligence GitHub `main` source `9414a382e3d223cde83550ad49beea402926db8f`, plus **five new cross-feature Node contract tests** in this QA branch. **NO Preview or Production redeployment. No hosted CI, actual Upstash command or live GitHub API smoke.**
 
 ## Cross-feature risk coverage
 
-The important new risk after F-01–F-05 merged is **state and source correctness across features**, rather than whether each individual function passed isolated tests. The test matrix explicitly exercised one Next production build in the same Chromium session with every NEXUS API response intercepted by controlled fixtures.
+The important new risk after F-01–F-05 merged is **state and source correctness across features**, rather than whether each individual function passed isolated tests. The test matrix explicitly exercised one Next production build in the same Chromium session with every NEXUSENA API response intercepted by controlled fixtures.
 
 | Journey | Browser resolution and observation |
 | --- | --- |
@@ -13,7 +13,7 @@ The important new risk after F-01–F-05 merged is **state and source correctnes
 | **One-source 503, Chromium 143, 375px** | Actions unavailable while PR panel succeeds. Source-state message remains partial, CSV/JSON export only the **verified PR** with no Actions sample metadata, and share link contains only public `repo`. Switch to a different repository and use Back without extra detail requests. **6 expected panel API GETs** total; no misleading Actions export, overflow, JS errors or axe A/AA violations. |
 | **Rapid source change with delayed old responses, Chromium 143, 375px** | Initial `owner/one` Actions and PR routes deliberately delayed; switch to `owner/two` while old requests are pending. After old responses have settled, only `owner/two` remains selected, with no old run title or F-04 detail buttons. Exactly four requested panel URLs (two per repository), **zero automatically triggered F-04/F-05 requests**; no JS errors or automated axe A/AA violations. |
 
-**Browser fixture limitation:** all NEXUS `/api/public-*` calls were intercepted in Chromium; these tests did **not** use real Vercel Preview, Production, shared Upstash, or GitHub REST. The browser runner was an ephemeral local script, and its running Sandbox stopped before its source could be archived. Therefore the browser cases are an **observed manual QA record**, not a committed, directly replayable browser test suite. The persistent follow-up consists of five added pure **Node cross-feature contract tests** in `tests/nexus-f01-f05-integrated-contract.test.mjs`. These use repository-validating actual summarizers/exporters and F-02 recommendation / F-04 PR and run evidence / F-05 coverage validators; they deliberately reject old-repo data, partial source misuse and fabricated time-series coverage.
+**Browser fixture limitation:** all NEXUSENA `/api/public-*` calls were intercepted in Chromium; these tests did **not** use real Vercel Preview, Production, shared Upstash, or GitHub REST. The browser runner was an ephemeral local script, and its running Sandbox stopped before its source could be archived. Therefore the browser cases are an **observed manual QA record**, not a committed, directly replayable browser test suite. The persistent follow-up consists of five added pure **Node cross-feature contract tests** in `tests/nexusena-f01-f05-integrated-contract.test.mjs`. These use repository-validating actual summarizers/exporters and F-02 recommendation / F-04 PR and run evidence / F-05 coverage validators; they deliberately reject old-repo data, partial source misuse and fabricated time-series coverage.
 
 ## Fresh reproducible code and Redis evidence
 

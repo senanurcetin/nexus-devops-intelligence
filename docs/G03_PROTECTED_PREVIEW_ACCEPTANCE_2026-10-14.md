@@ -19,7 +19,7 @@
 
 ## Manual deployment operation
 
-The Vercel deployment API does **not** accept `target:"preview"` on `POST /v13/deployments`; an initial request with that body was rejected 400 before creating a deployment. Reissue omitted `target` (provider documented default Preview), used explicit `type:github`, `org:senanurcetin`, `repo:nexus-devops-intelligence`, `ref:main`, pinned complete `sha`, and the exact NEXUS Vercel project/team. Vercel returned `INITIALIZING`, then `BUILDING`, then `READY`, confirmed by a follow-up `get_deployment` call showing `target:null` and the approved full SHA.
+The Vercel deployment API does **not** accept `target:"preview"` on `POST /v13/deployments`; an initial request with that body was rejected 400 before creating a deployment. Reissue omitted `target` (provider documented default Preview), used explicit `type:github`, `org:senanurcetin`, `repo:nexus-devops-intelligence`, `ref:main`, pinned complete `sha`, and the exact NEXUSENA Vercel project/team. Vercel returned `INITIALIZING`, then `BUILDING`, then `READY`, confirmed by a follow-up `get_deployment` call showing `target:null` and the approved full SHA.
 
 No paid build machine, SSO exception, custom domain, Production target, Redis configuration or security variable was changed. Manual Git deployment is distinct from GitHub Actions/CI.
 
@@ -36,7 +36,7 @@ No paid build machine, SSO exception, custom domain, Production target, Redis co
 
 Use the **unique generated Preview URL**, in a normal browser legitimately signed into the matching Vercel team (do **not** disable SSO). Do not use the public Production domain. With browser Developer Tools → Network enabled and Preserve log:
 
-1. Open generated Preview once and report whether Vercel SSO prompts or authorizes, then whether the actual NEXUS dashboard loads. A returned login page is **not** evidence the app loaded.
+1. Open generated Preview once and report whether Vercel SSO prompts or authorizes, then whether the actual NEXUSENA dashboard loads. A returned login page is **not** evidence the app loaded.
 2. Filter Network by `/api/public-`; on initial real source selection expect only Actions + PR requests. Distinguish `200` GitHub sample, `503` shared limiter, or other actual status. Capture **status, path, `x-vercel-cache`, `cache-control`, `retry-after` and `x-nexus-rate-limit-*` response headers where visible**; redact credentials, cookies, query details if private.
 3. Only if the first experience succeeds, verify F01 export requires no new API origin, F03 canonical source/history, F04 one opt-in PR/workflow evidence request, F05 one opt-in trend request. Source references must be original GitHub URLs and sample boundaries visible; never present local fixtures as live.
 4. Count each attempted `/api/public-*` client GET as one potential application origin GET even if CDN-hit; **stop by 25 total**. Avoid auto refresh, multi-tab repeated loads, query-based cache busting, Redis 21-request test, malicious probes, credential sharing, Production alias or paid upgrades.
@@ -46,11 +46,11 @@ A finished G04 requires independently observed real protected Preview behavior u
 
 ## G04 follow-up — four owner browser screenshots (14 October 2026)
 
-**Evidence source:** Four actual user-supplied NEXUS UI screenshots from the authorized post-deployment browser session, **not fixture/test images**. Screenshots are **not redistributed or committed**; only non-secret visible facts are summarized. The screenshot crops have no browser address bar or DevTools Network panel, so they **do not independently establish** the exact rendered URL, HTTP statuses, Vercel SSO challenge/identity, external cache disposition, function instance IDs, request ledger or browser/OS. The user supplied these after being asked to open this Preview.
+**Evidence source:** Four actual user-supplied NEXUSENA UI screenshots from the authorized post-deployment browser session, **not fixture/test images**. Screenshots are **not redistributed or committed**; only non-secret visible facts are summarized. The screenshot crops have no browser address bar or DevTools Network panel, so they **do not independently establish** the exact rendered URL, HTTP statuses, Vercel SSO challenge/identity, external cache disposition, function instance IDs, request ledger or browser/OS. The user supplied these after being asked to open this Preview.
 
 Visible screenshot content:
 
-- The NEXUS branded desktop dashboard renders with no obvious screenshot-level layout overflow or missing top panels. The selected public GitHub repository is `senanurcetin/ot-sentinel`, not a synthetic fixture label.
+- The NEXUSENA branded desktop dashboard renders with no obvious screenshot-level layout overflow or missing top panels. The selected public GitHub repository is `senanurcetin/ot-sentinel`, not a synthetic fixture label.
 - Source coverage panel states **BOTH SOURCE PANELS LOADED** with browser local time **Actions 19:28:28**, **PRs 19:28:29**. This is **user-facing client state**, not an independently observed HTTP 200/Redis/backend health metric.
 - Summary reports **10 / 10** recent sampled workflow runs as successful; **four** sampled open PRs, including **two unverified statuses**, one clean and one draft. The app explicitly states limited samples; **100% is not historic repo reliability**.
 - The workflow distribution, PR composition tiles, investigative suggestions for PR **#37** and **#36**, selected source details and original GitHub link controls are visible. This establishes **presence and internal presentation coherence**, not independently validated contents of original GitHub responses nor working external navigation.

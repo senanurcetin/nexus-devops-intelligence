@@ -13,7 +13,7 @@ const manifest = () => ({ schema_version: 1, source_sha: sha, checks: {} });
 const options = dir => ({ expectedSha: sha, manifestDir: dir, now, cleanCheckout: true });
 
 async function sandbox(callback) {
-  const dir = await mkdtemp(join(tmpdir(), 'nexus-release-'));
+  const dir = await mkdtemp(join(tmpdir(), 'nexusena-release-'));
   await mkdir(join(dir, 'receipts'));
   try { await callback(dir); } finally { await rm(dir, { recursive: true, force: true }); }
 }

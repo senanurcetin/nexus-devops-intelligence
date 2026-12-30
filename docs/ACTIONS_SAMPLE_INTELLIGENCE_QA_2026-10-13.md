@@ -2,7 +2,7 @@
 
 ## Change and evidence boundary
 
-The NEXUS dashboard now displays a **sample outcome distribution**, a **recently listed run sequence** with ten-or-fewer GitHub evidence links, and local run filters (`All`, `Success`, `Failed`, `Pending`, `Other`). All components consume the **already validated** anonymous `/api/public-actions` response, with **no extra GitHub, Redis or paid-service calls** when changing filters.
+The NEXUSENA dashboard now displays a **sample outcome distribution**, a **recently listed run sequence** with ten-or-fewer GitHub evidence links, and local run filters (`All`, `Success`, `Failed`, `Pending`, `Other`). All components consume the **already validated** anonymous `/api/public-actions` response, with **no extra GitHub, Redis or paid-service calls** when changing filters.
 
 - The server returns at most **10 recent workflow runs**; `total_matching_runs` describes GitHub's upstream reported scope but is **not** a percentage denominator, billing history, population-wide pass rate, or basis for a longitudinal trend. Visual bar percentages use only `inspected_runs > 0`.
 - The four classifications reuse the server's evidence policy: `completed+success` is successful; `completed+failure/timed_out/startup_failure` is confirmed failed; queued/in-progress/requested/waiting/pending is pending; cancelled/skipped/neutral/unknown conclusions are **other**, not failed or pending.

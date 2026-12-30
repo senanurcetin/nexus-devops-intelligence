@@ -24,11 +24,11 @@ npm run test:browser:manual
 
 The browser command accepts `NEXUS_BROWSER_BASE_URL=http://127.0.0.1:3000/` or another **loopback HTTP** origin (e.g. port 3004). Public Vercel Preview/Production hosts, URL credentials, paths, fragments and query strings are rejected before browser launch. Optional `NEXUS_CHROMIUM_EXECUTABLE` selects a previously installed local Chromium binary.
 
-**Ephemeral Amazon Linux 2023 test host:** the default image lacks Chromium shared libraries and fonts. During QA, temporary sandbox packages were installed with administrator privileges: `nspr nss atk at-spi2-atk alsa-lib libX11 libXcomposite libXdamage libXext libXfixes libXrandr mesa-libgbm libxkbcommon libxcb dbus-libs at-spi2-core fontconfig dejavu-sans-fonts liberation-fonts`. These are **sandbox-only** OS packages; no change to NEXUS Production/runtime. The browser bundle was installed under the temporary sandbox's Playwright cache.
+**Ephemeral Amazon Linux 2023 test host:** the default image lacks Chromium shared libraries and fonts. During QA, temporary sandbox packages were installed with administrator privileges: `nspr nss atk at-spi2-atk alsa-lib libX11 libXcomposite libXdamage libXext libXfixes libXrandr mesa-libgbm libxkbcommon libxcb dbus-libs at-spi2-core fontconfig dejavu-sans-fonts liberation-fonts`. These are **sandbox-only** OS packages; no change to NEXUSENA Production/runtime. The browser bundle was installed under the temporary sandbox's Playwright cache.
 
 ## Persisted scenario matrix
 
-| Browser session | Width | Verified effect | Number of intercepted NEXUS API GETs |
+| Browser session | Width | Verified effect | Number of intercepted NEXUSENA API GETs |
 | --- | ---: | --- | ---: |
 | Complete integrated F01–F05 | 375 | 2 initial panel GETs; real CSV+JSON native downloads; source and CSV formula neutralization; clicked PR checks/reviews + failed workflow jobs/steps + complete seven-day UTC trend; toggle/cache; repository switch/Back with stale details removed | **9** |
 | Same complete integrated journey | 1280 | Same identity, budget, exports, details, UTC days and history navigation | **9** |

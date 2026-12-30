@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
-import { summarizePublicPullRequests } from '../src/lib/nexus-public-prs.ts';
-import { isPublicActionsSample, isPublicPullSample } from '../src/lib/nexus-panel-validation.ts';
+import { summarizePublicPullRequests } from '../src/lib/nexusena-public-prs.ts';
+import { isPublicActionsSample, isPublicPullSample } from '../src/lib/nexusena-panel-validation.ts';
 
 const repo = 'example/timestamp-contract';
 const action = created_at => ({

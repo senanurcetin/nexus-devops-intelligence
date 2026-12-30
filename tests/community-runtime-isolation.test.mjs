@@ -5,8 +5,8 @@ import { verifyComposeConfig, verifyRuntimeInspection, verifyCommunityRuntime } 
 const approvedHealthcheck = ['CMD', '/nodejs/bin/node', '-e', "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"];
 const id = 'c'.repeat(64);
 const baselineConfig = {
-  services: { nexus: {
-    image: 'nexus-devops-community:local',
+  services: { nexusena: {
+    image: 'nexusena-devops-community:local',
     init: true, healthcheck: { test: approvedHealthcheck },
     build: { context: process.cwd(), dockerfile: 'Dockerfile' },
     ports: [{ host_ip: '127.0.0.1', target: 3000, published: '3000' }],
@@ -16,9 +16,9 @@ const baselineConfig = {
 };
 const baselineRuntime = {
   State: { Running: true, Health: { Status: 'healthy' } },
-  Config: { Image: 'nexus-devops-community:local', Cmd: ['server.js'],
+  Config: { Image: 'nexusena-devops-community:local', Cmd: ['server.js'],
     Healthcheck: { Test: approvedHealthcheck }, User: '65532', Env: ['PATH=/bin', 'NODE_ENV=production', 'NEXT_TELEMETRY_DISABLED=1'] },
-  HostConfig: { Privileged: false, ReadonlyRootfs: true, Init: true, NetworkMode: 'nexus_default',
+  HostConfig: { Privileged: false, ReadonlyRootfs: true, Init: true, NetworkMode: 'nexusena_default',
     CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'],
     PortBindings: { '3000/tcp': [{ HostIp: '127.0.0.1', HostPort: '3000' }] } },
   NetworkSettings: { Ports: { '3000/tcp': [{ HostIp: '127.0.0.1', HostPort: '3000' }] } }, Mounts: [],
@@ -30,7 +30,7 @@ test('valid approved Compose and runtime remain accepted', () => {
   assert.equal(verifyRuntimeInspection(clone(baselineRuntime)), true);
   const config = clone(baselineConfig);
   const runtime = clone(baselineRuntime);
-  config.services.nexus.cap_add = [];
+  config.services.nexusena.cap_add = [];
   runtime.HostConfig.CapAdd = [];
   runtime.HostConfig.PidMode = '';
   runtime.HostConfig.IpcMode = 'private';
@@ -54,7 +54,7 @@ test('Compose rejects capability re-grants and extra security options', () => {
     s => { s.security_opt.push('no-new-privileges:true'); },
   ]) {
     const obj = clone(baselineConfig);
-    mutate(obj.services.nexus);
+    mutate(obj.services.nexusena);
     assert.throws(() => verifyComposeConfig(obj));
   }
 });
@@ -68,7 +68,7 @@ test('Compose rejects sharing host namespaces, groups and kernel settings', () =
   ];
   for (const [field, value] of changes) {
     const obj = clone(baselineConfig);
-    obj.services.nexus[field] = value;
+    obj.services.nexusena[field] = value;
     assert.throws(() => verifyComposeConfig(obj), field);
   }
 });
@@ -97,7 +97,7 @@ test('Docker inspect rejects capabilities, insecure profiles, host namespaces an
 
 test('unsafe Compose configuration aborts before Docker inspect and HTTP probes', async () => {
   const obj = clone(baselineConfig);
-  obj.services.nexus.cap_add = ['SYS_ADMIN'];
+  obj.services.nexusena.cap_add = ['SYS_ADMIN'];
   const calls = [];
   const docker = args => {
     calls.push(args);

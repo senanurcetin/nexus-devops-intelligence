@@ -51,7 +51,7 @@ async function searchPages(login, state, cutoff, fetchImpl, exactWindow = null) 
     const url = `${API}/search/issues?q=${encodeURIComponent(query)}&per_page=${PAGE_SIZE}&page=${page}`;
     const response = await fetchImpl(url, {
       method: 'GET',
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'nexus-oss-upstream-audit/1.0', 'X-GitHub-Api-Version': '2022-11-28' },
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'nexusena-oss-upstream-audit/1.0', 'X-GitHub-Api-Version': '2022-11-28' },
       signal: AbortSignal.timeout(10000),
     });
     if (!response?.ok) throw new Error(`GitHub search returned HTTP ${response?.status ?? 'unknown'}; ${state} count not verified`);

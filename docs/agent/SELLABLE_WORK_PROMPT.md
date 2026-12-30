@@ -1,4 +1,4 @@
-# Work prompt: make NEXUS DevOps Intelligence sellable
+# Work prompt: make NEXUSENA DevOps Intelligence sellable
 
 You own the repository senanurcetin/nexus-devops-intelligence. Your job is to keep working, milestone by
 milestone, until the three paid services below can be sold and delivered for real. "Sellable" is defined by the

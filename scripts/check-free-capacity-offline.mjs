@@ -30,7 +30,7 @@ const EXPECTED_FIELDS = Object.freeze({
   'vercel-provisioned-memory-gb-hours': 'number',
   'planned-origin-requests': 'integer',
 });
-const HELP = `NEXUS G-02 OFFLINE capacity screen (never a release approval)
+const HELP = `NEXUSENA G-02 OFFLINE capacity screen (never a release approval)
 Usage: npm run capacity:offline -- [all named, aggregate, non-secret usage values]
   --observed-at-utc 2026-10-14T00:00:00Z
   --upstash-monthly-commands <nonnegative integer, SHARED database current month>

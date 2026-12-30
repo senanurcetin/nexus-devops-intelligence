@@ -27,7 +27,7 @@ Disposable Vercel Sandbox, exact feature branch checked out, Node 24.
 | Real Chromium **375px** | Four source-backed recommendations; priorities high/high/medium/info; evidence reason/next step visible; canonical PR GitHub link copied to **actual browser clipboard** and read back exactly |
 | Chromium **375px**, clipboard permission rejected fixture | Accurate **Clipboard unavailable** message instead of a false success; original secure GitHub record link remains |
 | Real Chromium **1280px** | Clipboard write/read, focus and queue checks passed |
-| All three Chromium runs | Two intercepted initial NEXUS panel GETs; **zero additional** API calls for copying or reviewing the DOM, zero uncaught JS exceptions, zero page horizontal overflow, keyboard-visible focus, zero axe WCAG 2/2.1 A/AA violations (27–28 passed rules) |
+| All three Chromium runs | Two intercepted initial NEXUSENA panel GETs; **zero additional** API calls for copying or reviewing the DOM, zero uncaught JS exceptions, zero page horizontal overflow, keyboard-visible focus, zero axe WCAG 2/2.1 A/AA violations (27–28 passed rules) |
 
 Browser sources were **controlled fixtures**. They are not a claim about live GitHub PR status or the actual SSO-protected Preview. GitHub API smoke was separate local read-only public API access and **not** a live Vercel Redis quota test.
 

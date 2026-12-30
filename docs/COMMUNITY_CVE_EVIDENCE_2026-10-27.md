@@ -14,7 +14,7 @@ This checkpoint applies to the **Windows Docker Engine 29.5.3** test environment
 
 ## Findings — do not treat scan completion as clearance
 
-| Finding | Pinned base | NEXUS runtime |
+| Finding | Pinned base | NEXUSENA runtime |
 | --- | ---: | ---: |
 | CRITICAL | 0 | 0 |
 | HIGH | 0 | 0 |
@@ -23,7 +23,7 @@ This checkpoint applies to the **Windows Docker Engine 29.5.3** test environment
 | Distinct OS CVE identifiers | 25 | 25 |
 | Node package vulnerability records | 0 | 0 |
 
-The **31 OS records are identical** across base and NEXUS (vulnerability ID, package name, installed version and severity; zero differing records). This shows no *additional* OS findings in the scanned application image. It **does not remove inherited risk**. Trivy supplied no `FixedVersion` for these records as of the scan; that does not prove a fix cannot ever exist. Debian version and vulnerability feed must be reassessed before release.
+The **31 OS records are identical** across base and NEXUSENA (vulnerability ID, package name, installed version and severity; zero differing records). This shows no *additional* OS findings in the scanned application image. It **does not remove inherited risk**. Trivy supplied no `FixedVersion` for these records as of the scan; that does not prove a fix cannot ever exist. Debian version and vulnerability feed must be reassessed before release.
 
 ## Repeatable report admission, no approval
 

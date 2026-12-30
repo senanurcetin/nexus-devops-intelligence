@@ -1,8 +1,8 @@
-# T-02 — NEXUS editorial visual quality and responsive QA
+# T-02 — NEXUSENA editorial visual quality and responsive QA
 
 **Date:** 14 October 2026 (Europe/Istanbul)  
 **Exact tested source (application + fixture runner):** `67a7d1b838c088e6a615967454b332530934a70e`. Subsequent documentation-only changes do not alter that application source.  
-**Status:** Visual-system engineering and local Chromium verification **completed**; **human aesthetic review, Safari/real devices and protected live Preview are still open**. See [release plan](NEXUS_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md) and [Issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49).
+**Status:** Visual-system engineering and local Chromium verification **completed**; **human aesthetic review, Safari/real devices and protected live Preview are still open**. See [release plan](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md) and [Issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49).
 
 ## Design and evidence requirements
 
@@ -11,7 +11,7 @@
 | F-01–F-05 evidence/sample charts | 15px-high Actions/PR categorical strips are too small; colour carries too much meaning | 25px-high grouped categorical strips, deliberate separation and in-context **count + percentage** cells; categories/counts unchanged, no estimates inferred |
 | Actions/PR legend | Numeric summaries/labels have weak surface hierarchy | Nine legible metric cells (4 run conclusions / 5 PR buckets), strong tabular numerals, source-linked run/PR tiles |
 | F-05 seven UTC days | `~9px`-high tracks and a 290px minimum six-column table crowd values | **17px** daily tracks, `680px` internal scrollable table, readable numeric columns, sticky date header/column, row divisions; **incomplete coverage still suppresses the entire daily data matrix** |
-| Metadata and source hierarchy | Several provenance/section labels measured around 10–11px at default root font | Increased metadata, chart/kicker and section label size to around 12–13px; NEXUS blue/teal/coral/amber state semantics preserved |
+| Metadata and source hierarchy | Several provenance/section labels measured around 10–11px at default root font | Increased metadata, chart/kicker and section label size to around 12–13px; NEXUSENA blue/teal/coral/amber state semantics preserved |
 | 320px / 400% simulated text-only zoom | During additional test, body `scrollWidth=467` with a 320px viewport; over-wide CSV/JSON and trend buttons and long section labels | Responsive button wrapping/flex-width controls, section label wrapping, and `overflow-x:clip` on mobile root to prevent a sticky scrollable command navigation from widening the document; **final automated 320px zoom tests pass at 200% and 400%** |
 | On-demand detail panels | Long source information might crowd the mobile view | Existing F-04 evidence panels retain `role=region` labels, wrapping, and explicit user-triggered fetches; all integration flows reverified |
 

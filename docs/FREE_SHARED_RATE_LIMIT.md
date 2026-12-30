@@ -5,7 +5,7 @@
 ## Activation status
 
 - The code is **available but not enabled** until both `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set as **server-only Vercel project environment variables**.
-- No independent NEXUS Redis instance was provisioned by this change. Do **not** reuse VocabMaster's Supabase data or any other application's database.
+- No independent NEXUSENA Redis instance was provisioned by this change. Do **not** reuse VocabMaster's Supabase data or any other application's database.
 - An existing **per-instance** 20 requests per 60 seconds/IP limiter operates as a **fallback only when Redis is not configured**. When Redis is configured, Redis makes the per-IP admission decision across all instances; the local limiter must not shadow its decision.
 - The shared limiter uses a single **atomic Redis EVAL script** for `INCR`, `EXPIRE`, and `TTL`; both `/api/public-actions` and `/api/public-prs` use the **same key** (20 origin requests per 60s, per canonical client IP, counted from the first admitted request).
 - Requests rejected by the configured shared guard (or the local fallback when Redis is disabled) return `429` with `Retry-After` and `Cache-Control: no-store`. If Redis is explicitly configured but unavailable, both APIs **fail closed with HTTP 503** and `Retry-After: 5` rather than sending uncontrolled upstream GitHub requests.
@@ -16,8 +16,8 @@
 1. Open [Upstash](https://console.upstash.com/redis), create a **separate Free Redis database** for `nexus-devops-intelligence`. Verify that the selected plan is **Free** and auto-upgrade is not enabled. Do not enter a billing card or choose Pay as You Go for this implementation.
 2. Copy the database's **REST URL** (HTTPS host ending in `.upstash.io`) and **REST token**. The token has write access; **never** paste it into GitHub, chat, a PR, browser/client environment, screenshot or logs.
 3. In Vercel project `nexus-devops-intelligence` → **Settings → Environment Variables**, add **server-only** `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for the desired environment. Never use `NEXT_PUBLIC_` prefixes or assign these values to a different project.
-4. **Manually** deploy an explicitly reviewed NEXUS commit after confirming the user wishes to roll out the feature. The repository uses `vercel.json` with `git.deploymentEnabled: false`; ordinary Git commits must not trigger deploys.
-5. Keep the existing WAF `nexus-public-api-limit` in **Log** mode if the enforcing action requires a paid plan. Log is observability only. Do not create a second paid WAF rule or describe this app-level guard as an edge WAF.
+4. **Manually** deploy an explicitly reviewed NEXUSENA commit after confirming the user wishes to roll out the feature. The repository uses `vercel.json` with `git.deploymentEnabled: false`; ordinary Git commits must not trigger deploys.
+5. Keep the existing WAF `nexusena-public-api-limit` in **Log** mode if the enforcing action requires a paid plan. Log is observability only. Do not create a second paid WAF rule or describe this app-level guard as an edge WAF.
 
 ## Non-sensitive HTTP evidence markers
 
@@ -52,7 +52,7 @@ This data **never** includes IPs, Redis tokens, keys, counters, usage totals, or
 
 ## Verified release context (13 October 2026)
 
-- The account owner subsequently configured both server-only Upstash variables as **Sensitive / production** on the dedicated NEXUS Vercel project. Never print or retrieve their values for troubleshooting.
+- The account owner subsequently configured both server-only Upstash variables as **Sensitive / production** on the dedicated NEXUSENA Vercel project. Never print or retrieve their values for troubleshooting.
 - A previous production deployment returned a genuine `429` on a bounded one-client test, but the old local limiter was checked **before** Redis; therefore that result could not identify the Redis decision. This change removes that ambiguity in **future manually deployed versions**. Do not claim the change is already live after a GitHub merge.
 - This commit was checked against an in-memory mocked atomic Redis response with **90/90 tests**, TypeScript and Next.js build. Real Upstash cross-instance request accounting must be measured after a separate, reviewed manual deployment. Prefer a maximum of **21 uncached, valid** requests using one known test IP/region, checking that the 21st response is 429 and the other client is not blocked. The Vercel Git auto-deployment policy remains disabled.
 - Never confuse a rate-limited **origin** request with an edge WAF rule: Vercel Firewall stays `Log` on the user's available plan.

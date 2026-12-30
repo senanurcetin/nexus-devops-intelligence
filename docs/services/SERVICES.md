@@ -1,6 +1,6 @@
 # Paid services
 
-Three fixed-price services around the free, MIT-licensed NEXUS DevOps Intelligence. Prices are owner-approved
+Three fixed-price services around the free, MIT-licensed NEXUSENA DevOps Intelligence. Prices are owner-approved
 (18 Dec 2026, source: [`../pricing.json`](../pricing.json)). **Delivery targets, sales channel, refund rule and terms
 are proposals, waiting for Sena.** Service terms draft: `SERVICE_TERMS_DRAFT.md` (M7).
 

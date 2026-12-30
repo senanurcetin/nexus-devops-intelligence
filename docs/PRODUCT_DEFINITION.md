@@ -1,4 +1,4 @@
-# NEXUS DevOps Intelligence - product definition
+# NEXUSENA DevOps Intelligence - product definition
 
 Status: 18 Dec 2026. Current release: 0.5.0. Prices: owner-approved 18 Dec 2026 ([`pricing.json`](pricing.json)); every other commercial item is a proposal waiting for Sena. Launch tracking: [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md).
 

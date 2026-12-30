@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findPriceViolations } from '../src/lib/nexus-pricing-guard.mjs';
+import { findPriceViolations } from '../src/lib/nexusena-pricing-guard.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pricing = JSON.parse(readFileSync(join(root, 'docs/pricing.json'), 'utf8'));

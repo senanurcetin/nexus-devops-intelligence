@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import {
   buildReviewReport, collectReviewEvidence, compareReports, containsTokenLikeText, renderReportHtml,
   renderReportMarkdown, REVIEW_REQUEST_BUDGET, REVIEW_REPORT_SCHEMA,
-} from '../src/lib/nexus-review-report.mjs';
+} from '../src/lib/nexusena-review-report.mjs';
 
 // Synthetic fixtures only: a made-up public repository, no real data.
 const repo = 'example-org/example-repo';

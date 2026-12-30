@@ -2,8 +2,8 @@
 // Usage: node --import tsx scripts/jarvis-localcheck.mjs [--json] <folder>
 // Never runs project code, package scripts, git or network requests; never prints secret values.
 // Exit codes: 0 report written (no high findings), 1 report written with at least one high finding, 2 bad arguments.
-import { collectLocalFacts } from '../src/lib/nexus-local-check-collect.ts';
-import { analyzeLocalProject, localCheckMarkdown } from '../src/lib/nexus-local-check.ts';
+import { collectLocalFacts } from '../src/lib/nexusena-local-check-collect.ts';
+import { analyzeLocalProject, localCheckMarkdown } from '../src/lib/nexusena-local-check.ts';
 
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');

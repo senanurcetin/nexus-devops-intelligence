@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { parsePublicRepository } from '@/lib/github-public-actions';
-import { trendWindow } from '@/lib/nexus-workflow-trends';
-import { checkVercelPublicRateLimit } from '@/lib/nexus-public-rate-limit';
-import { checkVercelSharedPublicRateLimit } from '@/lib/nexus-shared-rate-limit';
-import { coordinatePublicQuery } from '@/lib/nexus-public-gate';
+import { trendWindow } from '@/lib/nexusena-workflow-trends';
+import { checkVercelPublicRateLimit } from '@/lib/nexusena-public-rate-limit';
+import { checkVercelSharedPublicRateLimit } from '@/lib/nexusena-shared-rate-limit';
+import { coordinatePublicQuery } from '@/lib/nexusena-public-gate';
 import { loadPublicWorkflowTrend } from '@/lib/github-public-workflow-trends';
 
 export const runtime = 'nodejs';
