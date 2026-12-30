@@ -1,8 +1,8 @@
 # Manual Firefox cross-browser and accessibility regression
 
 **Date:** 13 October 2026  
-**Project:** `senanurcetin/nexus-devops-intelligence`  
-**Tested code:** Next.js security-header branch `d5409874db7d72d4e21ef356496bb1136ce81a1a`, subsequently squash merged in [PR #9](https://github.com/senanurcetin/nexus-devops-intelligence/pull/9).  
+**Project:** `senanurcetin/nexusena-devops-intelligence`  
+**Tested code:** Next.js security-header branch `d5409874db7d72d4e21ef356496bb1136ce81a1a`, subsequently squash merged in [PR #9](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/9).  
 **Execution:** A short-lived Vercel Sandbox with Node.js 24, on a locally started `next start` HTTP server. No GitHub Actions, CircleCI or public Vercel deployment.
 
 ## Browser environment
@@ -35,7 +35,7 @@ The firewall's rate-limit behavior was not tested here; an HTML 429 browser inte
 - Human NVDA/VoiceOver screen-reader verification and a comprehensive keyboard-only journey are still open.
 - Safari/WebKit was not tested in this run.
 - No production or public preview URL exists yet, so deployment-level routing/protection/WAF behavior cannot be inferred.
-- WAF rule activation and cost review remain blocked by [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- WAF rule activation and cost review remain blocked by [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 
 ## Reproduction guidance
 

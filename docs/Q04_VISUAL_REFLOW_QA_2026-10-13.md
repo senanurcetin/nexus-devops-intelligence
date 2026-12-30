@@ -34,8 +34,8 @@ Ran in two short-lived **CI-free, disposable Vercel Sandboxes** with Node 24 and
 
 **Additional extreme combination remains unaccepted:** 320 CSS px **plus** 64px root font (400% text-only zoom **on top of** an already 320 CSS-px page) still showed overflow in stress testing; this is a substantially more severe setup than a standard 400% desktop browser zoom and is **not** claimed as passing. The very large full-page rendering also exhausted a temporary Chromium test session; normal-width browser testing was subsequently repeated successfully in a new sandbox. Track this and physical-device visual acceptance rather than marking universal zoom support complete.
 
-**Not tested:** Firefox / WebKit engine behavior, NVDA/VoiceOver and a real iOS/Android device. Automated Chromium and axe do not substitute for independent human acceptance. Keep [#5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5) open.
+**Not tested:** Firefox / WebKit engine behavior, NVDA/VoiceOver and a real iOS/Android device. Automated Chromium and axe do not substitute for independent human acceptance. Keep [#5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5) open.
 
 ## Restrictions
 
-No hosted GitHub Actions/CircleCI, Git auto-deploy, paid feature, Upstash quota stress, real Preview/Production requests or changes to Redis/SSO/production security. A GitHub merge does not publish the fix. [Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) remains open independently.
+No hosted GitHub Actions/CircleCI, Git auto-deploy, paid feature, Upstash quota stress, real Preview/Production requests or changes to Redis/SSO/production security. A GitHub merge does not publish the fix. [Issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) remains open independently.

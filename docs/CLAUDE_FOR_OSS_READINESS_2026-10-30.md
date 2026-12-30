@@ -1,13 +1,13 @@
 # Claude for Open Source — evidence-first readiness (2026-10-30)
 
-**Status: application research, not an eligibility or acceptance claim.** Project: [NEXUSENA DevOps Intelligence](https://github.com/senanurcetin/nexus-devops-intelligence). Program: [Anthropic's official terms](https://www.anthropic.com/claude-for-oss-terms) and [application](https://claude.com/contact-sales/claude-for-oss). **Benefit verification update (2026-10-31 UTC):** the current public program page and linked terms both describe **six months of Claude Ultra**, resolving the previously recorded **2026-10-30 Max 20x / Ultra wording discrepancy**. This is a subscription benefit, **not API credits**. The terms allow possible usage overages; confirm the actual awarded plan and billing terms during application/activation. The program may change or close, and acceptance is not guaranteed. See the [evidence-based application draft](CLAUDE_FOR_OSS_APPLICATION_DRAFT_2026-10-30.md).
+**Status: application research, not an eligibility or acceptance claim.** Project: [NEXUSENA DevOps Intelligence](https://github.com/senanurcetin/nexusena-devops-intelligence). Program: [Anthropic's official terms](https://www.anthropic.com/claude-for-oss-terms) and [application](https://claude.com/contact-sales/claude-for-oss). **Benefit verification update (2026-10-31 UTC):** the current public program page and linked terms both describe **six months of Claude Ultra**, resolving the previously recorded **2026-10-30 Max 20x / Ultra wording discrepancy**. This is a subscription benefit, **not API credits**. The terms allow possible usage overages; confirm the actual awarded plan and billing terms during application/activation. The program may change or close, and acceptance is not guaranteed. See the [evidence-based application draft](CLAUDE_FOR_OSS_APPLICATION_DRAFT_2026-10-30.md).
 
 ## Current verified repository facts
 
-- Public GitHub repository `senanurcetin/nexus-devops-intelligence`, created **2026-10-12**; GitHub identifies its license as **MIT**. This is an OSI-approved license, but project-level license does not prove all upstream attribution obligations are satisfied.
+- Public GitHub repository `senanurcetin/nexusena-devops-intelligence`, created **2026-10-12**; GitHub identifies its license as **MIT**. This is an OSI-approved license, but project-level license does not prove all upstream attribution obligations are satisfied.
 - **0 stars and 0 forks** at the time of inspection on 2026-10-30. These are context, **not** formal threshold criteria.
 - The source includes a public GitHub PR/Actions analytics dashboard, contributor documentation, synthetic tests, and a localhost-only Docker installation candidate. It does **not** document measured downstream adoption, package downloads, or community releases.
-- The project's [PR #98](https://github.com/senanurcetin/nexus-devops-intelligence/pull/98) was merged on 2026-10-30. PRs in a repository the applicant owns **do not** count toward the program's 100 merged PRs into **other owners' repositories**. A PR number is not a verified count of merged PRs.
+- The project's [PR #98](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/98) was merged on 2026-10-30. PRs in a repository the applicant owns **do not** count toward the program's 100 merged PRs into **other owners' repositories**. A PR number is not a verified count of merged PRs.
 
 ## Requirements and status
 
@@ -31,7 +31,7 @@ From the repository root with Node 22.16+:
 
 ```bash
 node --test tests/oss-community-evidence.test.mjs
-node scripts/oss-community-evidence.mjs senanurcetin/nexus-devops-intelligence
+node scripts/oss-community-evidence.mjs senanurcetin/nexusena-devops-intelligence
 ```
 
 The read-only CLI makes only **anonymous, bounded HTTPS GETs** to `api.github.com` and prints a JSON snapshot of repository/license metadata, a strictly validated owner account creation timestamp (if the owner is a user), and non-owner human authors of merged PRs *observed* within the exact preceding 12-month UTC window. It rejects wrong-repository PR links, noncanonical or out-of-window merge receipts and duplicate PR identifiers. `confirmed_distinct_non_owner_human_authors` is **null whenever coverage is incomplete**; the observed author list is only partial evidence in that case. It uses GitHub search and caps pagination at 10 pages/1,000 matches. It does **not** retrieve private data or access a token. GitHub may rate-limit anonymous traffic. An attempted live search on 2026-10-30 returned **403 secondary rate limit**; no live external contributor count is claimed from it.

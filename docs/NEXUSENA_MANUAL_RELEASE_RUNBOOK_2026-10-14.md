@@ -1,6 +1,6 @@
 # NEXUSENA — manual Preview/Production release and rollback runbook
 
-**Version:** 14 Oct 2026. **Execution state: owner authorized and manually created a SSO-configured, exact-SHA Preview only. No Production approval has been given.** [Deployment record](NEXUSENA_PROTECTED_PREVIEW_DEPLOYMENT_2026-10-14.md). Future deployments/tests require separate approval. Applies exclusively to `senanurcetin/nexus-devops-intelligence` Vercel project `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`, team `team_sAoC03UJqqXy36NhZWBesgdg`. The [R-01 immutable inventory](NEXUSENA_RELEASE_CANDIDATE_MANIFEST_2026-10-14.md) captures a proposed source SHA and the actual older deployed sources.
+**Version:** 14 Oct 2026. **Execution state: owner authorized and manually created a SSO-configured, exact-SHA Preview only. No Production approval has been given.** [Deployment record](NEXUSENA_PROTECTED_PREVIEW_DEPLOYMENT_2026-10-14.md). Future deployments/tests require separate approval. Applies exclusively to `senanurcetin/nexusena-devops-intelligence` Vercel project `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`, team `team_sAoC03UJqqXy36NhZWBesgdg`. The [R-01 immutable inventory](NEXUSENA_RELEASE_CANDIDATE_MANIFEST_2026-10-14.md) captures a proposed source SHA and the actual older deployed sources.
 
 **Manual Redis probe R10 compatibility (14 Oct, source-only):** Earlier versions of `scripts/verify-protected-redis-preview.mjs` attached `_nexusena_rate_check` to API queries. Since strict parameter validation landed in PR #57, that parameter would produce **400/no-store before Redis**. [R10 correction and offline QA](R10_PROTECTED_PREVIEW_PROBE_QA_2026-10-14.md) remove it. A CDN `HIT`, `STALE`, `REVALIDATED`, unknown or missing cache-status header cannot prove origin execution. **No current Preview test or Redis traffic is authorized by this note; do not run even the default single-request probe before owner usage approval and a bounded Preview scope.**
 
@@ -77,7 +77,7 @@ Only after independent authorization for **Production**, exact candidate SHA and
 | Protected updated Preview ID/SHA | **READY** `dpl_Beyxk5vGuDcvx5XDD4gVdsbUX9tg`, `599ced76605c25161b182b2d5bfbadbd091bfb53`, target Preview, SSO project metadata enabled |
 | Preview real request budget and outcomes | **No real API requests/probes performed in this deployment step**; further Upstash-connected acceptance checks require explicit small budget and authorization |
 | Human NVDA/VoiceOver + real device + editorial QA | **UNVERIFIED** (issue #5 closed, checklist unchecked) |
-| Independent Vercel Redis origin proof / risk disposition | **OPEN** ([issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7)) |
+| Independent Vercel Redis origin proof / risk disposition | **OPEN** ([issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7)) |
 | Approved Production source/deploy time | **NOT AUTHORIZED** |
 | Previous Production fallback | `dpl_9fXGATNHhyhNVrN1i47k3BU4u5K5`, subject to live recheck |
 | Actual rollback performed | **NO** |

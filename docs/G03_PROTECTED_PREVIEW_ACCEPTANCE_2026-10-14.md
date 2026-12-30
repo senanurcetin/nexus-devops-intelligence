@@ -1,6 +1,6 @@
 # G03 — Owner-authorized immutable SSO Preview deployment (14 October 2026)
 
-**Project:** `senanurcetin/nexus-devops-intelligence`; Vercel Hobby project `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`; team `team_sAoC03UJqqXy36NhZWBesgdg`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`; Vercel Hobby project `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`; team `team_sAoC03UJqqXy36NhZWBesgdg`.  
 **Owner authorization in the active conversation:** deploy **the then-current `main` SHA only** to **SSO-protected Preview**, perform **at most 25 application origin requests** for functional acceptance. Explicit exclusions: Production, live Redis 21-request stress, paid services, CI, SSO bypass.  
 **Selected SHA:** `2b5fb7c379bd1f939f3b50f286edfb868ddb386a`, confirmed with GitHub `commits/main` immediately before deployment.  
 **Deployment ID:** `dpl_9sq98XLM2DZAgyBFZoFVUde2NucT`.  

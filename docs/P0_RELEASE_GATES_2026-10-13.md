@@ -1,7 +1,7 @@
 # NEXUSENA DevOps Intelligence — P0 verification and release gates
 
 **Recorded:** 2026-10-13  
-**Repository:** `senanurcetin/nexus-devops-intelligence`  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`  
 **UI PR:** #18, squash-merged to `main` at `97f2ebb08047d297cde94b63da3893123d19c2fe`.  
 **Scope:** Public GitHub repositories; read-only anonymous API. No hosted CI was invoked.
 

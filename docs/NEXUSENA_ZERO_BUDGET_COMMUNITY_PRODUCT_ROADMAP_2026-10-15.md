@@ -1,6 +1,6 @@
 # NEXUSENA DevOps Intelligence — Sıfır Bütçeli Ürünleştirme ve Community → Cloud Planı
 
-**Karar tarihi:** 15 Ekim 2026 · **Kapsam:** yalnızca `senanurcetin/nexus-devops-intelligence`  
+**Karar tarihi:** 15 Ekim 2026 · **Kapsam:** yalnızca `senanurcetin/nexusena-devops-intelligence`  
 **Kaynak başlangıç SHA:** `98febb079d7141c0cba9694b81330dd2919891f5`  
 **Karar:** Community public/MIT kalır. Ticari satış hazırlığı zorunlu iş koludur fakat Cloud ancak finansman ve ayrı onayla açılır; mevcut runtime/deploy/lisans değiştirilmez.  
 **Başlangıç nakit bütçesi:** 0 TL. Bu, müşterinin kendi cihazında elektrik/internet/işletim maliyeti olmayacağı veya geliştirici emeğinin maliyetsiz olduğu anlamına gelmez.
@@ -20,7 +20,7 @@
 
 ## A. P0 — Temeli koru ve maliyet çıkaran davranışları kapat (ilk öncelik)
 
-**A1.** Issue [#49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49) (G04/G05) ve [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) (G06) açık kalacak. Başarılı lokal testleri gerçek SSO, gerçek VoiceOver/NVDA, gerçek iki Vercel serverless instance Redis kotası olarak göstermeyeceğiz.
+**A1.** Issue [#49](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/49) (G04/G05) ve [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) (G06) açık kalacak. Başarılı lokal testleri gerçek SSO, gerçek VoiceOver/NVDA, gerçek iki Vercel serverless instance Redis kotası olarak göstermeyeceğiz.
 
 **A2.** Mevcut public repoda secret scanning/config review, `.gitignore`, örnek env, Vercel Hobby kuralı, README'nin eski SHA durum notları ve `main` sürüm görünürlüğü kontrol edilecek. Özellikle log/README/dökümanda bypass token, PAT, Upstash key, private URL bulunmadığı doğrulanacak; API çağrısı veya hesabın izni olmadan yeni canlı sorgu yapılmayacak.
 

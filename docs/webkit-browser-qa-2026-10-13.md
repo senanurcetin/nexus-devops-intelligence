@@ -1,8 +1,8 @@
 # WebKit cross-browser QA — manual CI-free verification
 
 **Date:** 13 October 2026  
-**Repository:** `senanurcetin/nexus-devops-intelligence`  
-**Source tested:** `fix/accurate-workflow-conclusions` commit `c94d72c4952988721ca80f64a0c842ca4f49684c`, squash merged via [PR #10](https://github.com/senanurcetin/nexus-devops-intelligence/pull/10).  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`  
+**Source tested:** `fix/accurate-workflow-conclusions` commit `c94d72c4952988721ca80f64a0c842ca4f49684c`, squash merged via [PR #10](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/10).  
 **Environment:** Temporary Vercel Sandbox, Node 24/npm 11, Linux Ubuntu 26.04, Next.js `next start` on local HTTP, no CI runner.
 
 ## Browser and tooling
@@ -45,5 +45,5 @@ The primary form and baseline error-state layout were manually exercised in **th
 - A zero-violation axe scan does **not** certify complete WCAG conformance.
 - Human NVDA/VoiceOver screen-reader examination and a complete keyboard-only workflow are still outstanding.
 - The controlled API errors here are **mocks**; a public Vercel preview URL was not exercised.
-- The rate-limiting WAF configuration, pricing approval, deployment-level access controls and preview remain outstanding in [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- The rate-limiting WAF configuration, pricing approval, deployment-level access controls and preview remain outstanding in [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 - No GitHub Actions, CircleCI or Git-based automatic deployment was configured or triggered.

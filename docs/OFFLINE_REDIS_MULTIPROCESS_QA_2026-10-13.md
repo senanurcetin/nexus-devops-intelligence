@@ -45,7 +45,7 @@ This is materially stronger than the earlier single-process JavaScript Map mock 
 
 **It does not prove** the live Vercel deployment has multiple active instances connected to the same Redis, the provider's authentication or network edge behavior under load, actual Upstash billing/usage totals, or an enforcing edge WAF. The preceding **one-request live Preview preflight** already returned `x-nexus-rate-limit-mode: shared-redis` and `x-vercel-cache: MISS`, independently establishing that the configured Preview can reach its backend. That live test consumed an origin request; the **new offline test did not consume any Upstash quota**.
 
-Until a later owner-approved live multi-instance acceptance is feasible, keep issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) open and explicitly label the verification as **local cross-process + one live Preview Redis preflight**, not complete production-grade enforcement.
+Until a later owner-approved live multi-instance acceptance is feasible, keep issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) open and explicitly label the verification as **local cross-process + one live Preview Redis preflight**, not complete production-grade enforcement.
 
 ## CI-free restrictions
 

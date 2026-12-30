@@ -38,7 +38,7 @@ test('probe only targets the actual NEXUSENA team preview namespace, never produ
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/other',
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/?next=prod',
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/#foo',
-    'https://github.com/senanurcetin/nexus-devops-intelligence',
+    'https://github.com/senanurcetin/nexusena-devops-intelligence',
   ]) {
     assert.equal(safeNexusenaPreviewOrigin(untrusted), null, untrusted);
   }
@@ -60,7 +60,7 @@ test('without explicit bounded authorization the probe sends exactly one no-stor
   assert.equal(seen.length, 1);
   assert.equal(new URL(seen[0].url).pathname, '/api/public-actions');
   assert.equal(new URL(seen[0].url).searchParams.get('repository'),
-    'senanurcetin/nexus-devops-intelligence');
+    'senanurcetin/nexusena-devops-intelligence');
   assert.deepEqual([...new URL(seen[0].url).searchParams.keys()], ['repository'],
     'Preview probe must only use the single API-permitted query parameter');
   assert.equal(seen[0].options.headers['Cache-Control'], 'no-cache, no-store, max-age=0');
@@ -258,7 +258,7 @@ test('both public routes in the bounded diagnostic use only one accepted reposit
       urls.push(target);
       assert.equal(target.origin, new URL(preview).origin);
       assert.deepEqual([...target.searchParams.keys()], ['repository']);
-      assert.equal(target.searchParams.get('repository'), 'senanurcetin/nexus-devops-intelligence');
+      assert.equal(target.searchParams.get('repository'), 'senanurcetin/nexusena-devops-intelligence');
       assert.equal(target.searchParams.has('_nexusena_rate_check'), false);
       assert.equal(init.headers['Cache-Control'], 'no-cache, no-store, max-age=0');
       assert.equal(init.headers.Pragma, 'no-cache');

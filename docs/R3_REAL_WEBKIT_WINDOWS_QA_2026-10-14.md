@@ -1,6 +1,6 @@
 # R3 — Native Windows Playwright WebKit acceptance evidence (14 October 2026)
 
-**Repository:** `senanurcetin/nexus-devops-intelligence`.  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact executable Git SHA:** `7bd062d30bec50fb83ecca1ad031a14b75816a46`.  
 **State:** **R3 automated WebKit engine QA — DONE_OFFLINE / 11 of 11 PASS**.  
 **Distinction:** This is **NOT** a real iPhone Safari, iOS VoiceOver, NVDA, or SSO-protected Preview test. G05 human device/assistive technology remains **OPEN**.

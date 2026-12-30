@@ -58,8 +58,8 @@
 
 ## Pointers
 
-- [Immutable audit source](https://github.com/senanurcetin/nexus-devops-intelligence/commit/599ced76605c25161b182b2d5bfbadbd091bfb53)
-- [Production legacy SHA](https://github.com/senanurcetin/nexus-devops-intelligence/commit/74cd0e344eb94255b4bc8db99e4a4dc7f3a5a0bf)
+- [Immutable audit source](https://github.com/senanurcetin/nexusena-devops-intelligence/commit/599ced76605c25161b182b2d5bfbadbd091bfb53)
+- [Production legacy SHA](https://github.com/senanurcetin/nexusena-devops-intelligence/commit/74cd0e344eb94255b4bc8db99e4a4dc7f3a5a0bf)
 - [Current local budget evidence](Q05_PUBLIC_BUDGET_QA_2026-10-13.md)
 - [Manual accessibility checklist](MANUAL_ACCESSIBILITY_ACCEPTANCE.md)
 - [No-CI manual release runbook](NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md)

@@ -47,7 +47,7 @@ node scripts/verify-protected-redis-preview.mjs \
   --confirm-21-request-test
 ```
 
-The helper alternates **Actions** and **PRs** to demonstrate a shared quota (11/10), targets only the fixed public GitHub repository `senanurcetin/nexus-devops-intelligence`, sends fresh cache-busted query strings, and stops at 21 GET requests or within 55 seconds. If 20 calls admit and the 21st returns **HTTP 429**, **`X-Nexus-Rate-Limit-Source: shared-redis`**, **`Cache-Control: no-store`** and a bounded **`Retry-After`**, the result is `"state":"passed"` and `"crossInstanceVerified":false`. The script never displays IPs, hostnames, source response bodies, Redis URLs, keys, counters or tokens.
+The helper alternates **Actions** and **PRs** to demonstrate a shared quota (11/10), targets only the fixed public GitHub repository `senanurcetin/nexusena-devops-intelligence`, sends fresh cache-busted query strings, and stops at 21 GET requests or within 55 seconds. If 20 calls admit and the 21st returns **HTTP 429**, **`X-Nexus-Rate-Limit-Source: shared-redis`**, **`Cache-Control: no-store`** and a bounded **`Retry-After`**, the result is `"state":"passed"` and `"crossInstanceVerified":false`. The script never displays IPs, hostnames, source response bodies, Redis URLs, keys, counters or tokens.
 
 The fail-closed responses `blocked` and `inconclusive` are *not* success: they include missing authentication, wrong SHA/Redis mode, cache HIT, quota already consumed by other traffic, request errors, invalid response headers and test-window expiration. Do **not** auto-retry or increase the 21-request bound; investigate and request a new authorized window if necessary.
 

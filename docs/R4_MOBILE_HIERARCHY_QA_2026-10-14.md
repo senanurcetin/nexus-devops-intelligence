@@ -1,7 +1,7 @@
 # R4 — NEXUSENA mobile editorial density and source-provenance QA
 
 **Inspection:** 14 October 2026 (Europe/Istanbul)  
-**Project:** senanurcetin/nexus-devops-intelligence only.  
+**Project:** senanurcetin/nexusena-devops-intelligence only.  
 **Exact checked-out, compiled and browser-tested source SHA:** 2efaefcc27c8fafe8c5f2534ac34f3f59cd35f13.  
 **Status:** source-local visual improvement complete; independent human aesthetic, real Safari/iPhone, screen-reader and protected Preview acceptance **OPEN**. No new Preview or Production deployment.
 

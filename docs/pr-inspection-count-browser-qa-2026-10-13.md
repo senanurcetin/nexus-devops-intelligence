@@ -32,6 +32,6 @@ Browser fixture results are not presented as production GitHub accuracy or a hum
 
 ## Open release gates
 
-- Human NVDA/VoiceOver and real-device keyboard QA [issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5)
-- Real enforced platform-wide WAF rate limiting and usage approval [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7)
+- Human NVDA/VoiceOver and real-device keyboard QA [issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5)
+- Real enforced platform-wide WAF rate limiting and usage approval [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7)
 - No CI, paid service, Git push auto-deployment, protected-preview publication or public production deployment was performed.

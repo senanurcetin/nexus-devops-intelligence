@@ -1,7 +1,7 @@
 # NEXUSENA — Manuel erişilebilirlik ve ekran okuyucu kabul kontrol listesi
 
 **Hazırlanma:** 13 Ekim 2026  
-**Kapsam:** `senanurcetin/nexus-devops-intelligence` MVP (Actions ve PR salt okunur panelleri)  
+**Kapsam:** `senanurcetin/nexusena-devops-intelligence` MVP (Actions ve PR salt okunur panelleri)  
 **Durum:** **İnsan tarafından ekran okuyucu testi henüz yapılmadı.** Bu belge test senaryosu, tamamlanmış denetim raporu değildir.
 
 ## T-03 kaynak düzeyinde tarayıcı kanıtı — 14 Ekim 2026
@@ -61,7 +61,7 @@ Kritik engeller (form çalışmıyor, sonuçlar okunamıyor, klavye tuzağı var
 
 Kanıtlar: [Chromium/Tailwind](tailwind4-browser-audit-2026-10-13.md), [bağımsız paneller](independent-panel-qa-2026-10-13.md), [Firefox](firefox-browser-qa-2026-10-13.md), [WebKit](webkit-browser-qa-2026-10-13.md).
 
-**Açık takip:** [GitHub issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
+**Açık takip:** [GitHub issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5).
 
 ## Görsel kanıtların durumu
 
@@ -69,4 +69,4 @@ Kanıtlar: [Chromium/Tailwind](tailwind4-browser-audit-2026-10-13.md), [bağıms
 
 ## Yayın engelleri
 
-Yalnızca otomatik test başarısına dayanarak tüm erişilebilirlik kriterlerinin karşılandığını ilan etme. Vercel WAF maliyet/kota değerlendirmesi ve platform genelinde hız sınırı [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) kapsamında ayrı tutulur. Hiçbir GitHub Actions veya CircleCI pipeline'ı çalıştırılmaz.
+Yalnızca otomatik test başarısına dayanarak tüm erişilebilirlik kriterlerinin karşılandığını ilan etme. Vercel WAF maliyet/kota değerlendirmesi ve platform genelinde hız sınırı [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) kapsamında ayrı tutulur. Hiçbir GitHub Actions veya CircleCI pipeline'ı çalıştırılmaz.

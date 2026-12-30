@@ -1,6 +1,6 @@
 # F03 — Canonicalize loaded repository share URLs
 
-**Date:** 2026-10-15 · **Repository:** `senanurcetin/nexus-devops-intelligence` only.
+**Date:** 2026-10-15 · **Repository:** `senanurcetin/nexusena-devops-intelligence` only.
 **Executable source SHA tested:** `4c41eb7c2ab601916fe7707fce510012ed0f3a5a`.
 **Outcome:** SOURCE/OFFLINE PASS; protected Preview G04 and real G05/G06 release acceptance remain OPEN.
 

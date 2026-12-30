@@ -31,7 +31,7 @@
 - **Codex tarafından gerçekleştirilen:** public fonksiyon metni üzerinde 6 fikstürün ve beklenen sonuçların önerilmesi.
 - **Codex tarafından gerçekleştirilMEyen:** terminalde kod okuma, dosya düzenleme, test çalıştırma, commit, PR oluşturma, depolama veya deploy.
 - **Bağımsız doğrulama:** yalnızca gerçekten çalıştırılan yerel Node/npm komutlarının başarı/başarısızlık kayıtlarıyla raporlanacaktır.
-- **Açık kaynak bağlantıları:** [orijinal kod ve Türkçe eğitim (#90)](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90), [Next.js güvenlik yaması (#91)](https://github.com/senanurcetin/nexus-devops-intelligence/pull/91).
+- **Açık kaynak bağlantıları:** [orijinal kod ve Türkçe eğitim (#90)](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/90), [Next.js güvenlik yaması (#91)](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/91).
 - **Video kanıtı:** henüz çekilmedi. Örnek video çekim planı ilk eğitimde bulunuyor. Uydurma ekran kaydı paylaşılmadı.
 
 ## Sonraki gerçek Codex kodlama gösterimi için

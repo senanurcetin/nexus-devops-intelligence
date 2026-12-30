@@ -1,6 +1,6 @@
 # First contribution and maintainer onboarding — NEXUSENA Community
 
-**Status:** documentation for the source repository; **not** an assertion of a published Docker Community release. The first localhost-only installer is in `main` since [merged #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) (28 Oct 2026); structured issue and PR forms are now live on `main` after [merged #82](https://github.com/senanurcetin/nexus-devops-intelligence/pull/82). The Docker installer still needs separate runtime acceptance. Start with [CONTRIBUTING](../CONTRIBUTING.md) and [release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
+**Status:** documentation for the source repository; **not** an assertion of a published Docker Community release. The first localhost-only installer is in `main` since [merged #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80) (28 Oct 2026); structured issue and PR forms are now live on `main` after [merged #82](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/82). The Docker installer still needs separate runtime acceptance. Start with [CONTRIBUTING](../CONTRIBUTING.md) and [release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
 
 ## 1. What the product actually does
 
@@ -13,8 +13,8 @@
 ## 2. Development setup, not yet a tested public installer
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 node --version
 npm --version
 npm ci
@@ -40,10 +40,10 @@ For technical reproductions, use injected GitHub fetch mocks and the tests in `t
 
 ## 4. Small, testable contribution path
 
-1. Search [open issues](https://github.com/senanurcetin/nexus-devops-intelligence/issues) and [existing PRs](https://github.com/senanurcetin/nexus-devops-intelligence/pulls) for overlapping work. Read the issue, owner notes and any release gate; open a short, specific issue if none exists. The [issue chooser](https://github.com/senanurcetin/nexus-devops-intelligence/issues/new/choose) now offers structured public bug/feature forms and a private-security-report link.
+1. Search [open issues](https://github.com/senanurcetin/nexusena-devops-intelligence/issues) and [existing PRs](https://github.com/senanurcetin/nexusena-devops-intelligence/pulls) for overlapping work. Read the issue, owner notes and any release gate; open a short, specific issue if none exists. The [issue chooser](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/new/choose) now offers structured public bug/feature forms and a private-security-report link.
 2. Choose **one** area: a source-evidence claim, a focused API error-path test, a link/docs correction, one privacy-safe UX fix, or accessibility reproduction.
 3. Define before/after and a test that would demonstrate a behavioral defect. Use mocked GitHub API responses and tiny synthetic fixtures; no third-party customer data, private log snippets, real credentials or real quota-stress tests.
-4. Make changes to the source and targeted `tests/*.test.mjs`, run `npm test`, `npm run typecheck`, `npm run build`. For Docker changes, follow [issue #81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) and provide actual Compose/Windows/Ubuntu evidence. Explicitly mark missing tests `NOT RUN`, not PASS.
+4. Make changes to the source and targeted `tests/*.test.mjs`, run `npm test`, `npm run typecheck`, `npm run build`. For Docker changes, follow [issue #81](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/81) and provide actual Compose/Windows/Ubuntu evidence. Explicitly mark missing tests `NOT RUN`, not PASS.
 5. Open a narrow PR **in this NEXUSENA repository only when ready**, following any current PR template and describing exact SHA, test commands, failures, user-visible effects and AI assistance honestly. No new upstream third-party PR as part of this Sprint.
 6. Handle maintainers' comments without unnecessary empty/trigger commits. Do not change license, deploy, tag, move production aliases, widen rate limits, enable costly runners or request real Redis stress without owner approval.
 
@@ -64,7 +64,7 @@ For security issues follow [SECURITY.md](../SECURITY.md) privately, not a public
 | Five API handler entry points | `src/app/api/public-*/route.ts` | 400 before external calls; 429, 503/no-store attribution |
 | Local/Redis admission | `src/lib/nexusena-public-gate.ts`, `nexusena-shared-rate-limit.ts` | No unsafe live stress or fake cross-instance proof |
 | Human/browser source QA | `tests/*.test.mjs`, `scripts/manual-browser-f01-f05.mjs` | Exact SHA + actual executed engine; never browser simulation called production verification |
-| Proposed Docker acceptance | [merged #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) + [#81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) | Loopback/nonroot/image/host/2-OS checks, source-only not sufficient |
+| Proposed Docker acceptance | [merged #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80) + [#81](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/81) | Loopback/nonroot/image/host/2-OS checks, source-only not sufficient |
 
 ## 7. How to earn real first users without invented metrics
 

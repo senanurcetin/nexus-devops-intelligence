@@ -1,7 +1,7 @@
 # R2 — Autonomous Upstash Free usage retrieval, safely gated
 
 **Date:** 14 October 2026 (Europe/Istanbul).
-**Scope:** `senanurcetin/nexus-devops-intelligence`, source-only.
+**Scope:** `senanurcetin/nexusena-devops-intelligence`, source-only.
 **Executable source SHA:** `d234e9d4f62ec7ed0f97ed05462700b7aa0ef224`; following commits documentation-only.
 **State:** **READ-ONLY AUTOMATION DONE_OFFLINE**, **actual Upstash account usage NOT YET VERIFIED**, **Vercel Hobby TEAM usage UNKNOWN**, **G02 still OPEN**.
 

@@ -4,9 +4,9 @@
 
 
 **Plan tarihi:** 2026-10-15 · Türkiye saati  
-**Tek kapsam:** `senanurcetin/nexus-devops-intelligence`. Jarvis, portföy web, Power BI, diğer GitHub depoları, e-posta/CRM ve diğer NEXUSENA projeleri bu iş akışına **DAHİL DEĞİL**.  
+**Tek kapsam:** `senanurcetin/nexusena-devops-intelligence`. Jarvis, portföy web, Power BI, diğer GitHub depoları, e-posta/CRM ve diğer NEXUSENA projeleri bu iş akışına **DAHİL DEĞİL**.  
 **Doğrulanan kaynak main SHA:** `27018f829a6f1ba1f6e30ca21939138199ead164` (merged PR #74).  
-**Açık takipler:** [#49 G04/G05 protected Preview acceptance](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49), [#7 G06 live independent Redis admission](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7). **Açık PR: 0** at audit.  
+**Açık takipler:** [#49 G04/G05 protected Preview acceptance](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/49), [#7 G06 live independent Redis admission](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7). **Açık PR: 0** at audit.  
 **Mevcut korumalı Preview SHA:** `2b5fb7c379bd1f939f3b50f286edfb868ddb386a` (`READY` at latest inventory); deployment `dpl_9sq98XLM2DZAgyBFZoFVUde2NucT`.  
 **Production SHA:** `74cd0e344eb94255b4bc8db99e4a4dc7f3a5a0bf`, deployment `dpl_9fXGATNHhyhNVrN1i47k3BU4u5K5`. **No Production authorization**.  
 **Critical distinction:** PR #74's safe-copy API response diagnostics are **only in source**, not in existing SSO Preview or Production. Merging a docs PR is not a deployment; `git.deploymentEnabled=false`.

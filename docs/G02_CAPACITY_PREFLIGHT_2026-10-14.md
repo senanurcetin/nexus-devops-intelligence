@@ -1,7 +1,7 @@
 # G-02 — Free capacity, account visibility and offline release-screen evidence
 
 **Inspection:** 14 October 2026, Europe/Istanbul.  
-**Project:** `senanurcetin/nexus-devops-intelligence`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact tested source SHA:** `31b6306ca0eb7b554e7697be1f025e3a6bf46f50` (before later documentation-only changes).  
 **G-02 outcome: NOT ACCEPTED — actual aggregate Upstash and Vercel usage cannot be read from the available integration.**
 
@@ -73,5 +73,5 @@ This sandbox was used only for source/build checks; it was not given or used any
 
 1. **G-02 open:** The account owner must supply or otherwise authorize read-only verification of the **actual aggregate** Upstash and Vercel usage figures, checked against the snapshot/date and the planned Preview-only traffic budget. Lack of real account data is an **explicit STOP**, not consent.
 2. **G-03/G-04 open:** Only on separately approved exact-SHA, SSO-protected Preview; do not run live checks first to *discover* quota usage.
-3. **G-06 open:** Independent Vercel-serverless Redis shared-admission proof is still absent; existing local tests are **not** sufficient. See [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+3. **G-06 open:** Independent Vercel-serverless Redis shared-admission proof is still absent; existing local tests are **not** sufficient. See [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 4. **G-05/G-07 open:** Real Safari/mobile/NVDA and explicit *separate* Production owner approval remain required.

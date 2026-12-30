@@ -1,6 +1,6 @@
 # Codex OSS workshop / Atölye: PR URL ve numara tutarlılığı
 
-> **TR + EN · 2 Kasım 2026 · Çevrimdışı, sentetik test.** Bu eğitim [birleştirilmiş kaynak PR #146](https://github.com/senanurcetin/nexus-devops-intelligence/pull/146) içindeki test-first kanıtlarına dayanır. Kaynak düzeltmesi **GPT-6/ChatGPT desteğiyle** yapıldı; yeni bir Codex CLI kod üretimi olarak sunulmaz. 27 Ekim'deki [gerçek Codex CLI oturumu](CODEX_MXC_NATIVE_TEST_FIRST_PROOF_20261027.md) farklı bir çalışmadır.
+> **TR + EN · 2 Kasım 2026 · Çevrimdışı, sentetik test.** Bu eğitim [birleştirilmiş kaynak PR #146](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/146) içindeki test-first kanıtlarına dayanır. Kaynak düzeltmesi **GPT-6/ChatGPT desteğiyle** yapıldı; yeni bir Codex CLI kod üretimi olarak sunulmaz. 27 Ekim'deki [gerçek Codex CLI oturumu](CODEX_MXC_NATIVE_TEST_FIRST_PROOF_20261027.md) farklı bir çalışmadır.
 
 ## TR — Öğrenme hedefi
 
@@ -18,8 +18,8 @@ Doğru davranış: Hem birleşmiş hem açık PR sonuçlarında `complete=false`
 Gereksinimler: Git ve Node.js 24. Özel token, ücretli API, gerçek GitHub araması ve Docker gerekmez. Komutlar geçici bir klonda çalıştırılmalıdır.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 git fetch origin pull/146/head
 
 # 1. Test önce: kaynak düzeltmesi yok, regresyon bilinçli olarak başarısız
@@ -36,7 +36,7 @@ node --test tests/oss-upstream-pr-audit.test.mjs
 | Test-first `83e36db` | **16 PASS / 1 FAIL** | URL #12 iken `number=99` yanlış biçimde kabul edilir |
 | Düzeltme `25cfb01` | **17 PASS / 0 FAIL** | Tutarsız kimlikler kesin sayım üretmez |
 
-Değişiklik [kaynak denetleyicide](../scripts/oss-upstream-pr-audit.mjs) bir alan uyum kontrolü ve [test dosyasında](../tests/oss-upstream-pr-audit.test.mjs) sentetik regresyondur. [PR #146'nın tam commit CI sonucu](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41504434963) bağımlılık kurulumu, tam Node testleri, TypeScript ve Next.js derlemesi için **SUCCESS** gösterir. Ayrı Windows tam test çalışmasında sembolik bağlantı oluşturma izni (`EPERM`) kaynaklı ilgisiz başarısızlıklar vardı; bu nedenle **yerel tam paket PASS** iddiası yoktur.
+Değişiklik [kaynak denetleyicide](../scripts/oss-upstream-pr-audit.mjs) bir alan uyum kontrolü ve [test dosyasında](../tests/oss-upstream-pr-audit.test.mjs) sentetik regresyondur. [PR #146'nın tam commit CI sonucu](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/runs/41504434963) bağımlılık kurulumu, tam Node testleri, TypeScript ve Next.js derlemesi için **SUCCESS** gösterir. Ayrı Windows tam test çalışmasında sembolik bağlantı oluşturma izni (`EPERM`) kaynaklı ilgisiz başarısızlıklar vardı; bu nedenle **yerel tam paket PASS** iddiası yoktur.
 
 ## EN — Learning objective
 
@@ -51,7 +51,7 @@ Use Git and Node.js 24 in a disposable public checkout. No API token, Docker, pa
 - `83e36db`: regression exists but source fix does not; **16 passed, 1 failed** in the recorded local run.
 - `25cfb01`: same focused suite after the source fix; **17 passed, 0 failed** in the recorded local run.
 
-Inspect the new test in [`tests/oss-upstream-pr-audit.test.mjs`](../tests/oss-upstream-pr-audit.test.mjs) and the fail-closed condition in [`scripts/oss-upstream-pr-audit.mjs`](../scripts/oss-upstream-pr-audit.mjs). Compare **observed** versus **confirmed** totals. The exact-head hosted [quality check](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41504434963) completed successfully, but it does not establish Codex authorship, external PR acceptance, deployment readiness or real-world source authenticity.
+Inspect the new test in [`tests/oss-upstream-pr-audit.test.mjs`](../tests/oss-upstream-pr-audit.test.mjs) and the fail-closed condition in [`scripts/oss-upstream-pr-audit.mjs`](../scripts/oss-upstream-pr-audit.mjs). Compare **observed** versus **confirmed** totals. The exact-head hosted [quality check](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/runs/41504434963) completed successfully, but it does not establish Codex authorship, external PR acceptance, deployment readiness or real-world source authenticity.
 
 ## Optional Codex practice / İsteğe bağlı Codex alıştırması
 

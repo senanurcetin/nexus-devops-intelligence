@@ -43,7 +43,7 @@ With the account owner's legitimate Vercel SSO session, open [this exact deploym
 2. Verify the security boundary: the unique generated deployment URL is SSO-protected for signed-out viewers; **do not create a public SSO bypass**. Production should continue serving legacy `74cd0e3`.
 3. If the owner explicitly approves a **very small live shared-Upstash API budget**, inspect real Actions and PR panel statuses without automated repetitions or burst probes. A `READY` deployment does not establish API success; every cache MISS can consume shared Free Redis quota. **Never run the 21-request test** without new, separately scoped authorization.
 4. Complete actual keyboard, NVDA/VoiceOver, physical-device and Safari/WebKit checks using [SR-01…SR-12](MANUAL_ACCESSIBILITY_ACCEPTANCE.md). Although GitHub issue #5 is **closed**, the human checklist is **still unchecked**, so R-05 is **not accepted**.
-5. Reconfirm the open [origin Redis multi-instance issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) and unknown Free headroom (R-02). Do not conflate local two-process Redis proof with independent deployed Vercel instances.
+5. Reconfirm the open [origin Redis multi-instance issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) and unknown Free headroom (R-02). Do not conflate local two-process Redis proof with independent deployed Vercel instances.
 
 ## Conclusion
 

@@ -49,4 +49,4 @@ node scripts/oss-upstream-pr-audit.mjs senanurcetin
 
 The utility is an independent discovery aid. It returns `confirmed_count: null` if search coverage is partial; the rows above were **separately verified** through the GitHub PR details connection. A user can revisit each canonical PR URL and its merge state.
 
-Associated work plan: [#103](https://github.com/senanurcetin/nexus-devops-intelligence/issues/103).
+Associated work plan: [#103](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/103).

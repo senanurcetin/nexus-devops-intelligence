@@ -30,7 +30,7 @@ function isOwnRepositoryOrFileLink(value) {
     if (host === 'raw.githubusercontent.com') return true;
     if (host !== 'github.com') return false;
     const path = url.pathname.toLowerCase();
-    return /^\/senanurcetin\/nexus-devops-intelligence(?:\/|$)/.test(path) ||
+    return /^\/senanurcetin\/nexus(?:ena)?-devops-intelligence(?:\/|$)/.test(path) ||
       /^\/[^/]+\/[^/]+\/(?:blob|tree)(?:\/|$)/.test(path);
   } catch {
     return false;

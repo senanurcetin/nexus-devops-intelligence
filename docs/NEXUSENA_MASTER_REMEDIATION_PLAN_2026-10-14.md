@@ -1,12 +1,12 @@
 # NEXUSENA DevOps Intelligence — Ana geliştirme ve eksik kapama planı
 
 **Tarih:** 14 Ekim 2026 (Europe/Istanbul)  
-**Proje:** senanurcetin/nexus-devops-intelligence. Ops-Copilot, Power BI, Fraud ve Smart Factory hariç.  
+**Proje:** senanurcetin/nexusena-devops-intelligence. Ops-Copilot, Power BI, Fraud ve Smart Factory hariç.  
 **Kaynak başlangıç SHA:** d9c6cd76714fab8d86ee4040171603c960493dd6.  
 **Durum:** Bu plan yayın veya ücretli servis kullanım izni değildir.  
 **Güncel Vercel snapshot (14 Ekim):** Yetkili SSO Preview `dpl_9sq98XLM2DZAgyBFZoFVUde2NucT` = `READY`, kaynak `2b5fb7c379bd1f939f3b50f286edfb868ddb386a`; Production `dpl_9fXGATNHhyhNVrN1i47k3BU4u5K5` = `READY`, kaynak `74cd0e344eb94255b4bc8db99e4a4dc7f3a5a0bf`. Sonraki PR'lar otomatik deploy değildir. Dağıtımdan önce yeniden sorgula.
 
-**Ana kayıtlar:** [Güncel kabul #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49), [Redis ve Free kapasite #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7), [eski/güncel kapılar](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md), [manuel yayın/geri dönüş runbook](NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
+**Ana kayıtlar:** [Güncel kabul #49](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/49), [Redis ve Free kapasite #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7), [eski/güncel kapılar](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md), [manuel yayın/geri dönüş runbook](NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md).
 
 ## 1. Hedef ve mevcut kanıt tabanı
 

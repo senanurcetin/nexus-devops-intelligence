@@ -108,7 +108,9 @@ test('own-repository URLs and case variants are not external sharing evidence', 
   shared.months[0].shared_at = '2026-11-03';
   shared.months[0].share_url = 'https://GITHUB.com/SenanurCetin/NEXUS-DevOps-Intelligence/issues/144';
   assert.match(check(shared).join(' '), /does not prove external community sharing/);
-  shared.months[0].share_url = 'https://RAW.GITHUBUSERCONTENT.COM/senanurcetin/nexus-devops-intelligence/main/docs/CODEX_GUIDE.md';
+  shared.months[0].share_url = 'https://GITHUB.com/SenanurCetin/NEXUSENA-DevOps-Intelligence/issues/144';
+  assert.match(check(shared).join(' '), /does not prove external community sharing/);
+  shared.months[0].share_url = 'https://RAW.GITHUBUSERCONTENT.COM/senanurcetin/nexusena-devops-intelligence/main/docs/CODEX_GUIDE.md';
   assert.match(check(shared).join(' '), /does not prove external community sharing/);
   shared.months[0].share_url = 'https://github.com/another-owner/another-repo/discussions/123';
   assert.deepEqual(check(shared), []);

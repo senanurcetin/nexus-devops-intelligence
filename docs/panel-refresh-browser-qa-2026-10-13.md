@@ -34,6 +34,6 @@ Temporary Chromium, Playwright and axe packages were installed in a cloud sandbo
 
 ## Still open
 
-- Human NVDA/VoiceOver inspection and full manual keyboard journey: [issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
-- Platform-wide WAF rule, account pricing approval, and manual Vercel preview release: [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- Human NVDA/VoiceOver inspection and full manual keyboard journey: [issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5).
+- Platform-wide WAF rule, account pricing approval, and manual Vercel preview release: [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 - No GitHub Actions, CircleCI or automatic deployment was executed.

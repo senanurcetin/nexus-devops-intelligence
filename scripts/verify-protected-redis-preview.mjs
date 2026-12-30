@@ -2,7 +2,7 @@ import { pathToFileURL } from 'node:url';
 
 const PROJECT = 'nexus-devops-intelligence';
 const TEAM_SUFFIX = '-senanurs-projects-102fb36c.vercel.app';
-const TEST_REPOSITORY = 'senanurcetin/nexus-devops-intelligence';
+const TEST_REPOSITORY = 'senanurcetin/nexusena-devops-intelligence';
 const LIMIT = 20;
 const MAX_DURATION_MS = 55_000;
 

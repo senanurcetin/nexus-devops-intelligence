@@ -1,6 +1,6 @@
 # NEXUSENA Community — first external release gate
 
-**Date:** 2026-10-15. **State: NO-GO / release not published.** **Commercial decision (supersedes owner-only):** zero free pilot users is acceptable, but preparing a sale-ready product is a required workstream. Actual revenue may remain zero until a genuine sale. External pilot recruitment is NOT a release gate. This checklist applies only to `senanurcetin/nexus-devops-intelligence` and is separate from any Vercel/Cloud launch approval.
+**Date:** 2026-10-15. **State: NO-GO / release not published.** **Commercial decision (supersedes owner-only):** zero free pilot users is acceptable, but preparing a sale-ready product is a required workstream. Actual revenue may remain zero until a genuine sale. External pilot recruitment is NOT a release gate. This checklist applies only to `senanurcetin/nexusena-devops-intelligence` and is separate from any Vercel/Cloud launch approval.
 
 ## Zero-spend boundaries
 
@@ -12,7 +12,7 @@
 
 ## Alpha gate — actual build and source QA
 
-- [ ] Review [Docker candidate PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) at an exact commit SHA.
+- [ ] Review [Docker candidate PR #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80) at an exact commit SHA.
 - [ ] Run clean `npm ci`, `npm test`, `npm run typecheck`, `npm run build`; record Node version, command outputs and test count.
 - [ ] Run `docker compose config`, image build and runtime; verify nonroot Node identity, secret exclusion, small runtime surface and shutdown.
 - [ ] Verify the **host** only publishes `127.0.0.1` on a Docker Engine >=28 system with ordinary NAT/direct-routing settings.

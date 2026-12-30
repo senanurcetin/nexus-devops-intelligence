@@ -1,7 +1,7 @@
 # R2 — Owner-supplied Upstash and Vercel usage screenshots: partial verified evidence
 
 **Date supplied:** 14 October 2026.  
-**Project:** `senanurcetin/nexus-devops-intelligence`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`.  
 **Source:** Ten owner-uploaded screenshots across two batches reviewed within the NEXUSENA development conversation. The screenshots have not been published in the repository. This record stores **only non-secret displayed totals**; it does not contain private API tokens or dashboard links.
 **Snapshot caveat:** Screenshots do not contain a reliable explicit UTC capture timestamp for all vendor counters; values are **rounded displays**, not precise underlying API account measurements. Upstash is **current month**, Vercel screenshots use **last 30 days**, whereas the Vercel function consumption may be on its own billing reset period. Do not silently equate their periods.
 
@@ -117,4 +117,4 @@ budget, and the relevant provider UTC accounting interval. The 25-request
 scenario above is not permission to conduct a Redis limit/stress test.
 Even a capacity review pass is **not** Production authorization.
 
-**Reference:** [G02 full checklist](G02_CAPACITY_PREFLIGHT_2026-10-14.md), [R2 management API reader](R2_AUTOMATED_UPSTASH_MANAGEMENT_USAGE_2026-10-14.md), [master remediation plan](NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md), [release issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49).
+**Reference:** [G02 full checklist](G02_CAPACITY_PREFLIGHT_2026-10-14.md), [R2 management API reader](R2_AUTOMATED_UPSTASH_MANAGEMENT_USAGE_2026-10-14.md), [master remediation plan](NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md), [release issue #49](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/49).

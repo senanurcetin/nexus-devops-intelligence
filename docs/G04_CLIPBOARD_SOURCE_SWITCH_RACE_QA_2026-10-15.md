@@ -1,6 +1,6 @@
 # G04 — Stale Safari clipboard evidence after repository switch
 
-**Date:** 2026-10-15 · **Repository:** senanurcetin/nexus-devops-intelligence only.
+**Date:** 2026-10-15 · **Repository:** senanurcetin/nexusena-devops-intelligence only.
 **Verified executable SHA:** `0de5188030e234f90dcba9a6d19500c649931b7a`.
 **Status:** SOURCE/OFFLINE QA PASS; real authenticated G04 acceptance remains OPEN.
 

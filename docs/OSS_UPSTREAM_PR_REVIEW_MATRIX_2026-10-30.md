@@ -71,4 +71,4 @@
 - The connected workflow-run lookup is first-page / pull-request-run scoped. A missing run is **unknown**, not evidence of no CI configuration, nor a PASS. CircleCI and other commit statuses are a separate check.
 - `action_required` is a workflow authorization gate, **not** proof that tests failed or passed.
 - A 12-month **merged** PR count must use separately verified merge metadata. At this checkpoint, [15 third-party merged PRs](OSS_VERIFIED_THIRD_PARTY_MERGED_PRS_2026-10-30.md) were verified; none of the 33 open PRs counts toward that number.
-- This fixed-date matrix should be refreshed before any application decision. Cross-check [OSS issue #103](https://github.com/senanurcetin/nexus-devops-intelligence/issues/103) for accepted work and further review.
+- This fixed-date matrix should be refreshed before any application decision. Cross-check [OSS issue #103](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/103) for accepted work and further review.

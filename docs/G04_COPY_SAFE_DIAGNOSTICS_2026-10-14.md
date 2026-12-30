@@ -1,7 +1,7 @@
 # G04 — Mobile-ready copyable API evidence with zero extra origin requests
 
 **Date:** 14 October 2026.  
-**Project:** `senanurcetin/nexus-devops-intelligence`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact executable code SHA:** `56c23805a55ec553d1e08a8d1e0451c01efc5e66`. Later commits on this PR change only documentation.  
 **Status:** **SOURCE/OFFLINE QA PASSED**; **not yet deployed** to the existing protected Preview. G04 authenticated status acceptance remains **OPEN**.
 

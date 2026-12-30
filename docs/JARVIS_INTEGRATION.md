@@ -117,7 +117,7 @@ new schema ids (`nexusena.devops.*`), so a consumer that compares the id must ac
   refusal, error/rate-limit/oversize handling, cache and budget, sanitisation, protocol negotiation and structured content, and a
   real stdio server over a real loopback HTTP service).
 - `npm run build`: pass. Live run against the locally started service on 29 Oct 2026 with real public GitHub data:
-  `senanurcetin/nexus-devops-intelligence` (0 runs, 0 open PRs: `no_confirmed_signal`) and `vercel/next.js`
+  `senanurcetin/nexusena-devops-intelligence` (0 runs, 0 open PRs: `no_confirmed_signal`) and `vercel/next.js`
   (10 runs, 5 PRs inspected; both sources `verified`).
 - Full suite on this Windows host excluding `release-evidence-policy.test.mjs`: 302 tests, 300 pass, 2 fail before the Jarvis work (312/310/2 after the first commit).
   The failures (and a crash of the excluded file) are `EPERM` on `fs.symlink` (no symlink privilege on this host), not

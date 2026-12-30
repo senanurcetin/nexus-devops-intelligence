@@ -62,7 +62,7 @@ The two user-expanded evidence detail containers now have `role="region"` with e
 - [ ] **G-02:** Owner inspection of actual aggregate Upstash Free usage and Vercel Hobby capacity.
 - [ ] **G-03/G-04:** Owner-authorized new exact-SHA SSO-protected Preview and real authenticated runtime/browser/network acceptance.
 - [ ] **G-05:** Human NVDA/VoiceOver, macOS/iOS Safari and physical mobile acceptance.
-- [ ] **G-06:** Actual independent Vercel serverless Redis origin enforcement, tracked in [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- [ ] **G-06:** Actual independent Vercel serverless Redis origin enforcement, tracked in [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 - [ ] **G-07:** Separate, explicit Production approval; old Production code remains deployed.
 
 **Limitations:** This test verifies browser behavior under controlled API fixtures, not real request timing, GitHub rate-limit health, shared Free Redis acceptance, external links opened on GitHub, full WCAG conformance, cross-browser support or a production SLA. Never interpret a passing fixture chart as a measure of a real repository.

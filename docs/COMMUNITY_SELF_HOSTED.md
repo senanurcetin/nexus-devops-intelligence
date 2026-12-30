@@ -88,7 +88,7 @@ This optional maintainer command requires Node.js 22+ on the host. It runs **onl
 
 It verifies Docker Engine 28+, expected Compose service and exact host `127.0.0.1:3000` mapping, a running healthy non-root container, dropped capabilities, no privilege escalation, no unexpected mounts/environment, and the five API validation responses. Any mismatch is a release **NO-GO**. Output is a short PASS/FAIL without dumping Docker-inspected environment variables or other container metadata.
 
-Even a PASS is **not** proof of firewall isolation, external network inaccessibility, image vulnerability scanning, a verified base-image digest, or acceptance on both Windows and Ubuntu. These remain manual, OS-specific release checks in [issue #81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81).
+Even a PASS is **not** proof of firewall isolation, external network inaccessibility, image vulnerability scanning, a verified base-image digest, or acceptance on both Windows and Ubuntu. These remain manual, OS-specific release checks in [issue #81](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/81).
 
 ## Troubleshooting
 

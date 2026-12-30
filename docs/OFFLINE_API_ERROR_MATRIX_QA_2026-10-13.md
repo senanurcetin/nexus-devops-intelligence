@@ -38,7 +38,7 @@ The matrix used offline mocked upstream responses but imported and invoked the *
 
 ## Explicit limitations
 
-- No shared Redis *live* 21-request quota probe, Upstash command consumption, or Vercel multi-instance acceptance; the user explicitly declined stressing the shared Production/Preview Free Redis budget. [Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) remains open.
-- Browser automation and human NVDA/VoiceOver / physical-device acceptance are different. [Issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5) remains open.
+- No shared Redis *live* 21-request quota probe, Upstash command consumption, or Vercel multi-instance acceptance; the user explicitly declined stressing the shared Production/Preview Free Redis budget. [Issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) remains open.
+- Browser automation and human NVDA/VoiceOver / physical-device acceptance are different. [Issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5) remains open.
 - Q-04 long-text, zoom and cross-browser visual QC is the next independent task. Existing monitored public origin may still have only WAF Log action, not edge-enforced 429.
 - Do not interpret GitHub PR merge as a Vercel deployment: Git auto-deploy remains disabled. No CI/purchase/secret read/deployment is authorized by this report.

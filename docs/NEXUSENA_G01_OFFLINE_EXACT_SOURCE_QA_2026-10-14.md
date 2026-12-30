@@ -1,6 +1,6 @@
 # G-01 CI-free exact-source acceptance and safe loopback smoke — 14 Oct 2026
 
-**Status:** Verified application source on a disposable Node.js sandbox. **Not deployed, not live GitHub/Upstash tested, not a browser/SSO acceptance.** References: [current work plan](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md), [#49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49), [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+**Status:** Verified application source on a disposable Node.js sandbox. **Not deployed, not live GitHub/Upstash tested, not a browser/SSO acceptance.** References: [current work plan](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md), [#49](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/49), [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 
 ## Exact tested source
 

@@ -2,7 +2,7 @@
 
 **Prepared:** 13 October 2026  
 **Target:** independent Vercel project `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe` on Hobby plan  
-**GitHub repository:** `senanurcetin/nexus-devops-intelligence`  
+**GitHub repository:** `senanurcetin/nexusena-devops-intelligence`  
 **Release state:** NOT deployed. This document is a procedure, not an applied firewall configuration.
 
 ## Proven baseline
@@ -69,7 +69,7 @@ If the rule blocks legitimate users or costs exceed acceptable limits, revert/di
 
 ## Cloud-verified HTTP security headers
 
-[Manual security-header work](https://github.com/senanurcetin/nexus-devops-intelligence/blob/main/next.config.mjs) adds `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, camera/mic/geolocation disabling and a **limited** CSP protecting `frame-ancestors`, `base-uri` and `object-src`. This is not a full JavaScript CSP.
+[Manual security-header work](https://github.com/senanurcetin/nexusena-devops-intelligence/blob/main/next.config.mjs) adds `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, camera/mic/geolocation disabling and a **limited** CSP protecting `frame-ancestors`, `base-uri` and `object-src`. This is not a full JavaScript CSP.
 
 - [x] Fresh cloud `npm ci`, 41/41 tests, TypeScript check, Next.js production build and `npm audit --json` (0 observed findings).
 - [x] Manual production server smoke: security headers on homepage and both API routes, invalid repository returns 400/no-store, 10 real workflow runs and 5 public PRs sampled.
@@ -79,4 +79,4 @@ If the rule blocks legitimate users or costs exceed acceptable limits, revert/di
 
 **Do not announce a publicly released MVP** until WAF rule coverage, browser accessibility, manual deployment and an actual preview-URL smoke test are verified. If Vercel quotas or pricing prevent release, the verified GitHub source remains the deliverable.
 
-Tracking: [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) for global abuse protection and [issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5) for remaining human accessibility checks.
+Tracking: [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) for global abuse protection and [issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5) for remaining human accessibility checks.

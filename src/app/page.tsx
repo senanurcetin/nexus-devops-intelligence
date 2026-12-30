@@ -629,7 +629,7 @@ export default function NexusenaDeveloperPreview() {
               <span className="nexusena-devops-sublabel">DEVOPS INTELLIGENCE</span>
             </span>
           </Link>
-          <a href="https://github.com/senanurcetin/nexus-devops-intelligence" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/senanurcetin/nexusena-devops-intelligence" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#4ea8ff]">
             Open-source code <ArrowUpRight className="h-4 w-4" />
           </a>

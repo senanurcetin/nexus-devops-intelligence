@@ -30,6 +30,11 @@ test('Old READY preview is HOLD even when SSO protection is configured',()=>{
  assert.equal(result.release_authorized,false);
  assert.equal(result.live_sso_http_acceptance,'NOT_VERIFIED');
 });
+test('Deployments made before and after the repository rename are both recognised',()=>{
+ const s=sample();
+ s.preview.meta.githubRepo='nexusena-devops-intelligence';
+ assert.deepEqual(run(s),run(sample()));
+});
 test('Even exact SHA does not certify real SSO HTTP or distributed Redis',()=>{
  const s=sample();s.preview.meta.githubCommitSha=sha;
  const r=run(s);

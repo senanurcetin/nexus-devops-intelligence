@@ -14,6 +14,8 @@ const projectIdPattern = /^prj_[a-zA-Z0-9]{12,80}$/;
 const deploymentIdPattern = /^dpl_[a-zA-Z0-9]{12,80}$/;
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x) &&
   Object.getPrototypeOf(x) === Object.prototype;
+// The repository was renamed on 30 December 2026; older deployments keep the old name in their metadata.
+const repositoryNames = ['nexusena-devops-intelligence', 'nexus-devops-intelligence'];
 const fail = reason => Object.assign(new Error(reason), {code:'INVALID_PREVIEW_METADATA'});
 function validDate(t, now) {
   if (typeof t !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(t) ||
@@ -26,7 +28,7 @@ function validateDeployment(x, expectedProjectId) {
       !plain(x.project) || x.project.id !== expectedProjectId ||
       !plain(x.meta) || !sha40.test(x.meta.githubCommitSha ?? '') ||
       x.meta.githubOrg !== 'senanurcetin' ||
-      x.meta.githubRepo !== 'nexus-devops-intelligence')
+      !repositoryNames.includes(x.meta.githubRepo))
     throw fail('Inconsistent Vercel deployment identity or source metadata.');
 }
 /**

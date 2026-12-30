@@ -1,6 +1,6 @@
 # NEXUSENA DevOps Intelligence
 
-[![Node quality](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml) [![CodeQL](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/senanurcetin/nexus-devops-intelligence/badge)](https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexus-devops-intelligence) [![Release](https://img.shields.io/github/v/release/senanurcetin/nexus-devops-intelligence)](https://github.com/senanurcetin/nexus-devops-intelligence/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node quality](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/ci.yml) [![CodeQL](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/senanurcetin/nexusena-devops-intelligence/badge)](https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexusena-devops-intelligence) [![Release](https://img.shields.io/github/v/release/senanurcetin/nexusena-devops-intelligence)](https://github.com/senanurcetin/nexusena-devops-intelligence/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and case studies](https://senanur-cetin.vercel.app/projects).
 
@@ -24,7 +24,7 @@ permissions:
 
 steps:
   - id: nexusena
-    uses: senanurcetin/nexus-devops-intelligence@v0.5.0
+    uses: senanurcetin/nexusena-devops-intelligence@v0.5.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
@@ -35,11 +35,11 @@ steps:
 
 Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending, so `fail-on-pending: "true"` would always fail there; use it on another workflow's commit (for example a deploy gate, see [`examples/deploy-gate.yml`](examples/deploy-gate.yml)).
 
-**Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
+**Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexusena-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
 
 > ### NEXUSENA commit checks
 >
-> `senanurcetin/nexus-devops-intelligence@2397f4ba1000` · coverage: **both_sources**
+> `senanurcetin/nexusena-devops-intelligence@2397f4ba1000` · coverage: **both_sources**
 >
 > | Failing | Pending | Passing |
 > | --- | --- | --- |
@@ -47,7 +47,7 @@ Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the
 >
 > | Provider | Outcome | Check | Next step |
 > | --- | --- | --- | --- |
-> | other | failure | [CodeQL](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261/checks) | Open the original check or commit-status details; this summary does not include logs. |
+> | other | failure | [CodeQL](https://github.com/senanurcetin/nexusena-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261/checks) | Open the original check or commit-status details; this summary does not include logs. |
 
 ### Quick start (commit-checks CLI)
 
@@ -68,8 +68,8 @@ Anonymous GitHub API requests are rate-limited by GitHub (60 requests/hour per I
 Requires Node.js 22.16+.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 npm ci
 npm run dev
 # open http://localhost:3000 and enter owner/repo
@@ -80,11 +80,11 @@ npm run dev
 Requires Docker Engine 28+ (older engines can expose localhost-published ports). No token, no Node.js on the host.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 git checkout v0.5.0
 docker compose up -d --build
-docker compose port nexusena 3000   # must print 127.0.0.1:3000
+docker compose port nexus 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
 ```
 
@@ -101,7 +101,7 @@ Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned fo
 
 ### Support
 
-- Questions: [GitHub Discussions](https://github.com/senanurcetin/nexus-devops-intelligence/discussions). Bugs: [open an issue](https://github.com/senanurcetin/nexus-devops-intelligence/issues/new/choose). Full guide: [SUPPORT.md](SUPPORT.md).
+- Questions: [GitHub Discussions](https://github.com/senanurcetin/nexusena-devops-intelligence/discussions). Bugs: [open an issue](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/new/choose). Full guide: [SUPPORT.md](SUPPORT.md).
 - Direct contact: senanur.cetin.work@gmail.com.
 - Security reports: follow [SECURITY.md](SECURITY.md) — never post tokens or private CI logs in public issues.
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Self-hosted Docker guide: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
@@ -178,7 +178,7 @@ npm run build
 **Source-quality workflow (30 Oct 2026):** PRs and `main` pushes run the existing
 [read-only Node quality workflow](.github/workflows/ci.yml), with `npm ci`,
 `npm test`, `npm run typecheck` and `npm run build` on Node 24. The
-[verified PR #100 run](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184)
+[verified PR #100 run](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/runs/41116629184)
 completed successfully with 389/389 tests. This is **not** live runtime,
 Docker/Ubuntu, accessibility, Preview/Production or release acceptance.
 Developers may also reproduce these commands locally with the locked `tsx`

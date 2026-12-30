@@ -1,6 +1,6 @@
 # Work prompt: make NEXUSENA DevOps Intelligence sellable
 
-You own the repository senanurcetin/nexus-devops-intelligence. Your job is to keep working, milestone by
+You own the repository senanurcetin/nexusena-devops-intelligence. Your job is to keep working, milestone by
 milestone, until the three paid services below can be sold and delivered for real. "Sellable" is defined by the
 checklist in section 3, not by feel. Read AGENTS.md, CONTRIBUTING.md, docs/PRODUCT_DEFINITION.md,
 docs/COMMERCIAL_DECISIONS_2026-12-18.md, docs/LAUNCH_CHECKLIST.md and
@@ -117,7 +117,7 @@ justify one well-known package in the PR and pin it). Treat all YAML content as 
 Tests: synthetic workflow fixtures for each observation, including malformed YAML and oversized files.
 Acceptance: observations appear in report.md/json with file links; budget test green.
 
-M5 Sample report and gallery. Run the generator on senanurcetin/nexus-devops-intelligence (Sena's own public
+M5 Sample report and gallery. Run the generator on senanurcetin/nexusena-devops-intelligence (Sena's own public
 repository; never another project's). Commit docs/samples/sample-snapshot-report.md, its PDF, and 3-4 gallery PNGs
 (report first page, findings table, workflow observations, deploy-gate job summary) sized for a marketplace gallery.
 Leave the human sign-off block visibly unsigned and say "sample".
@@ -156,7 +156,7 @@ Acceptance: release notes link the evidence; SELLABLE_STATUS.md has every engine
 
 ## 5. Limits (hard rules)
 
-1. Work only in senanurcetin/nexus-devops-intelligence. Do not touch other repositories, Vercel, Upwork, Paddle,
+1. Work only in senanurcetin/nexusena-devops-intelligence. Do not touch other repositories, Vercel, Upwork, Paddle,
    Upstash or any other service account.
 2. One branch and PR per change. Keep CI green; merge only when CI is green on the PR. Never force-push to main and
    never push directly to main.

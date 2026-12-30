@@ -1,20 +1,20 @@
 # Native Codex + Test-First: Malformed GitHub Search Author / Hatalı Yazar Verisi
 
-> TR/EN · 2 Kasım 2026 · Hedef süre 10–15 dakika. Public MIT kaynakları ve çevrimdışı sentetik testler. Bu belge [birleştirilmiş PR #152](https://github.com/senanurcetin/nexus-devops-intelligence/pull/152) ile doğrulanmış bir **gerçek native Codex CLI kaynak ve test geliştirmesini** açıklıyor; video, topluluk erişimi veya program kabulü kanıtı değildir.
+> TR/EN · 2 Kasım 2026 · Hedef süre 10–15 dakika. Public MIT kaynakları ve çevrimdışı sentetik testler. Bu belge [birleştirilmiş PR #152](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/152) ile doğrulanmış bir **gerçek native Codex CLI kaynak ve test geliştirmesini** açıklıyor; video, topluluk erişimi veya program kabulü kanıtı değildir.
 
 ## Türkçe: Ne bozulmuştu?
 
 GitHub Search yanıtı dış veridir. Denetleyici, `item?.user?.login?.toLowerCase()` çağırıyordu. `login` alanı metin değil de sayı, nesne veya dizi olduğunda JavaScript `TypeError` üretiyor ve tüm denetim sonlanıyordu. Doğru davranış, bozuk PR kaydını **doğrulanamaz** kabul etmek, sonucun `complete=false` ve `confirmed_count=null` olmasını sağlamak; diğer gözlemlenebilir kayıtları bozmamaktır. Bir sağlayıcının gerçekten bu veriyi gönderdiği iddia edilmiyor: örnekler sentetiktir.
 
-**Gerçek geliştirme kanıtı:** Windows MXC altında Codex CLI `0.166.0` (`gpt-6.1-sol`) kaynak ve test dosyalarını **kendisi okuyup değiştirdi**, ayrıca Node testlerini çalıştırdı. Başlangıç **20/20 PASS**; altı yeni regresyonla **20 PASS / 6 FAIL** (`TypeError`); minimum `typeof` denetiminden sonra **26/26 PASS**. Bağımsız rehber-bağlantı testiyle toplam **31/31 PASS**. Testler Node `24.13.0` üzerinde; [PR #152](https://github.com/senanurcetin/nexus-devops-intelligence/pull/152) ve [tam GitHub CI #41512749583](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41512749583) bu sonucu destekler. ChatGPT git commit/push/PR/merge işlemlerini yönetti; kaynağı ve altı testi Codex yazdı.
+**Gerçek geliştirme kanıtı:** Windows MXC altında Codex CLI `0.166.0` (`gpt-6.1-sol`) kaynak ve test dosyalarını **kendisi okuyup değiştirdi**, ayrıca Node testlerini çalıştırdı. Başlangıç **20/20 PASS**; altı yeni regresyonla **20 PASS / 6 FAIL** (`TypeError`); minimum `typeof` denetiminden sonra **26/26 PASS**. Bağımsız rehber-bağlantı testiyle toplam **31/31 PASS**. Testler Node `24.13.0` üzerinde; [PR #152](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/152) ve [tam GitHub CI #41512749583](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/runs/41512749583) bu sonucu destekler. ChatGPT git commit/push/PR/merge işlemlerini yönetti; kaynağı ve altı testi Codex yazdı.
 
 ## Türkçe: Aynı hatayı kendin yeniden üret
 
 Git ve Node.js 24 yeterli. Komutları **temiz, geçici bir public klonda** çalıştır; kişisel çalışma alanındaki değişikliklerin üzerine yazma. İlk adım kamuya açık depoyu klonlamak için ağ gerektirir, sonraki Node testleri GitHub API'ına istek yapmaz ve API anahtarı istemez.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 
 # Kod düzeltmesinden önceki ana dalda bulun
 git switch --detach 5bc24f7db6928b979ff6bbf3bb8f911f1b29cf9a

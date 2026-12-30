@@ -4,7 +4,7 @@
 
 ## Kaynak ve ortam
 
-- Açık kaynak depo: [NEXUSENA DevOps Intelligence](https://github.com/senanurcetin/nexus-devops-intelligence)
+- Açık kaynak depo: [NEXUSENA DevOps Intelligence](https://github.com/senanurcetin/nexusena-devops-intelligence)
 - Bağımsız testin başlangıç SHA'sı: `bb0500a75df5800fb6590d4398b0b7dc700eebf7`; başlangıç dalı ayrı, `main` değiştirilmedi.
 - Araç: **OpenAI Codex CLI 0.164.0**, ChatGPT oturumu, CLI'nin bildirdiği model `gpt-6.1-sol`.
 - Başlangıçta hesap kullanım sınırı nedeniyle oturum ilerlemedi. Sonraki denemede Windows eski sandbox ACL başlatması `helper_sandbox_lock_failed` (error 5) döndürdü.
@@ -28,10 +28,10 @@
 
 İzole deneyin GitHub'a kaydedilmiş **arşiv dalı**, birleşmiş kaynak dalı **değildir**:
 
-- <https://github.com/senanurcetin/nexus-devops-intelligence/blob/content/codex-timestamp-regression-20261027/tests/nexusena-panel-timestamps.test.mjs> — Codex'in hazırladığı geniş test fikstürünün gözden geçirilmiş sürümü
-- <https://github.com/senanurcetin/nexus-devops-intelligence/blob/content/codex-timestamp-regression-20261027/src/lib/nexusena-panel-validation.ts> — Codex'in önerdiği alternatif doğrulama yaklaşımının haricen uygulanmış sürümü
+- <https://github.com/senanurcetin/nexusena-devops-intelligence/blob/content/codex-timestamp-regression-20261027/tests/nexusena-panel-timestamps.test.mjs> — Codex'in hazırladığı geniş test fikstürünün gözden geçirilmiş sürümü
+- <https://github.com/senanurcetin/nexusena-devops-intelligence/blob/content/codex-timestamp-regression-20261027/src/lib/nexusena-panel-validation.ts> — Codex'in önerdiği alternatif doğrulama yaklaşımının haricen uygulanmış sürümü
 - Dosya Git blob SHA'ları: test `cf41a9ff8225f8fcedd0b6ce470981d08de2fea1`; öneri yaması `3efa57d1c0ec65c9829b8fb94d7be1f63a52a664`.
-- İlgili birleşmiş çalışmalar: [#90 ilk GPT-6 test/düzeltme](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90), [#91 Next.js 15.5.28 güvenlik yaması](https://github.com/senanurcetin/nexus-devops-intelligence/pull/91), [#92 Codex kaynak-metin önerileriyle altı sınır durumu](https://github.com/senanurcetin/nexus-devops-intelligence/pull/92).
+- İlgili birleşmiş çalışmalar: [#90 ilk GPT-6 test/düzeltme](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/90), [#91 Next.js 15.5.28 güvenlik yaması](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/91), [#92 Codex kaynak-metin önerileriyle altı sınır durumu](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/92).
 
 Bu farklı oturumlar ve katkılar birbirine karıştırılmamalıdır: **#90'ın üretim kodundaki düzeltmesi GPT-6 destekliydi; #92 altı sınır senaryosu için Codex'in metin incelemesini kullandı; bağımsız Codex CLI deneyi daha geniş bir test dosyası ve alternatif yama önerisi üretti ancak bunlar mevcut `main`e ikinci kez kopyalanmadı.**
 

@@ -13,8 +13,8 @@ Bu örnekte açık PR'lar *asla* birleşmiş PR sayısı değildir. Geçersiz sa
 **Gerekenler:** Git, Node.js 24 (veya testleri destekleyen güncel Node); ücretli API, özel GitHub token'ı, Docker, GitHub Actions tetiklemesi veya gerçek GitHub araması gerekmez.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 git fetch origin pull/141/head
 
 # 1) Düzeltme öncesi: yalnızca yeni regresyon testlerini içeren commit
@@ -33,7 +33,7 @@ node --test tests/oss-upstream-pr-audit.test.mjs
 | Test-first `d29fd8a` | 15 PASS, **1 FAIL**, exit 1 | 101 satırlı sahte yanıt yanlışlıkla `complete=true` kabul ediliyordu |
 | Düzeltme `8ba87f0` | **16 PASS**, 0 FAIL, exit 0 | 101 satırlı sayfa doğrulanmıyor; geçerli 100 satırlı sayfa hâlâ doğrulanıyor |
 
-Bu sonuçlar tarihsel, izole Windows/Node çalışmalarıdır; her okuyucunun çıktısı ancak komutu gerçekten çalıştırınca doğrulanır. [Kaynak ve test değişikliği PR #141](https://github.com/senanurcetin/nexus-devops-intelligence/pull/141), [PR başındaki 504/504 başarılı otomatik CI](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41494011633).
+Bu sonuçlar tarihsel, izole Windows/Node çalışmalarıdır; her okuyucunun çıktısı ancak komutu gerçekten çalıştırınca doğrulanır. [Kaynak ve test değişikliği PR #141](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/141), [PR başındaki 504/504 başarılı otomatik CI](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/runs/41494011633).
 
 ## Kod incelemesinde nelere bakmalı?
 

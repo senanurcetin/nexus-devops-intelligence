@@ -48,6 +48,6 @@ This is **defense in depth**, not a reliable service-wide or globally distribute
 
 ## Next release gates
 
-1. Confirm a **true enforced 429** at the platform edge that covers both exact API paths, not just `Log`; verify price and allow low-volume diagnostic checks without generating abusive traffic. Follow [WAF issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
-2. Finish human NVDA/VoiceOver and keyboard acceptance, plus a protected preview verification. Follow [a11y issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
+1. Confirm a **true enforced 429** at the platform edge that covers both exact API paths, not just `Log`; verify price and allow low-volume diagnostic checks without generating abusive traffic. Follow [WAF issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
+2. Finish human NVDA/VoiceOver and keyboard acceptance, plus a protected preview verification. Follow [a11y issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5).
 3. **Only if an eligible free shared-state provider is explicitly connected and its quotas approved**, a true cross-instance storage-backed limiter can be designed and independently validated. No external account or paid plan is provisioned as part of this change.

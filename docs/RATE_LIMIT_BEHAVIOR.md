@@ -39,6 +39,6 @@
 
 ## Release boundary
 
-**This is application behavior, not a global limiter.** Process-local in-flight gating cannot block traffic across Vercel serverless instances, and WAF rate counters are per region. Cross-instance WAF configuration, Hobby pricing/usage approval and the manual preview verification remain **open** in [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+**This is application behavior, not a global limiter.** Process-local in-flight gating cannot block traffic across Vercel serverless instances, and WAF rate counters are per region. Cross-instance WAF configuration, Hobby pricing/usage approval and the manual preview verification remain **open** in [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 
 No WAF rule, Git-based auto-deployment, public deployment, GitHub Actions or CircleCI was activated during this work.

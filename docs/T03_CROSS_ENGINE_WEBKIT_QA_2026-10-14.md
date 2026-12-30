@@ -1,7 +1,7 @@
 # T-03 — Cross-engine browser regression and WebKit host assessment
 
 **Date:** 14 October 2026 (Europe/Istanbul)  
-**Repository:** `senanurcetin/nexus-devops-intelligence`  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`  
 **Exact executable source SHA:** `d67d2b839c0ffa6ccbdf65a1521a1ba7035dc6cc`. Following documentation changes are not application/runner changes.  
 **Result:** **Firefox + Chromium source-local regression verified; WebKit/Safari NOT verified.**
 

@@ -1,7 +1,7 @@
 # S-03 — Five public GitHub API routes: strict query contract and fail-closed QA
 
 **Date:** 14 October 2026 (Europe/Istanbul).  
-**Project:** `senanurcetin/nexus-devops-intelligence`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact tested code SHA:** `c131446c05a9551733602bc1909468beef538593` (later documentation-only commits do not change runtime).  
 **Engineering result:** PASS on isolated localhost fixtures; **no actual Vercel distributed rate-limit acceptance**.
 

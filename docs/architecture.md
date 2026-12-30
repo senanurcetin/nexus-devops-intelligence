@@ -70,12 +70,12 @@ The two original workflow/PR sample endpoints were extended with **three on-dema
 | `/api/public-workflow-evidence` | `src/app/api/public-workflow-evidence/route.ts` | Bounded details and source provenance; safe treatment of absent/incomplete runs |
 | `/api/public-workflow-trends` | `src/app/api/public-workflow-trends/route.ts` | UTC seven-day sampling/coverage distinguished from actual full repo totals |
 
-Routing and admission helpers live in `src/lib/nexusena-public-gate.ts`, `nexusena-public-rate-limit.ts`, `nexusena-shared-rate-limit.ts` and `nexusena-panel-validation.ts`. Review [five-route security QA](G06_FIVE_PUBLIC_ROUTES_FAILCLOSED_QA_2026-10-15.md) for **historical exact-head evidence**, not a present-day pass. The real cross-instance Vercel shared Redis contract is still [open #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7), distinct from single-process unit tests.
+Routing and admission helpers live in `src/lib/nexusena-public-gate.ts`, `nexusena-public-rate-limit.ts`, `nexusena-shared-rate-limit.ts` and `nexusena-panel-validation.ts`. Review [five-route security QA](G06_FIVE_PUBLIC_ROUTES_FAILCLOSED_QA_2026-10-15.md) for **historical exact-head evidence**, not a present-day pass. The real cross-instance Vercel shared Redis contract is still [open #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7), distinct from single-process unit tests.
 
 **Runtime surfaces must remain separated:**
 
 - **GitHub `main` at this audit** was `3838027cdaa0c020caba76e591d04adba8bfb144` and had **no** Dockerfile/Compose.
-- **Proposed Community** is a `127.0.0.1`-published, non-root, single-device self-hosted Next.js standalone container in [draft PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80). Docker builds use `NEXUSENA_SELF_HOSTED_BUILD=1`; Vercel builds intentionally retain the default config. Docker runtime safety requires independent host checks, not just Compose text.
+- **Proposed Community** is a `127.0.0.1`-published, non-root, single-device self-hosted Next.js standalone container in [draft PR #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80). Docker builds use `NEXUSENA_SELF_HOSTED_BUILD=1`; Vercel builds intentionally retain the default config. Docker runtime safety requires independent host checks, not just Compose text.
 - **Existing hosted Vercel** includes separate historical Production/Preview deployed SHAs, not current `main`. `vercel.json` disables Git-triggered deployment; new deployments require explicit owner consent.
 - **Future Pro/Cloud** rights-cleared modules, auth, multi-tenancy, customer data storage and paid hosting do **not** exist in this MIT Community runtime and should not be shown as capabilities.
 

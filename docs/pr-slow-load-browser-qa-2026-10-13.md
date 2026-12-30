@@ -52,6 +52,6 @@ Browser scripts and injected axe-core were used for **manual** QA and not added 
 
 - A delayed PR result can still be slow; the new hint **does not** shorten or retry upstream calls.
 - Measured fixture latency is **not** a real network performance guarantee.
-- Automated accessibility scans do not substitute for human NVDA/VoiceOver examination: [issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
-- Platform-wide WAF and Hobby pricing approval are still outstanding: [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- Automated accessibility scans do not substitute for human NVDA/VoiceOver examination: [issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5).
+- Platform-wide WAF and Hobby pricing approval are still outstanding: [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 - No GitHub Actions, CircleCI, auto-deploy, public preview or WAF activation was performed.

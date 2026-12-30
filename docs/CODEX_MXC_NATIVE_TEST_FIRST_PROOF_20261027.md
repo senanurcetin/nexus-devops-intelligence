@@ -37,7 +37,7 @@
 
 ## Özgün katkı ve PR kapsamı
 
-Bu çalışma **yerel bağımsız eğitim deneyi** olarak korundu; bu branch'teki kaynak düzeltmesi, daha önce [PR #90](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90) ile ana dala alınan hatayı tekrar çözdüğü için gereksiz ikinci bir kod PR'ı açılmadı. Birleştirilmiş [PR #92](https://github.com/senanurcetin/nexus-devops-intelligence/pull/92) ise başka bir önceki Codex kaynak-inceleme oturumuna ait altı ek test vakasını içeriyordu.
+Bu çalışma **yerel bağımsız eğitim deneyi** olarak korundu; bu branch'teki kaynak düzeltmesi, daha önce [PR #90](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/90) ile ana dala alınan hatayı tekrar çözdüğü için gereksiz ikinci bir kod PR'ı açılmadı. Birleştirilmiş [PR #92](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/92) ise başka bir önceki Codex kaynak-inceleme oturumuna ait altı ek test vakasını içeriyordu.
 
 **Bu belge, yerel Codex CLI uygulama kanıtının kamuya açık ve gizlilik açısından arındırılmış özetidir.** Ham yerel Codex logları, kullanıcı profili ve oturum bilgileri kamuya açılmadı. Video kaydı, gerçek NVDA/VoiceOver kabulü, Ubuntu Docker testi veya Vercel Production/Preview yayımlaması bu çalışmanın sonucu değildir.
 

@@ -1,6 +1,6 @@
 # NEXUSENA Community — version and installation acceptance
 
-**Status — 18 October 2026: UNRELEASED / NO-GO.** The source manifests declare `0.2.0` for the separate Action/CLI release track (below), but a manifest value is **not** a Git tag, GitHub Release, tested Docker image, or approved installer. No Community release has been published. Draft [PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) and [OS acceptance issue #81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) remain open. Hosted Vercel Preview/Production approvals are separate.
+**Status — 18 October 2026: UNRELEASED / NO-GO.** The source manifests declare `0.2.0` for the separate Action/CLI release track (below), but a manifest value is **not** a Git tag, GitHub Release, tested Docker image, or approved installer. No Community release has been published. Draft [PR #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80) and [OS acceptance issue #81](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/81) remain open. Hosted Vercel Preview/Production approvals are separate.
 
 ## Action/CLI release track (added 4 November 2026)
 
@@ -19,8 +19,8 @@ The `action.yml` GitHub Action and the `nexusena-commit-checks` CLI are released
 The following checkout is for inspecting an **unreleased draft**, not a recommendation to deploy it as a public service:
 
 ```sh
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 git fetch origin feat/community-localhost-docker-20261015
 git checkout --detach <reviewed-full-40-character-commit-sha>
 git rev-parse HEAD

@@ -1,7 +1,7 @@
 # R1 — Clean current-main source QA and immutable release candidate (offline)
 
 **Date:** 14 October 2026 (Europe/Istanbul).
-**Repository:** senanurcetin/nexus-devops-intelligence.
+**Repository:** senanurcetin/nexusena-devops-intelligence.
 **Exact 40-character code and docs SHA tested:** `2df2ea635fd57b0d9f4d852818f6de55e0f1e3ce`.
 **Status:** R1 **DONE_OFFLINE**, not a deployed / owner-approved release candidate.
 **Change type since previous source verification:** PR #61 fixed the manual protected Redis diagnostic, with no application client/runtime modification. This record explicitly reruns the whole available QA suite on the merged `main`, not merely the older PR branch.

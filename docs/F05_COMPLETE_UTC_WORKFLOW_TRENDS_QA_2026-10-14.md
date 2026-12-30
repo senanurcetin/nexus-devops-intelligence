@@ -53,4 +53,4 @@ Source `3dfebd4e9754df2152f1fae241353910de846040` in isolated **Node 24 temporar
 
 - GitHub branch/PR only until merged; no CI, CircleCI, paid services, Git auto-deploy, actual Vercel API/Redis origin load, env/secret inspection, SSO bypass, WAF changes or Production deployment.
 - Existing protected Preview app version **`599ced7`**, Production app **`74cd0e3`** remain older and **do not include F-01–F-05** until separately authorized and pinned deployment.
-- R-04 owner-authenticated Preview visual runtime acceptance; R-05 real human Safari/device/screen-reader signoff; R-06 live independent Vercel Redis proof issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) are **open**. Owner deferred additional screenshots.
+- R-04 owner-authenticated Preview visual runtime acceptance; R-05 real human Safari/device/screen-reader signoff; R-06 live independent Vercel Redis proof issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) are **open**. Owner deferred additional screenshots.

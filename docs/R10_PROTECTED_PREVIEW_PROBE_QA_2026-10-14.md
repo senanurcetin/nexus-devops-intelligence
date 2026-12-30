@@ -24,4 +24,4 @@ In the disposable Node 24 Linux sandbox, checked out **3779071524633694157adc05b
 ## Kept open
 R2/G02 owner account usage; R3 WebKit compatible host, Safari and human access; R6/G03 owner-approved exact-SHA SSO Preview; R7/G04 bounded live acceptance; R9/G06 actual independent Vercel function instances and real Redis evidence in issue #7; R12/G07 separate Production authorization. No paid features/CI changes.
 
-**Source evidence:** [PR #57 strict API](https://github.com/senanurcetin/nexus-devops-intelligence/pull/57), [current release plan](NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md), [Redis issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+**Source evidence:** [PR #57 strict API](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/57), [current release plan](NEXUSENA_MASTER_REMEDIATION_PLAN_2026-10-14.md), [Redis issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).

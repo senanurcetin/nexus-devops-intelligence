@@ -1,6 +1,6 @@
 # G06 — All five public API routes must fail closed on Redis
 
-**Date:** 2026-10-15 · **Only project:** senanurcetin/nexus-devops-intelligence.
+**Date:** 2026-10-15 · **Only project:** senanurcetin/nexusena-devops-intelligence.
 **Executable source SHA:** `3c7ad3e348d71cdea8bdf90b8cbc63bb2624c4f3`.
 **Scope:** source-only endpoint safety regression, **NOT** actual two-Vercel-instance proof.
 

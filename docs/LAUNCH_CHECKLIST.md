@@ -16,7 +16,7 @@ Rule for every item: one PR, tests and CI green before merge, evidence (PR, run 
 | L7 | Image vulnerability scan (Trivy) in CI, inherited Debian CVEs documented | #183 | Done | #212, [note](IMAGE_VULNERABILITY_NOTE_2026-12-17.md) |
 | L8 | Pending dependency updates merged | #205 #206 | Done | #205, #206 |
 | L9 | README quick start (5 minutes, Docker and Action) and links to pricing and support | - | Done | #213 |
-| L10 | Release v0.4.0: changelog, tag on the exact green SHA, GitHub release notes with evidence links | - | Done | [v0.4.0](https://github.com/senanurcetin/nexus-devops-intelligence/releases/tag/v0.4.0) on `37f8b1d` |
+| L10 | Release v0.4.0: changelog, tag on the exact green SHA, GitHub release notes with evidence links | - | Done | [v0.4.0](https://github.com/senanurcetin/nexusena-devops-intelligence/releases/tag/v0.4.0) on `37f8b1d` |
 
 ## Owner items (cannot be closed by engineering alone)
 

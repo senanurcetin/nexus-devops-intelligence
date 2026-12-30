@@ -1,7 +1,7 @@
 # G06 — Preview Redis test must never claim independent-instance PASS from same-client requests
 
 **Inspection date:** 14 October 2026 (Europe/Istanbul).  
-**Repository:** `senanurcetin/nexus-devops-intelligence`.  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact executable source QA SHA:** `cc4e97de83a807cdb2a016509de7bff215bbdcce`.  
 **Status:** G06 **test-harness security defect DONE_OFFLINE**; G06 independent **real Vercel function instances still OPEN**.
 
@@ -12,7 +12,7 @@ Prior `scripts/verify-protected-redis-preview.mjs` could:
 2. Begin **21** real Actions/PR API reads with only `--confirm-21-request-test`, despite the owner's earlier explicit exclusion of live Redis stress and despite shared Free resource limits.
 3. Return `{state:'passed', crossInstanceVerified:false}` after 20 same-client `200` responses followed by one Redis-attributed `429`. Such a sequence may establish a Redis-origin admission decision for **one requesting client**, but **cannot** establish that two independently identified Vercel serverless instances enforce one shared budget.
 
-These were **test harness permission and evidence integrity defects**, not a claim that the real Redis limiter has failed in Production. The script's old `passed` output could be mistakenly read as closing [P0 Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+These were **test harness permission and evidence integrity defects**, not a claim that the real Redis limiter has failed in Production. The script's old `passed` output could be mistakenly read as closing [P0 Issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 
 ## Repair
 

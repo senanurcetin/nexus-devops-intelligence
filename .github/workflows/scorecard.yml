@@ -1,7 +1,7 @@
 name: OpenSSF Scorecard
 
 # Supply-chain security analysis. Results appear in the Security tab and on
-# https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexus-devops-intelligence
+# https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexusena-devops-intelligence
 on:
   branch_protection_rule:
   schedule:

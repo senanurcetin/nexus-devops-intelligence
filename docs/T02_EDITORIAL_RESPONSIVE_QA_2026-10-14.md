@@ -2,7 +2,7 @@
 
 **Date:** 14 October 2026 (Europe/Istanbul)  
 **Exact tested source (application + fixture runner):** `67a7d1b838c088e6a615967454b332530934a70e`. Subsequent documentation-only changes do not alter that application source.  
-**Status:** Visual-system engineering and local Chromium verification **completed**; **human aesthetic review, Safari/real devices and protected live Preview are still open**. See [release plan](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md) and [Issue #49](https://github.com/senanurcetin/nexus-devops-intelligence/issues/49).
+**Status:** Visual-system engineering and local Chromium verification **completed**; **human aesthetic review, Safari/real devices and protected live Preview are still open**. See [release plan](NEXUSENA_CURRENT_RELEASE_WORK_PLAN_2026-10-14.md) and [Issue #49](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/49).
 
 ## Design and evidence requirements
 
