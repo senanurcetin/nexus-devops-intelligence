@@ -87,14 +87,14 @@ To use it in a Jarvis process: build the gateway with `registry=devops_registry(
 
 ## Auto-start (Windows, per user, no admin)
 
-`ops/windows/` holds four scripts. `Install-NexusenaDevopsAutostart.ps1 -StartNow` registers the scheduled task `NEXUSENA-DevOps-Local`:
+`ops/windows/` holds four scripts. `Install-NexusDevopsAutostart.ps1 -StartNow` registers the scheduled task `NEXUS-DevOps-Local`:
 current user, `Limited` run level, hidden, triggers = logon plus a 10-minute repetition safety net, `MultipleInstances=IgnoreNew`.
-`Start-NexusenaDevops.ps1` binds `127.0.0.1` only (no parameter changes that), builds once if needed, refuses to start when the port is held
+`Start-NexusDevops.ps1` binds `127.0.0.1` only (no parameter changes that), builds once if needed, refuses to start when the port is held
 by something else, exits at once when the service is already healthy, and supervises `next start` itself (restart after 5 s, at most
 8 starts per 10 minutes). The supervision lives in the script because Task Scheduler's "restart on failure" did **not** restart the task
-when the action merely exited non-zero (observed here: the task went back to `Ready` with result `0xFFFFFFFF`). `Test-NexusenaDevops.ps1`
-is a read-only status check: task state and triggers, loopback-only listener, health 200, and whether the served `.next` build is older than the latest commit that touches the app (src, public, lockfile, Next config; `STALE` is reported but does not fail the check); exit code 0 only when the task exists, the listener is loopback-only and health is 200. `-Repository owner/name` also runs one digest. `Uninstall-NexusenaDevopsAutostart.ps1` removes the task and
-stops the service. Logs: `%LOCALAPPDATA%\NEXUSENA\devops\logs\service.log` (UTF-8, rotated at 5 MB). Not tested: an actual reboot/logon.
+when the action merely exited non-zero (observed here: the task went back to `Ready` with result `0xFFFFFFFF`). `Test-NexusDevops.ps1`
+is a read-only status check: task state and triggers, loopback-only listener, health 200, and whether the served `.next` build is older than the latest commit that touches the app (src, public, lockfile, Next config; `STALE` is reported but does not fail the check); exit code 0 only when the task exists, the listener is loopback-only and health is 200. `-Repository owner/name` also runs one digest. `Uninstall-NexusDevopsAutostart.ps1` removes the task and
+stops the service. Logs: `%LOCALAPPDATA%\NEXUS\devops\logs\service.log` (UTF-8, rotated at 5 MB). Not tested: an actual reboot/logon.
 
 ## MCP details (checked against the MCP specification, 2025-06-18 and later)
 
@@ -124,7 +124,7 @@ stops the service. Logs: `%LOCALAPPDATA%\NEXUSENA\devops\logs\service.log` (UTF-
 
 ## Auto-start (Linux, systemd user service, no root)
 
-`ops/linux/install-user-service.sh [--port 3000]` writes `~/.config/systemd/user/nexusena-devops.service` (loopback `127.0.0.1` only, `Restart=on-failure` after 5 s, at most 8 starts per 10 minutes) and enables it; `ops/linux/uninstall-user-service.sh` removes it. `ops/linux/start-nexusena-devops.sh` exits 0 if the port is already healthy, exits 3 if another program holds the port, and builds once if no production build exists. Logs: `journalctl --user -u nexusena-devops`. The service stops at logout unless an administrator runs `sudo loginctl enable-linger <user>` (the scripts never run sudo). Tested only under WSL2 Ubuntu so far (see COMMERCIAL_READINESS_2026-10-29.md).
+`ops/linux/install-user-service.sh [--port 3000]` writes `~/.config/systemd/user/nexus-devops.service` (loopback `127.0.0.1` only, `Restart=on-failure` after 5 s, at most 8 starts per 10 minutes) and enables it; `ops/linux/uninstall-user-service.sh` removes it. `ops/linux/start-nexus-devops.sh` exits 0 if the port is already healthy, exits 3 if another program holds the port, and builds once if no production build exists. Logs: `journalctl --user -u nexus-devops`. The service stops at logout unless an administrator runs `sudo loginctl enable-linger <user>` (the scripts never run sudo). Tested only under WSL2 Ubuntu so far (see COMMERCIAL_READINESS_2026-10-29.md).
 
 ## Repeated failure signals in the digest handoff
 
@@ -137,13 +137,13 @@ The same field may also contain a `## Change impact signals (sample-bound)` sect
 Two read-only routes reach Jarvis. The direct MCP adapter above (`npm run jarvis:mcp`) serves any MCP client on the same PC. The
 Jarvis gateway route adds a signed lease, the Policy Engine and an audit log, and exposes the same digest as the opt-in tool
 `devops.repo_digest` (Jarvis branch `feat/devops-registry-20261030`, landed on trunk as `502f4c6`; `devops_serve.py` is the entry point).
-`default_registry()` and the stock `nexusena-gateway` CLI are unchanged: a lease only sees the tool when it names `devops.repo_digest`
+`default_registry()` and the stock `nexus-gateway` CLI are unchanged: a lease only sees the tool when it names `devops.repo_digest`
 AND the process was started through `devops_serve`.
 
 ```
 python -m nexus_jarvis.gateway keygen --secret-file GATEWAY.key                       # once; never commit or print it
 python -m nexus_jarvis.gateway issue --secret-file GATEWAY.key --out LEASE.json --lease-id devops-1 \
-    --role-id INF-04 --project-id nexusena-devops --data-class public --tool devops.repo_digest --max-calls 20 --minutes 60
+    --role-id INF-04 --project-id nexus-devops --data-class public --tool devops.repo_digest --max-calls 20 --minutes 60
 python -m nexus_jarvis.gateway.devops_serve --manifest LEASE.json --secret-file GATEWAY.key --audit AUDIT.jsonl \
     --devops-root C:\NEXUS-AI\nexus-devops-intelligence
 ```

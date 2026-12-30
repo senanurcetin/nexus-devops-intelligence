@@ -2,11 +2,11 @@
 .SYNOPSIS
   Starts the NEXUSENA DevOps Intelligence Community service on loopback only (127.0.0.1) and keeps it in the foreground.
 .DESCRIPTION
-  Intended to be launched by the per-user logon task (see Install-NexusenaDevopsAutostart.ps1) but safe to run by hand.
+  Intended to be launched by the per-user logon task (see Install-NexusDevopsAutostart.ps1) but safe to run by hand.
   - Binds 127.0.0.1 only; there is no parameter to change the bind address.
   - Exits 0 without starting a second copy when the port already answers.
   - Builds once if no production build exists.
-  - Writes a size-rotated log to %LOCALAPPDATA%\NEXUSENA\devops\logs. No secrets are read or written.
+  - Writes a size-rotated log to %LOCALAPPDATA%\NEXUS\devops\logs. No secrets are read or written.
 #>
 [CmdletBinding()]
 param(
@@ -17,7 +17,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path }
 if (-not $NodePath) { $NodePath = (Get-Command node -ErrorAction Stop).Source }
-$logDir = Join-Path $env:LOCALAPPDATA 'NEXUSENA\devops\logs'
+$logDir = Join-Path $env:LOCALAPPDATA 'NEXUS\devops\logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir 'service.log'
 if ((Test-Path $log) -and (Get-Item $log).Length -gt 5MB) { Move-Item -Force $log "$log.1" }

@@ -60,7 +60,7 @@ jobs:
           platforms: linux/amd64
           load: true
           pull: true
-          tags: nexusena-devops-community:scan
+          tags: nexus-devops-community:scan
           cache-to: type=gha,mode=max
           cache-from: type=gha
 
@@ -68,7 +68,7 @@ jobs:
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" \
             image --scanners vuln --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
-            nexusena-devops-community:scan
+            nexus-devops-community:scan
 
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -136,7 +136,7 @@ jobs:
         run: |
           docker logout ghcr.io || true
           docker pull "$IMAGE@${{ needs.publish.outputs.digest }}"
-          docker tag "$IMAGE@${{ needs.publish.outputs.digest }}" nexusena-devops-community:local
+          docker tag "$IMAGE@${{ needs.publish.outputs.digest }}" nexus-devops-community:local
 
       - name: Verify the attestation
         env:
@@ -147,7 +147,7 @@ jobs:
         run: |
           docker compose up -d --no-build
           for _ in $(seq 1 60); do
-            s=$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q nexusena)" 2>/dev/null || true)
+            s=$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q nexus)" 2>/dev/null || true)
             [ "$s" = healthy ] && break
             sleep 2
           done

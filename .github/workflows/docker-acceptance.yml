@@ -69,7 +69,7 @@ jobs:
           run_trivy() {
             docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
               -v "$PWD/trivy:/out" -v trivy-cache:/root/.cache "$TRIVY_IMAGE" \
-              image --scanners vuln --quiet "$@" nexusena-devops-community:local
+              image --scanners vuln --quiet "$@" nexus-devops-community:local
           }
           run_trivy --format json -o /out/report.json
           run_trivy --format sarif -o /out/report.sarif
@@ -87,7 +87,7 @@ jobs:
 
       - name: Verify report identity and freshness
         run: |
-          id=$(docker image inspect -f '{{.Id}}' nexusena-devops-community:local)
+          id=$(docker image inspect -f '{{.Id}}' nexus-devops-community:local)
           sha=$(sha256sum trivy/report.json | cut -d' ' -f1)
           set +e
           node scripts/verify-community-vulnerability-report.mjs \
@@ -107,4 +107,4 @@ jobs:
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             -v trivy-cache:/root/.cache "$TRIVY_IMAGE" image --scanners vuln --quiet \
-            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 nexusena-devops-community:local
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 nexus-devops-community:local

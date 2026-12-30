@@ -11,7 +11,7 @@ import { resolve } from 'node:path';
 import { verifyCommunityLocalhost } from './verify-community-localhost.mjs';
 
 const COMPOSE_FILE = 'compose.yaml';
-const EXPECTED_IMAGE = 'nexusena-devops-community:local';
+const EXPECTED_IMAGE = 'nexus-devops-community:local';
 // Matches the executable and healthcheck in the reviewed Dockerfile / compose.yaml.
 // Checking only State.Health=healthy is unsafe: an overridden check can return
 // success without ever probing the NEXUSENA application.
@@ -36,8 +36,8 @@ export function parseEngineVersion(raw) {
 
 export function verifyComposeConfig(doc) {
   assert.ok(doc && typeof doc === 'object', 'Invalid Compose configuration');
-  assert.deepEqual(Object.keys(doc.services || {}).sort(), ['nexusena'], 'Unexpected Compose services');
-  const service = doc.services.nexusena;
+  assert.deepEqual(Object.keys(doc.services || {}).sort(), ['nexus'], 'Unexpected Compose services');
+  const service = doc.services.nexus;
   // Compose config is validated before Docker inspect. Do not accept an
   // overridden image, Dockerfile or build context, or injection of environment
   // files/commands, even when a running container happens to look healthy.
@@ -205,7 +205,7 @@ export async function verifyCommunityRuntime({
   const engine = parseEngineVersion(docker(['version', '--format', '{{.Server.Version}}']));
   const composeArgs = ['compose', '-f', COMPOSE_FILE];
   verifyComposeConfig(JSON.parse(docker([...composeArgs, 'config', '--format', 'json'])));
-  const containerId = docker([...composeArgs, 'ps', '-q', 'nexusena']);
+  const containerId = docker([...composeArgs, 'ps', '-q', 'nexus']);
   if (!/^[a-f0-9]{12,64}$/i.test(containerId)) {
     throw new Error('Expected exactly one existing NEXUSENA container.');
   }
@@ -219,7 +219,7 @@ export async function verifyCommunityRuntime({
     'image', 'inspect', '--format', '{{json .}}', EXPECTED_IMAGE,
   ]));
   verifyImageIdentity(inspected, taggedImage);
-  assert.equal(docker([...composeArgs, 'port', 'nexusena', '3000']),
+  assert.equal(docker([...composeArgs, 'port', 'nexus', '3000']),
     '127.0.0.1:3000', 'Docker Compose reports a non-localhost published port');
   const requests = await verifyCommunityLocalhost({ port: 3000, fetchImpl });
   assert.equal(requests.length, 6);

@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Removes the NEXUSENA-DevOps-Local logon task and stops the service it started. Leaves the repository and logs untouched.
+  Removes the NEXUS-DevOps-Local logon task and stops the service it started. Leaves the repository and logs untouched.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param([ValidateRange(1024, 65535)][int]$Port = 3000)
-$taskName = 'NEXUSENA-DevOps-Local'
+$taskName = 'NEXUS-DevOps-Local'
 if (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue) {
   if ($PSCmdlet.ShouldProcess($taskName, 'Stop and unregister')) {
     Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue

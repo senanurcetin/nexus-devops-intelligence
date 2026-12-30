@@ -10,7 +10,7 @@
 param([int]$Port = 3000, [string]$Repository = '')
 $ok = $true
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot '..\..')
-$t = Get-ScheduledTask -TaskName 'NEXUSENA-DevOps-Local' -ErrorAction SilentlyContinue
+$t = Get-ScheduledTask -TaskName 'NEXUS-DevOps-Local' -ErrorAction SilentlyContinue
 "task: " + $(if ($t) { "$($t.State)" } else { 'not registered' })
 if (-not $t) { $ok = $false } else {
   $trig = ($t.Triggers | ForEach-Object { $_.CimClass.CimClassName -replace '^MSFT_Task', '' -replace 'Trigger$', '' }) -join '+'

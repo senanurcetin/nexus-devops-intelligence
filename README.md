@@ -84,7 +84,7 @@ git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
 cd nexus-devops-intelligence
 git checkout v0.5.0
 docker compose up -d --build
-docker compose port nexusena 3000   # must print 127.0.0.1:3000
+docker compose port nexus 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
 ```
 
@@ -92,7 +92,7 @@ Or skip the build and use the published image (linux/amd64 and linux/arm64, SBOM
 
 ```bash
 docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0
-docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexusena-devops-community:local
+docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexus-devops-community:local
 docker compose up -d --no-build   # run inside the v0.5.0 checkout, which holds compose.yaml
 gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 --repo senanurcetin/nexus-devops-intelligence   # optional
 ```

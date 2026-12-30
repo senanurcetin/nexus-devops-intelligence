@@ -7,8 +7,8 @@ const probe = "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status =
 const healthcheck = ['CMD', '/nodejs/bin/node', '-e', probe];
 const containerId = 'c'.repeat(64);
 const compose = {
-  services: { nexusena: {
-    image: 'nexusena-devops-community:local',
+  services: { nexus: {
+    image: 'nexus-devops-community:local',
     build: { context: process.cwd(), dockerfile: 'Dockerfile' },
     init: true, healthcheck: { test: healthcheck },
     ports: [{ host_ip: '127.0.0.1', target: 3000, published: '3000' }],
@@ -19,13 +19,13 @@ const compose = {
 const runtime = {
   State: { Running: true, Health: { Status: 'healthy' } },
   Config: {
-    Image: 'nexusena-devops-community:local', Cmd: ['server.js'],
+    Image: 'nexus-devops-community:local', Cmd: ['server.js'],
     Healthcheck: { Test: healthcheck },
     User: '65532',
     Env: ['PATH=/bin', 'NODE_ENV=production', 'NEXT_TELEMETRY_DISABLED=1'],
   },
   HostConfig: {
-    Init: true, Privileged: false, ReadonlyRootfs: true, NetworkMode: 'nexusena_default',
+    Init: true, Privileged: false, ReadonlyRootfs: true, NetworkMode: 'nexus_default',
     CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'],
     PortBindings: { '3000/tcp': [{ HostIp: '127.0.0.1', HostPort: '3000' }] },
   },
@@ -49,7 +49,7 @@ test('Compose rejects disabled/spoofed healthcheck and disabled init', () => {
     service => { delete service.healthcheck; },
   ]) {
     const doc = clone(compose);
-    change(doc.services.nexusena);
+    change(doc.services.nexus);
     assert.throws(() => verifyComposeConfig(doc));
   }
 });
@@ -73,7 +73,7 @@ test('Docker inspect rejects stale image, unexpected command, or forged healthch
 
 test('spoofed Compose healthcheck fails before inspecting the container or HTTP', async () => {
   const doc = clone(compose);
-  doc.services.nexusena.healthcheck.test = ['CMD', 'true'];
+  doc.services.nexus.healthcheck.test = ['CMD', 'true'];
   const calls = [];
   const docker = args => {
     calls.push(args);

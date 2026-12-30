@@ -2,7 +2,7 @@
 .SYNOPSIS
   Registers a per-user, non-elevated logon task that keeps the local NEXUSENA DevOps service running.
 .DESCRIPTION
-  Task name: NEXUSENA-DevOps-Local. Runs as the current user (no admin, no stored password), hidden, supervises the process (restart after 5 s, storm guard) and never runs two copies. Reversible with Uninstall-NexusenaDevopsAutostart.ps1. Supports -WhatIf.
+  Task name: NEXUS-DevOps-Local. Runs as the current user (no admin, no stored password), hidden, supervises the process (restart after 5 s, storm guard) and never runs two copies. Reversible with Uninstall-NexusDevopsAutostart.ps1. Supports -WhatIf.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -10,8 +10,8 @@ param(
   [switch]$StartNow
 )
 $ErrorActionPreference = 'Stop'
-$taskName = 'NEXUSENA-DevOps-Local'
-$script = Join-Path $PSScriptRoot 'Start-NexusenaDevops.ps1'
+$taskName = 'NEXUS-DevOps-Local'
+$script = Join-Path $PSScriptRoot 'Start-NexusDevops.ps1'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $node = (Get-Command node -ErrorAction Stop).Source
 if (-not (Test-Path (Join-Path $repo 'node_modules\next\dist\bin\next'))) { throw 'Run "npm ci --ignore-scripts" in the repository first.' }

@@ -7,7 +7,7 @@
 # Usage: scripts/docker-ubuntu-acceptance.sh accept|failure-modes
 set -euo pipefail
 
-IMAGE=nexusena-devops-community:local
+IMAGE=nexus-devops-community:local
 SUMMARY=${GITHUB_STEP_SUMMARY:-/dev/stdout}
 log() { printf '%s\n' "$*" | tee -a "$SUMMARY"; }
 fail() { log "FAIL: $*"; exit 1; }
@@ -15,14 +15,14 @@ fail() { log "FAIL: $*"; exit 1; }
 wait_healthy() {
   local id status
   for _ in $(seq 1 60); do
-    id=$(docker compose ps -q nexusena 2>/dev/null || true)
+    id=$(docker compose ps -q nexus 2>/dev/null || true)
     if [ -n "$id" ]; then
       status=$(docker inspect -f '{{.State.Health.Status}}' "$id" 2>/dev/null || true)
       [ "$status" = healthy ] && return 0
     fi
     sleep 2
   done
-  docker compose logs --tail 50 nexusena || true
+  docker compose logs --tail 50 nexus || true
   return 1
 }
 
@@ -52,7 +52,7 @@ accept() {
   fi
   log "- PASS: port 3000 not reachable on $ip"
 
-  docker compose restart nexusena
+  docker compose restart nexus
   wait_healthy || fail "container not healthy after restart"
   log "- PASS: healthy again after compose restart"
 }
@@ -76,18 +76,18 @@ failure_modes() {
   log "- PASS: busy port 3000 -> compose up fails with 'address already in use'"
 
   # 2. No network: the runtime needs no outbound access (no token, no Redis, no telemetry).
-  docker rm -f nexusena-offline >/dev/null 2>&1 || true
-  docker run -d --name nexusena-offline --network none --read-only --cap-drop ALL \
+  docker rm -f nexus-offline >/dev/null 2>&1 || true
+  docker run -d --name nexus-offline --network none --read-only --cap-drop ALL \
     --security-opt no-new-privileges:true "$IMAGE" >/dev/null
   local ok=0
   for _ in $(seq 1 30); do
-    if docker exec nexusena-offline /nodejs/bin/node -e \
+    if docker exec nexus-offline /nodejs/bin/node -e \
       "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"; then
       ok=1; break
     fi
     sleep 2
   done
-  docker rm -f nexusena-offline >/dev/null
+  docker rm -f nexus-offline >/dev/null
   [ "$ok" = 1 ] || fail "app did not serve / with --network none"
   log "- PASS: --network none -> app starts and serves / (GitHub lookups need network; the page explains it)"
 
