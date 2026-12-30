@@ -9,9 +9,10 @@
 - Response headers are `X-Nexusena-Rate-Limit-Source` and `X-Nexusena-Rate-Limit-Mode`.
 - Compose service `nexusena`, image `nexusena-devops-community`. Before updating a running Compose installation, run `docker compose down` with the old checkout, because the old container holds port 3000.
 - The repository is `senanurcetin/nexusena-devops-intelligence`. GitHub redirects old web and git addresses, but **not** the `uses:` line of a workflow: change it to `senanurcetin/nexusena-devops-intelligence@v0.6.0`.
-- Marketplace: the Action is listed as "NEXUSENA commit checks" (it was "NEXUS commit checks").
+- The Action's name is "NEXUSENA commit checks" (it was "NEXUS commit checks").
 - Images from 0.6.0 on are published to `ghcr.io/senanurcetin/nexusena-devops-intelligence`. The `0.4.0` and `0.5.0` images stay at `ghcr.io/senanurcetin/nexus-devops-intelligence`.
 - Windows task `NEXUSENA-DevOps-Local` and systemd unit `nexusena-devops.service`. The installers replace the old ones; tasks and units that are not reinstalled still start through the old script names.
+- Dependencies: two minor or patch updates (PR #234).
 
 ## 0.5.0 — 18 December 2026 — 3D signal scene, published images
 
