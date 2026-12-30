@@ -139,11 +139,11 @@ export default function NexusDeveloperPreview() {
     <main className="nexus-devops min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" aria-label="NEXUS Developer Intelligence home"
+          <Link href="/" aria-label="NEXUSENA Developer Intelligence home"
             className="nexus-devops-brand inline-flex items-center gap-3 text-white">
             <span className="nexus-devops-mark" aria-hidden="true">NX</span>
             <span className="nexus-devops-lockup">
-              <span className="nexus-devops-company">NEXUS</span>
+              <span className="nexus-devops-company">NEXUSENA</span>
               <span className="nexus-devops-sublabel">DEVOPS INTELLIGENCE</span>
             </span>
           </Link>
@@ -155,7 +155,7 @@ export default function NexusDeveloperPreview() {
 
         <div className="nexus-devops-hero mb-8 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <div>
-            <div className="nexus-devops-eyebrow mb-3">NEXUS / DEVELOPER INTELLIGENCE · 06</div>
+            <div className="nexus-devops-eyebrow mb-3">NEXUSENA / DEVELOPER INTELLIGENCE · 06</div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#4ea8ff]/30 bg-[#4ea8ff]/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-[#4ea8ff]">
               <ShieldCheck className="h-4 w-4" /> Public API · Read-only preview
             </div>
@@ -307,7 +307,7 @@ export default function NexusDeveloperPreview() {
             </div>
             <span role="status" className="sr-only">{pulls.data ? `Loaded ${pulls.data.inspected_prs} pull requests.` : pullsSlow ? 'Pull request checks are taking longer than usual. GitHub requests are limited to two at a time.' : pullsLoading ? 'Loading pull requests.' : ''}</span>
              {pullsSlow && pullsLoading && <p className="mx-5 mt-4 rounded-lg border border-amber-500/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-               Still waiting for GitHub PR details. NEXUS checks at most two at a time to reduce API load; the Actions panel remains usable.
+               Still waiting for GitHub PR details. NEXUSENA checks at most two at a time to reduce API load; the Actions panel remains usable.
              </p>}
             {pulls.error && <p className="m-5 flex gap-2 rounded-xl bg-rose-950/30 p-4 text-sm text-rose-300" role="alert">
               <AlertCircle className="h-4 w-4 shrink-0" />{pulls.error}</p>}

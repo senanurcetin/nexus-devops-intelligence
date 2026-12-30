@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'NEXUS DevOps Intelligence',
+  title: 'NEXUSENA DevOps Intelligence',
   description: 'Read-only CI activity and pull request intelligence for public GitHub repositories.',
 };
 

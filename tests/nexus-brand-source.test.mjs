@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 // Presentation regression only — no live API, CI quota or deployment calls.
-test('NEXUS dashboard keeps app functionality while using sapphire brand identity', () => {
+test('NEXUSENA dashboard keeps app functionality while using sapphire brand identity', () => {
   const page = readFileSync('src/app/page.tsx', 'utf8');
   const css = readFileSync('src/app/globals.css', 'utf8');
   for (const expected of ['nexus-devops', 'nexus-devops-hero', 'nexus-devops-card',
@@ -18,7 +18,7 @@ test('NEXUS dashboard keeps app functionality while using sapphire brand identit
   assert.ok(page.includes('nexus-devops-investigations'));
   assert.ok(page.includes('nexus-devops-eyebrow'));
   assert.ok(page.includes('nexus-devops-lockup'));
-  assert.ok(page.includes('NEXUS Developer Intelligence home'));
+  assert.ok(page.includes('NEXUSENA Developer Intelligence home'));
   assert.ok(page.includes('nexus-devops-evidence-note'));
   assert.ok(page.includes('nexus-devops-data-state'));
   assert.ok(page.includes('lastApiResponseAt'));
