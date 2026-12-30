@@ -94,7 +94,7 @@ by something else, exits at once when the service is already healthy, and superv
 8 starts per 10 minutes). The supervision lives in the script because Task Scheduler's "restart on failure" did **not** restart the task
 when the action merely exited non-zero (observed here: the task went back to `Ready` with result `0xFFFFFFFF`). `Test-NexusenaDevops.ps1`
 is a read-only status check: task state and triggers, loopback-only listener, health 200, and whether the served `.next` build is older than the latest commit that touches the app (src, public, lockfile, Next config; `STALE` is reported but does not fail the check); exit code 0 only when the task exists, the listener is loopback-only and health is 200. `-Repository owner/name` also runs one digest. `Uninstall-NexusenaDevopsAutostart.ps1` removes the task and
-stops the service. Logs: `%LOCALAPPDATA%\NEXUSENA\devops\logs\service.log` (or the older `NEXUS` folder, when it exists, until `NEXUSENA\.renamed` marks its move as finished) (UTF-8, rotated at 5 MB). Not tested: an actual reboot/logon.
+stops the service. Logs: `%LOCALAPPDATA%\NEXUSENA\devops\logs\service.log` (or the older `NEXUS` folder, when it exists, until `NEXUS\.renamed` marks its move as finished) (UTF-8, rotated at 5 MB). Not tested: an actual reboot/logon.
 
 ### Names used before the NEXUSENA rename
 
