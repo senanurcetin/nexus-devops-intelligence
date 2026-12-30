@@ -26,7 +26,7 @@ import {
 import { assessRepositoryRiskPosture } from '@/lib/nexusena-risk-posture';
 import { buildRepositoryShareUrl, canonicalRepositoryPageUrl, readRepositoryLink, normalizeRepositoryInput } from '@/lib/nexusena-repository-link';
 import { isPublicPrVerification, type PublicPrVerification } from '@/lib/nexusena-pr-evidence';
-import { isPublicCommitChecks, type PublicCommitChecks } from '@/lib/nexus-commit-checks-guard';
+import { isPublicCommitChecks, type PublicCommitChecks } from '@/lib/nexusena-commit-checks-guard';
 import { isPublicRunEvidence, type PublicRunEvidence } from '@/lib/nexusena-workflow-run-evidence';
 import { isPublicWorkflowTrend, type PublicWorkflowTrend } from '@/lib/nexusena-workflow-trends';
 
@@ -922,7 +922,7 @@ export default function NexusenaDeveloperPreview() {
         </section>
 
         <div id="intelligence" className="nexusena-devops-section mb-3 mt-9">02 / Source intelligence / sampled</div>
-        <div className="nexus-devops-intelligence-grid">
+        <div className="nexusena-devops-intelligence-grid">
           <section className="nexusena-devops-insights rounded-2xl p-5 sm:p-6" aria-labelledby="workflow-insights-title">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>

@@ -11,7 +11,7 @@ export type PublicCommitCheckItem = {
   inspection_hint: string;
 };
 export type PublicCommitChecks = {
-  schema: 'nexus.devops.commit-checks/v1';
+  schema: (typeof SCHEMAS)[number];
   generated_at_utc: string;
   repository: string;
   commit_sha: string;
@@ -24,6 +24,8 @@ export type PublicCommitChecks = {
   items: PublicCommitCheckItem[];
   limitations: string[];
 };
+// Responses cached before the NEXUSENA rename still carry the second id; the fields are the same.
+const SCHEMAS = ['nexusena.devops.commit-checks/v1', 'nexus.devops.commit-checks/v1'] as const;
 type SourceState = 'verified' | 'rate_limited' | 'not_found' | 'unavailable' | 'invalid';
 const SOURCE_STATES = ['verified', 'rate_limited', 'not_found', 'unavailable', 'invalid'];
 const COVERAGE = ['both_sources', 'checks_only', 'commit_statuses_only', 'none'];
@@ -42,7 +44,7 @@ export function isPublicCommitChecks(
   const d = obj(value);
   const sources = obj(d?.sources), truncated = obj(d?.truncated), counts = obj(d?.counts);
   if (!d || !sources || !truncated || !counts ||
-      d.schema !== 'nexus.devops.commit-checks/v1' ||
+      !(SCHEMAS as readonly unknown[]).includes(d.schema) ||
       d.repository !== repository || d.commit_sha !== sha.toLowerCase() ||
       !str(d.generated_at_utc, 40) || !str(d.observed_state, 60) ||
       !SOURCE_STATES.includes(sources.checks as string) ||

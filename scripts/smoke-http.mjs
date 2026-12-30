@@ -5,11 +5,11 @@
  * requests are sampled, may be rate limited, and incur no billed CI minutes.
  *
  * Start the application separately with `npm run start`; then execute
- * `npm run smoke:http`. Set NEXUS_BASE_URL for a reviewed preview URL.
+ * `npm run smoke:http`. Set NEXUSENA_BASE_URL for a reviewed preview URL.
  */
 import assert from 'node:assert/strict';
 
-const base = new URL(process.env.NEXUS_BASE_URL ?? 'http://127.0.0.1:3000');
+const base = new URL(process.env.NEXUSENA_BASE_URL ?? 'http://127.0.0.1:3000');
 if (!['https:', 'http:'].includes(base.protocol) ||
     (base.protocol === 'http:' && !['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)) ||
     base.username || base.password || base.search || base.hash || base.pathname !== '/') {

@@ -127,7 +127,7 @@ test('Q-05: upstream PR list rate limit must prevent all 5 detail requests and a
   }, async calls => {
     const r = await prsGET(request('prs'));
     assert.equal(r.status, 429);
-    assert.equal(r.headers.get('x-nexus-rate-limit-source'), 'github-upstream');
+    assert.equal(r.headers.get('x-nexusena-rate-limit-source'), 'github-upstream');
     assert.equal(r.headers.get('retry-after'), '47');
     assert.equal(r.headers.get('cache-control'), 'no-store');
     assert.equal(calls.redis.length, 1);

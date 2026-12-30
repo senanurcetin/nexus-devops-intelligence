@@ -9,11 +9,11 @@ import {
 const approvedHealthcheck = ['CMD', '/nodejs/bin/node', '-e', "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"];
 const id = 'c'.repeat(64);
 const imageId = 'sha256:' + 'a'.repeat(64);
-const taggedImage = { Id: imageId, RepoTags: ['nexus-devops-community:local'] };
+const taggedImage = { Id: imageId, RepoTags: ['nexusena-devops-community:local'] };
 const compose = {
   services: {
-    nexus: {
-      image: 'nexus-devops-community:local',
+    nexusena: {
+      image: 'nexusena-devops-community:local',
       init: true, healthcheck: { test: approvedHealthcheck },
       build: { context: process.cwd(), dockerfile: 'Dockerfile' },
       ports: [{ host_ip: '127.0.0.1', target: 3000, published: '3000' }],
@@ -27,7 +27,7 @@ const compose = {
 const inspection = {
   Image: imageId,
   State: { Running: true, Health: { Status: 'healthy' } },
-  Config: { Image: 'nexus-devops-community:local', Cmd: ['server.js'],
+  Config: { Image: 'nexusena-devops-community:local', Cmd: ['server.js'],
     Healthcheck: { Test: approvedHealthcheck },
     User: 'node', Env: [
     'PATH=/usr/local/sbin:/usr/local/bin',
@@ -36,7 +36,7 @@ const inspection = {
     'NODE_ENV=production', 'NEXT_TELEMETRY_DISABLED=1',
   ] },
   HostConfig: {
-    Privileged: false, ReadonlyRootfs: true, Init: true, NetworkMode: 'nexus_default',
+    Privileged: false, ReadonlyRootfs: true, Init: true, NetworkMode: 'nexusena_default',
     CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'],
     PortBindings: { '3000/tcp': [{ HostIp: '127.0.0.1', HostPort: '3000' }] },
   },
@@ -52,12 +52,12 @@ function fixtures({ engine = '28.5.0', config = compose, container = inspection,
     const line = args.join(' ');
     if (line === 'version --format {{.Server.Version}}') return engine;
     if (line === 'compose -f compose.yaml config --format json') return JSON.stringify(config);
-    if (line === 'compose -f compose.yaml ps -q nexus') return containerId;
+    if (line === 'compose -f compose.yaml ps -q nexusena') return containerId;
     if (line === 'inspect --format {{json .}} ' + id) return JSON.stringify(container);
-    if (line === 'image inspect --format {{json .}} nexus-devops-community:local') {
+    if (line === 'image inspect --format {{json .}} nexusena-devops-community:local') {
       return JSON.stringify(image);
     }
-    if (line === 'compose -f compose.yaml port nexus 3000') return port;
+    if (line === 'compose -f compose.yaml port nexusena 3000') return port;
     throw new Error('Unexpected Docker command: ' + line);
   };
   let fetches = 0;
@@ -103,27 +103,27 @@ test('Engine 27 and unverifiable engine versions stop before any inspection or H
 
 test('Compose rejects public port, extra services, credentials and privilege escalation before inspect', async () => {
   const cases = [
-    x => { x.services.nexus.ports[0].host_ip = '0.0.0.0'; },
-    x => { x.services.nexus.ports.push({ host_ip: '::', target: 3000, published: 3000 }); },
-    x => { x.services.nexus.ports[0].published = 8080; },
+    x => { x.services.nexusena.ports[0].host_ip = '0.0.0.0'; },
+    x => { x.services.nexusena.ports.push({ host_ip: '::', target: 3000, published: 3000 }); },
+    x => { x.services.nexusena.ports[0].published = 8080; },
     x => { x.services.sidecar = {}; },
-    x => { x.services.nexus.volumes = ['/root:/data']; },
-    x => { x.services.nexus.privileged = true; },
-    x => { x.services.nexus.read_only = false; },
-    x => { x.services.nexus.cap_drop = []; },
-    x => { x.services.nexus.environment.GITHUB_TOKEN = 'not-a-real-token'; },
-    x => { x.services.nexus.image = 'untrusted/other:latest'; },
-    x => { x.services.nexus.build.context = '/tmp/other-source'; },
-    x => { x.services.nexus.build.dockerfile = 'Dockerfile.override'; },
-    x => { x.services.nexus.build.args = { LEAK: 'synthetic-test-value' }; },
-    x => { x.services.nexus.build.ssh = ['default']; },
-    x => { x.services.nexus.build.dockerfile_inline = 'FROM scratch'; },
-    x => { x.services.nexus.env_file = ['.env']; },
-    x => { x.services.nexus.command = ['node', 'different.js']; },
-    x => { x.services.nexus.entrypoint = ['other-entrypoint']; },
-    x => { x.services.nexus.user = 'root'; },
-    x => { x.services.nexus.secrets = ['test-secret']; },
-    x => { x.services.nexus.configs = ['unsafe-config']; },
+    x => { x.services.nexusena.volumes = ['/root:/data']; },
+    x => { x.services.nexusena.privileged = true; },
+    x => { x.services.nexusena.read_only = false; },
+    x => { x.services.nexusena.cap_drop = []; },
+    x => { x.services.nexusena.environment.GITHUB_TOKEN = 'not-a-real-token'; },
+    x => { x.services.nexusena.image = 'untrusted/other:latest'; },
+    x => { x.services.nexusena.build.context = '/tmp/other-source'; },
+    x => { x.services.nexusena.build.dockerfile = 'Dockerfile.override'; },
+    x => { x.services.nexusena.build.args = { LEAK: 'synthetic-test-value' }; },
+    x => { x.services.nexusena.build.ssh = ['default']; },
+    x => { x.services.nexusena.build.dockerfile_inline = 'FROM scratch'; },
+    x => { x.services.nexusena.env_file = ['.env']; },
+    x => { x.services.nexusena.command = ['node', 'different.js']; },
+    x => { x.services.nexusena.entrypoint = ['other-entrypoint']; },
+    x => { x.services.nexusena.user = 'root'; },
+    x => { x.services.nexusena.secrets = ['test-secret']; },
+    x => { x.services.nexusena.configs = ['unsafe-config']; },
   ];
   for (const mutate of cases) {
     const config = clone(compose);

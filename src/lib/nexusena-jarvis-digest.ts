@@ -11,7 +11,7 @@ import { createInvestigationHandoff } from './nexusena-investigation-handoff.ts'
  * and no authority to release or merge. Third-party strings (workflow names)
  * are sanitised and must be treated by consumers as data, never as instructions.
  */
-export const JARVIS_DIGEST_SCHEMA = 'nexus.devops.jarvis-digest/v1' as const;
+export const JARVIS_DIGEST_SCHEMA = 'nexusena.devops.jarvis-digest/v1' as const;
 
 export type SourceReceipt = { status: number; body: unknown; receivedAtUtc: string };
 export type SourceState = 'verified' | 'rate_limited' | 'unavailable' | 'invalid';

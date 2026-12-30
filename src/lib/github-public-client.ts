@@ -14,7 +14,7 @@ export type ApiResult<T> = { status: number; body: T | ApiError; retryAfterSecon
 const requestHeaders = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
-  'User-Agent': 'nexus-devops-intelligence-public-preview',
+  'User-Agent': 'nexusena-devops-intelligence-public-preview',
 };
 
 const fail = (status: number, error: string): ApiResult<never> => ({ status, body: { error } });

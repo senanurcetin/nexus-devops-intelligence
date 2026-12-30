@@ -1,13 +1,14 @@
 // Read-only MCP stdio server for the Jarvis orchestrator. Talks ONLY to a loopback NEXUSENA DevOps service.
-// Run: node --import tsx scripts/jarvis-mcp-server.mjs   (env NEXUS_DEVOPS_BASE_URL, default http://127.0.0.1:3000)
+// Run: node --import tsx scripts/jarvis-mcp-server.mjs   (env NEXUSENA_DEVOPS_BASE_URL, default http://127.0.0.1:3000)
 import readline from 'node:readline';
-import { createJarvisMcpHandler, handleJarvisLine } from '../src/lib/nexus-jarvis-mcp.ts';
+import { createJarvisMcpHandler, handleJarvisLine } from '../src/lib/nexusena-jarvis-mcp.ts';
+import { readSetting } from '../src/lib/nexusena-env.mjs';
 
 let handle;
 try {
-  handle = createJarvisMcpHandler({ baseUrl: process.env.NEXUS_DEVOPS_BASE_URL });
+  handle = createJarvisMcpHandler({ baseUrl: readSetting('NEXUSENA_DEVOPS_BASE_URL') });
 } catch (error) {
-  process.stderr.write(`nexus-devops-intelligence MCP: ${error instanceof Error ? error.message : 'invalid configuration'}\n`);
+  process.stderr.write(`nexusena-devops-intelligence MCP: ${error instanceof Error ? error.message : 'invalid configuration'}\n`);
   process.exit(2);
 }
 

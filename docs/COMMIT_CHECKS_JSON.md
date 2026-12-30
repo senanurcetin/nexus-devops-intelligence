@@ -1,8 +1,8 @@
-# Commit checks JSON output (`nexus.devops.commit-checks/v1`)
+# Commit checks JSON output (`nexusena.devops.commit-checks/v1`)
 
-`node scripts/jarvis-commit-checks.mjs --json owner/repo FULL_SHA` (also `npx nexus-commit-checks --json ...`) prints one
+`node scripts/jarvis-commit-checks.mjs --json owner/repo FULL_SHA` (also `npx nexusena-commit-checks --json ...`) prints one
 JSON object. The same object is returned by the MCP tool and built by `buildCommitCheckReport` in
-`src/lib/nexus-commit-checks.mjs`. Fields are added only in a new schema version; consumers should ignore unknown fields.
+`src/lib/nexusena-commit-checks.mjs`. Fields are added only in a new schema version; consumers should ignore unknown fields.
 
 Exit codes: `0` no failing record in the sample, `1` at least one failing record, `2` usage or validation error,
 `3` no verified source (`coverage: "none"`).
@@ -11,7 +11,7 @@ Exit codes: `0` no failing record in the sample, `1` at least one failing record
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `schema` | string | Always `"nexus.devops.commit-checks/v1"` |
+| `schema` | string | Always `"nexusena.devops.commit-checks/v1"` |
 | `generated_at_utc` | string (ISO 8601) | When the report was built |
 | `repository` | string | `owner/repo` as requested |
 | `commit_sha` | string | Lowercase 40- or 64-character SHA as requested |
@@ -49,7 +49,7 @@ newest state of each context is kept.
 
 ```json
 {
-  "schema": "nexus.devops.commit-checks/v1",
+  "schema": "nexusena.devops.commit-checks/v1",
   "generated_at_utc": "2026-12-17T19:40:00.000Z",
   "repository": "octo/repo",
   "commit_sha": "2397f4ba10001e3126760ba8b033cad43658b261",

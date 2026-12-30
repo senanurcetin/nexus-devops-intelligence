@@ -24,7 +24,7 @@ function fakeFetcher(responder) {
   const fetcher = async (url, options) => {
     calls.push({ url, options });
     assert.match(url, /^https:\/\/api\.github\.com\/repos\/owner\/example\//);
-    assert.equal(options.headers['User-Agent'], 'nexus-devops-intelligence-public-preview');
+    assert.equal(options.headers['User-Agent'], 'nexusena-devops-intelligence-public-preview');
     assert.equal(options.next.revalidate, 120);
     assert.ok(options.signal instanceof AbortSignal);
     return responder(url, calls.length);

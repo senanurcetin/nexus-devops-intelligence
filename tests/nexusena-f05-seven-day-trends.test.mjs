@@ -95,7 +95,7 @@ test('F-05: reject inconsistent, malformed, duplicate, untrusted or outside-date
 test('F-05: one fixed-host GitHub GET, 100 max per page, exact created window',async()=>{
  const urls=[];const response=await loadPublicWorkflowTrend(repo,end,async(url,init)=>{
   urls.push(String(url));
-  assert.equal(init.headers['User-Agent'],'nexus-devops-intelligence-public-preview');
+  assert.equal(init.headers['User-Agent'],'nexusena-devops-intelligence-public-preview');
   assert.equal(init.next.revalidate,120);
   return result(payload);
  },now);
@@ -163,13 +163,13 @@ test('F-05: synthetic Redis admission once, then 429 blocks GitHub with zero rea
   const request=new NextRequest('http://localhost:3000/api/public-workflow-trends?repository=owner%2Fexample&end='+yesterday,{headers:{'x-vercel-forwarded-for':'198.51.100.197'}});
   const ok=await GET(request);
   assert.equal(ok.status,200);
-  assert.equal(ok.headers.get('x-nexus-rate-limit-mode'),'shared-redis');
+  assert.equal(ok.headers.get('x-nexusena-rate-limit-mode'),'shared-redis');
   assert.equal(calls.redis,1);
   assert.equal(calls.github,1);
   allow=false;
   const limit=await GET(request);
   assert.equal(limit.status,429);
-  assert.equal(limit.headers.get('x-nexus-rate-limit-source'),'shared-redis');
+  assert.equal(limit.headers.get('x-nexusena-rate-limit-source'),'shared-redis');
   assert.equal(calls.redis,2);
   assert.equal(calls.github,1);
  }finally{

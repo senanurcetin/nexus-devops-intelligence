@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — NEXUSENA identifiers
+
+**Scope:** names only. Behaviour and fields are unchanged.
+
+- Schema ids start with `nexusena.` (`nexusena.devops.commit-checks/v1`, `nexusena.devops.jarvis-digest/v1`, `nexusena.devops.watchlist/v1`, `nexusena.devops.local-check/v1`, `nexusena.devops.pricing/v1`, `nexusena.review-report/v1`). **Consumers that compare the id must accept the new one.**
+- The CLI is `nexusena-commit-checks`. Settings are `NEXUSENA_*`; the settings that installed services use are still read under their `NEXUS_*` name when the new one is not set.
+- Response headers are `X-Nexusena-Rate-Limit-Source` and `X-Nexusena-Rate-Limit-Mode`.
+- Compose service `nexusena`, image `nexusena-devops-community`. Before updating a running Compose installation, run `docker compose down` with the old checkout, because the old container holds port 3000.
+- Windows task `NEXUSENA-DevOps-Local` and systemd unit `nexusena-devops.service`. The installers replace the old ones; tasks and units that are not reinstalled still start through the old script names.
+
 ## 0.5.0 — 18 December 2026 — 3D signal scene, published images
 
 **Scope:** the dashboard UI and release images. The Action and CLI behave as in 0.4.0; the hosted Vercel demo is unchanged until #49.

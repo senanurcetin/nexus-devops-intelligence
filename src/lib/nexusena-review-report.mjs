@@ -1,5 +1,5 @@
 /**
- * Customer review report (`nexus.review-report/v1`): one bounded, read-only,
+ * Customer review report (`nexusena.review-report/v1`): one bounded, read-only,
  * source-linked evidence report for a public repository, filling sections 1-7
  * of docs/CUSTOMER_REVIEW_DELIVERABLE_TEMPLATE_DRAFT.md.
  *
@@ -10,11 +10,11 @@
  */
 import { loadPublicActions, loadPublicPulls } from './github-public-client.ts';
 import { parsePublicRepository, isHeadSha } from './github-public-actions.ts';
-import { buildJarvisDigest, sanitizeDigestText } from './nexus-jarvis-digest.ts';
-import { collectCommitChecks } from './nexus-commit-checks.mjs';
+import { buildJarvisDigest, sanitizeDigestText } from './nexusena-jarvis-digest.ts';
+import { collectCommitChecks } from './nexusena-commit-checks.mjs';
 import { collectWorkflowObservations, WORKFLOW_REQUEST_BUDGET } from './nexusena-workflow-hygiene.mjs';
 
-export const REVIEW_REPORT_SCHEMA = 'nexus.review-report/v1';
+export const REVIEW_REPORT_SCHEMA = 'nexusena.review-report/v1';
 export const MAX_FINDINGS = 5;
 /**
  * Upper bound of anonymous GitHub GETs per report: 1 runs + 1 PR list + 5 PR

@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import {
   collectCommitChecks, buildCommitCheckReport, validateCommitTarget,
-} from '../src/lib/nexus-commit-checks.mjs';
+} from '../src/lib/nexusena-commit-checks.mjs';
 
 const repository = 'owner/example';
 const sha = 'a'.repeat(40);
@@ -61,7 +61,7 @@ test('public GitHub Checks and CircleCI commit statuses form a bounded, read-onl
     throw Error('unexpected URL');
   };
   const report = await collectCommitChecks({ repository, sha, fetcher, now: () => new Date('2026-11-02T15:30:00Z') });
-  assert.equal(report.schema, 'nexus.devops.commit-checks/v1');
+  assert.equal(report.schema, 'nexusena.devops.commit-checks/v1');
   assert.equal(report.generated_at_utc, '2026-11-02T15:30:00.000Z');
   assert.equal(report.coverage, 'both_sources');
   assert.equal(report.observed_state, 'failure_observed');
@@ -251,7 +251,7 @@ test('commit status pagination truncation reflects reported count, not just page
 });
 
 test('a pending check gets a wait hint, never failure advice', async () => {
-  const { collectCommitChecks } = await import('../src/lib/nexus-commit-checks.mjs');
+  const { collectCommitChecks } = await import('../src/lib/nexusena-commit-checks.mjs');
   const sha = 'c'.repeat(40); // local shadow
   const fetcher = async url => url.includes('/check-runs?')
     ? json({ total_count: 2, check_runs: [

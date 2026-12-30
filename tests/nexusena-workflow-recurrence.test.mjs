@@ -145,7 +145,7 @@ test('Evidence Brief: recurrence is computed only from exported rows, so a succe
 // ---- Investigation Handoff (also the markdown carried by the Jarvis digest) ----
 import { createInvestigationHandoff } from '../src/lib/nexusena-investigation-handoff.ts';
 import { countWorkflowRunOutcomes, summarizePublicActions } from '../src/lib/github-public-actions.ts';
-import { createJarvisMcpHandler } from '../src/lib/nexus-jarvis-mcp.ts';
+import { createJarvisMcpHandler } from '../src/lib/nexusena-jarvis-mcp.ts';
 
 const handoffFor = (runs, workflowFilter = 'all') => createInvestigationHandoff({
   repository: repo, actions: sampleActions(runs), prs: null,
@@ -193,7 +193,7 @@ test('Jarvis digest carries the repeated-failure section in handoff_markdown wit
   const response = await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call',
     params: { name: 'devops_repo_digest', arguments: { repository: jrepo } } });
   const digest = JSON.parse(response.result.content[0].text);
-  assert.equal(digest.schema, 'nexus.devops.jarvis-digest/v1');
+  assert.equal(digest.schema, 'nexusena.devops.jarvis-digest/v1');
   assert.match(digest.handoff_markdown, /Repeated failure signals \(sample-bound\)/);
   assert.match(digest.handoff_markdown, /Deploy: 2 confirmed failures in 3 decisive runs/);
   assert.equal(digest.access.release_authorized, false);

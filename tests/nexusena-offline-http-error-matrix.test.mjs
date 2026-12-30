@@ -109,7 +109,7 @@ test('offline matrix: Redis quota 429 precedes GitHub for both public routes', a
       const res = await get(request(path));
       assert.equal(res.status, 429);
       assert.equal(res.headers.get('retry-after'), '33');
-      assert.equal(res.headers.get('x-nexus-rate-limit-source'), 'shared-redis');
+      assert.equal(res.headers.get('x-nexusena-rate-limit-source'), 'shared-redis');
       assertNoLeak(res, await res.json());
     }
     assert.equal(calls.length, 2);
@@ -138,7 +138,7 @@ test('offline matrix: configured but failing Redis fails closed without GitHub f
         const res = await get(request(path));
         assert.equal(res.status, 503, name + ': ' + path);
         assert.equal(res.headers.get('retry-after'), '5');
-        assert.equal(res.headers.get('x-nexus-rate-limit-source'), 'shared-redis-unavailable');
+        assert.equal(res.headers.get('x-nexusena-rate-limit-source'), 'shared-redis-unavailable');
         assertNoLeak(res, await res.json());
       }
       assert.equal(calls.length, 2, 'Redis is consulted once per request; GitHub never called');
@@ -167,7 +167,7 @@ test('offline matrix: after Redis admission, source-level 429 is correctly attri
       const res = await get(request(path));
       assert.equal(res.status, 429);
       assert.equal(res.headers.get('retry-after'), '72');
-      assert.equal(res.headers.get('x-nexus-rate-limit-source'), 'github-upstream');
+      assert.equal(res.headers.get('x-nexusena-rate-limit-source'), 'github-upstream');
       assertNoLeak(res, await res.json());
     }
     assert.equal(calls.filter(x => x.location === backend).length, 2);
@@ -252,7 +252,7 @@ test('G06: each of the five routes denies a shared Redis 21st request at origin'
     for (const [path,get,params] of allRouteCases) {
       const response = await get(requestForFullGate(path,params));
       assert.equal(response.status,429,path);
-      assert.equal(response.headers.get('x-nexus-rate-limit-source'),'shared-redis',path);
+      assert.equal(response.headers.get('x-nexusena-rate-limit-source'),'shared-redis',path);
       assert.equal(response.headers.get('retry-after'),'33',path);
       assertNoLeak(response,await response.json());
     }
@@ -279,7 +279,7 @@ test('G06: all five routes fail closed on unavailable Redis, without GitHub fano
         const response = await get(requestForFullGate(path,params));
         assert.equal(response.status,503,path);
         assert.equal(response.headers.get('retry-after'),'5',path);
-        assert.equal(response.headers.get('x-nexus-rate-limit-source'),
+        assert.equal(response.headers.get('x-nexusena-rate-limit-source'),
           'shared-redis-unavailable',path);
         assertNoLeak(response,await response.json());
       }

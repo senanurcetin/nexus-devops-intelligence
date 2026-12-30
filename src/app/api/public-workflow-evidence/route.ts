@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Request limit reached. Please retry later.' }, {
       status: 429, headers: {
         'Cache-Control': 'no-store', 'Retry-After': String(shared.retryAfterSeconds),
-        'X-Nexus-Rate-Limit-Source': 'shared-redis',
+        'X-Nexusena-Rate-Limit-Source': 'shared-redis',
       },
     });
   }
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
       { error: 'Public analysis is temporarily unavailable. Please retry shortly.' },
       { status: 503, headers: {
         'Cache-Control': 'no-store', 'Retry-After': '5',
-        'X-Nexus-Rate-Limit-Source': 'shared-redis-unavailable',
+        'X-Nexusena-Rate-Limit-Source': 'shared-redis-unavailable',
       } },
     );
   }
@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Request limit reached. Please retry later.' }, {
         status: 429, headers: {
           'Cache-Control': 'no-store', 'Retry-After': String(local.retryAfterSeconds),
-          'X-Nexus-Rate-Limit-Source': 'local-fallback',
+          'X-Nexusena-Rate-Limit-Source': 'local-fallback',
         },
       });
     }
@@ -65,9 +65,9 @@ export async function GET(request: NextRequest) {
     headers: {
       'Cache-Control': result.status === 200
         ? 'public, max-age=60, stale-while-revalidate=120' : 'no-store',
-      'X-Nexus-Rate-Limit-Mode': shared.kind === 'allowed' ? 'shared-redis'
+      'X-Nexusena-Rate-Limit-Mode': shared.kind === 'allowed' ? 'shared-redis'
         : process.env.VERCEL === '1' ? 'local-fallback' : 'inactive',
-      ...(result.status === 429 ? { 'X-Nexus-Rate-Limit-Source': 'github-upstream' } : {}),
+      ...(result.status === 429 ? { 'X-Nexusena-Rate-Limit-Source': 'github-upstream' } : {}),
       ...(result.status === 429 && result.retryAfterSeconds !== undefined
         ? { 'Retry-After': String(result.retryAfterSeconds) } : {}),
     },

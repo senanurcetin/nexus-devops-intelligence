@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildJarvisDigest } from '../src/lib/nexus-jarvis-digest.ts';
+import { buildJarvisDigest } from '../src/lib/nexusena-jarvis-digest.ts';
 import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
 
 const repository = 'owner/repo';

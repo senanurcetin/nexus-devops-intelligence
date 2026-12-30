@@ -6,7 +6,7 @@ NEXUSENA DevOps Intelligence is an independent, MIT-licensed, read-only Next.js/
 
 - `src/lib/github-public-*.ts`: public GitHub request and bounded sample handling.
 - `src/lib/nexusena-panel-validation.ts`: validate and reject untrusted API responses.
-- `src/lib/nexus-jarvis-*.ts`, `src/lib/nexusena-watchlist-triage.ts`: read-only MCP digest and deterministic watchlist.
+- `src/lib/nexusena-jarvis-*.ts`, `src/lib/nexusena-watchlist-triage.ts`: read-only MCP digest and deterministic watchlist.
 - `src/app/api/public-*/route.ts`: public endpoint admission and response behavior.
 - `tests/*.test.mjs`: offline Node regression and contract tests.
 - `docs/CODEX_CONTENT_ROADMAP_2026_2027.md`: content plan, evidence labels, and attribution.

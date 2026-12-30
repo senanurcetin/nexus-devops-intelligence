@@ -2,7 +2,7 @@
 // MCP stdio transport for cross-provider commit diagnostics. Run only on demand.
 // node scripts/jarvis-commit-checks-mcp.mjs
 import readline from 'node:readline';
-import { createCommitChecksMcpHandler, handleCommitChecksMcpLine } from '../src/lib/nexus-commit-checks-mcp.mjs';
+import { createCommitChecksMcpHandler, handleCommitChecksMcpLine } from '../src/lib/nexusena-commit-checks-mcp.mjs';
 
 const handle = createCommitChecksMcpHandler();
 const lines = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });

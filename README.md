@@ -84,7 +84,7 @@ git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
 cd nexus-devops-intelligence
 git checkout v0.5.0
 docker compose up -d --build
-docker compose port nexus 3000   # must print 127.0.0.1:3000
+docker compose port nexusena 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
 ```
 
@@ -114,7 +114,7 @@ NEXUSENA DevOps Intelligence is a **read-only integration with the GitHub REST A
 
 | Surface | GitHub REST endpoints (all `GET`) |
 | --- | --- |
-| GitHub Action / `nexus-commit-checks` CLI | `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status` |
+| GitHub Action / `nexusena-commit-checks` CLI | `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status` |
 | Dashboard: Actions sample, trends, failed-run detail | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/actions/runs/{id}/attempts/{n}/jobs` |
 | Dashboard: open PR sample and PR verification | `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/pulls/{number}/reviews`, `/repos/{owner}/{repo}/commits/{sha}/check-runs` |
 | Customer review report (`npm run review:report`) | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status`, `/repos/{owner}/{repo}/contents/.github/workflows`, `/repos/{owner}/{repo}/contents/.github/workflows/{file}` |
@@ -127,7 +127,7 @@ NEXUSENA DevOps Intelligence is a **read-only integration with the GitHub REST A
 - The GitHub Action uses the workflow's `GITHUB_TOKEN` by default (pass
   `token: ""` to run anonymously). The token is sent only as a `Bearer` header to
   `api.github.com`, only for the two read requests above, and never logged.
-- The CLI uses `NEXUS_GITHUB_TOKEN` only when `NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN=1`
+- The CLI uses `NEXUSENA_GITHUB_TOKEN` only when `NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN=1`
   is also set. No GitHub App or OAuth App installation is needed.
 
 **Scopes and permissions:** read-only. In a workflow, `permissions: checks: read`

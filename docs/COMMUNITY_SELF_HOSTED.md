@@ -32,7 +32,7 @@ docker compose ps
 Open **http://127.0.0.1:3000** in a browser on the same computer. Enter a public `owner/repository`. Initial builds need to download a Node image and npm dependencies and can take longer on a first run.
 
 ```sh
-docker compose logs --tail=80 nexus
+docker compose logs --tail=80 nexusena
 docker compose down
 ```
 
@@ -71,7 +71,7 @@ The automated smoke asserts all five invalid routes and protective headers; it d
 Run `docker compose ps` and verify that the published address reads `127.0.0.1:3000->3000/tcp` (display format varies). To inspect the mapping, use:
 
 ```sh
-docker compose port nexus 3000
+docker compose port nexusena 3000
 ```
 
 Verify it returns `127.0.0.1:3000`. On Linux you can additionally inspect `ss -ltn` to confirm host ports. IMPORTANT: Docker Engine versions **older than 28.0.0** can expose ports published to localhost to other hosts on the same L2 network ([Docker security documentation](https://docs.docker.com/engine/network/port-publishing/)). Do not install this localhost-only candidate on older engines. Custom daemon direct-routing/firewall settings also need independent review. Docker/Windows versions can differ in forwarding behavior; if binding is not loopback-only, **stop with `docker compose down`**, do not use on an untrusted network, and report version/OS without posting secrets.
@@ -99,7 +99,7 @@ Even a PASS is **not** proof of firewall isolation, external network inaccessibi
 | Port 3000 already in use | Stop the conflicting service or choose another loopback host port, e.g. `127.0.0.1:3001:3000`, then browse `http://127.0.0.1:3001`. |
 | GitHub returns 403/429 | Anonymous GitHub API limits apply; follow the displayed Retry-After where available. Do not insert a token into browser localStorage, URLs, compose, logs or this project's environment. |
 | GitHub unavailable/offline | UI may load, but fresh Actions/PR details cannot be retrieved. Missing evidence must not be interpreted as a clean repo. |
-| No health / startup error | Inspect `docker compose ps` and `docker compose logs --tail=80 nexus`. Do not post logs without redacting private or sensitive data. |
+| No health / startup error | Inspect `docker compose ps` and `docker compose logs --tail=80 nexusena`. Do not post logs without redacting private or sensitive data. |
 | Need a clean local restart | `docker compose down` then `docker compose up --build -d`. No application database or persistent volume is created by this package. |
 
 ## Developer-only alternative (no Docker)

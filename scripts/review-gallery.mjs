@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { collectCommitChecks } from '../src/lib/nexus-commit-checks.mjs';
+import { collectCommitChecks } from '../src/lib/nexusena-commit-checks.mjs';
 import { formatSummary } from '../src/lib/nexusena-action-commit-checks.mjs';
 import { markdownToPrintHtml, renderReportHtml, renderReportMarkdown, REVIEW_REPORT_SCHEMA } from '../src/lib/nexusena-review-report.mjs';
 

@@ -20,7 +20,7 @@ const response=(body,status=200,headers={})=>Response.json(body,{status,headers}
 function fetcher(calls,override={}) {
   return async (url,init)=>{
     const u=String(url);calls.push(u);
-    assert.equal(init.headers['User-Agent'],'nexus-devops-intelligence-public-preview');
+    assert.equal(init.headers['User-Agent'],'nexusena-devops-intelligence-public-preview');
     assert.equal(init.next.revalidate,120);
     assert.match(u,/^https:\/\/api\.github\.com\/repos\/owner\/example\//);
     if(u===base+'/pulls/21')return response(override.pull??pull);
@@ -167,14 +167,14 @@ test('F-04: shared Redis admission is one decision per explicitly requested PR a
  try{
   const ok=await GET(request());
   assert.equal(ok.status,200);
-  assert.equal(ok.headers.get('x-nexus-rate-limit-mode'),'shared-redis');
+  assert.equal(ok.headers.get('x-nexusena-rate-limit-mode'),'shared-redis');
   assert.equal(calls.redis.length,1);
   assert.equal(calls.github.length,3);
   assert.equal((await ok.json()).inspected_check_runs,2);
   permit=false;
   const limited=await GET(request());
   assert.equal(limited.status,429);
-  assert.equal(limited.headers.get('x-nexus-rate-limit-source'),'shared-redis');
+  assert.equal(limited.headers.get('x-nexusena-rate-limit-source'),'shared-redis');
   assert.equal(calls.redis.length,2);
   assert.equal(calls.github.length,3);
  }finally{

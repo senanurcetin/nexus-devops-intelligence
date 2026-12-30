@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isPublicCommitChecks } from '../src/lib/nexus-commit-checks-guard.ts';
-import { buildCommitCheckReport } from '../src/lib/nexus-commit-checks.mjs';
+import { isPublicCommitChecks } from '../src/lib/nexusena-commit-checks-guard.ts';
+import { buildCommitCheckReport } from '../src/lib/nexusena-commit-checks.mjs';
 import { readPublicPanel } from '../src/lib/nexusena-panel-request.ts';
 
 const repo = 'owner/example';

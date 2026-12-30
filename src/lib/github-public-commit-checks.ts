@@ -1,6 +1,6 @@
 import type { ApiResult } from './github-public-client.ts';
 import { parsePublicRepository } from './github-public-actions.ts';
-import { collectCommitChecks, validateCommitTarget } from './nexus-commit-checks.mjs';
+import { collectCommitChecks, validateCommitTarget } from './nexusena-commit-checks.mjs';
 
 export type PublicCommitChecks = Awaited<ReturnType<typeof collectCommitChecks>>;
 
@@ -18,7 +18,7 @@ export function parsePublicCommitSha(value: string): string {
  * Explicit single-commit inspection. Exactly two anonymous upstream GETs
  * (check-runs and combined status), issued in parallel by the collector.
  * Credentials are NEVER used here: the web route must not read
- * NEXUS_GITHUB_TOKEN even if an operator set it for the local JARVIS CLI.
+ * NEXUSENA_GITHUB_TOKEN even if an operator set it for the local JARVIS CLI.
  */
 export async function loadPublicCommitChecks(
   repository: string, sha: string, fetcher: typeof fetch = fetch,

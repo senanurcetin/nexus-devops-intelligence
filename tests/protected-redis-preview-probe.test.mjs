@@ -7,14 +7,14 @@ import {
 
 const preview = 'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/';
 const headers = {
-  'x-nexus-rate-limit-mode': 'shared-redis',
+  'x-nexusena-rate-limit-mode': 'shared-redis',
   'x-vercel-cache': 'MISS',
 };
 const ok = () => new Response('{}', { status: 200, headers });
 const denied = (source = 'shared-redis') => new Response('{}', {
   status: 429,
   headers: {
-    'x-nexus-rate-limit-source': source,
+    'x-nexusena-rate-limit-source': source,
     'retry-after': '31',
     'cache-control': 'no-store',
     'x-vercel-cache': 'MISS',
@@ -176,7 +176,7 @@ test('origin evidence never passes when CDN state is stale, revalidated, absent 
         return new Response('{}', {
           status: calls === 21 ? 429 : 200,
           headers: {
-            'x-nexus-rate-limit-mode': 'shared-redis',
+            'x-nexusena-rate-limit-mode': 'shared-redis',
             ...(cacheState ? {'x-vercel-cache':cacheState} : {}),
           },
         });
@@ -197,12 +197,12 @@ test('CDN BYPASS is an eligible status but is never cross-instance proof', async
       calls++;
       return calls === 21
         ? new Response('{}',{status:429,headers:{
-            'x-nexus-rate-limit-source':'shared-redis',
+            'x-nexusena-rate-limit-source':'shared-redis',
             'x-vercel-cache':'BYPASS',
             'cache-control':'no-store','retry-after':'10',
           }})
         : new Response('{}',{status:200,headers:{
-            'x-nexus-rate-limit-mode':'shared-redis','x-vercel-cache':'BYPASS',
+            'x-nexusena-rate-limit-mode':'shared-redis','x-vercel-cache':'BYPASS',
           }});
     },
   });
@@ -233,10 +233,10 @@ test('unavailable and malformed 429 fail instead of claiming pass', async () => 
   assert.doesNotMatch(JSON.stringify(unauthorized), /private token/);
   for (const [name, response] of [
     ['invalid-retry',new Response('', {status: 429, headers:{
-      'x-nexus-rate-limit-source':'shared-redis', 'retry-after':'999',
+      'x-nexusena-rate-limit-source':'shared-redis', 'retry-after':'999',
       'cache-control':'no-store','x-vercel-cache':'MISS'}})],
     ['missing-no-store',new Response('', {status: 429, headers:{
-      'x-nexus-rate-limit-source':'shared-redis', 'retry-after':'30',
+      'x-nexusena-rate-limit-source':'shared-redis', 'retry-after':'30',
       'x-vercel-cache':'MISS'}})],
   ]) {
     const result = await probeProtectedRedisPreview({
@@ -321,7 +321,7 @@ test('CLI defaults and incomplete or unsupported 21-request flags never initiate
     ['--preview-url',origin,'--confirm-21-request-test','--unrecognized-unsafe-option'],
   ]) {
     const p=spawnSync(process.execPath,[file,...args],{
-      env:{...process.env,NEXUS_PREVIEW_PROTECTION_BYPASS:redacted},
+      env:{...process.env,NEXUSENA_PREVIEW_PROTECTION_BYPASS:redacted},
       timeout:9000,encoding:'utf8',
     });
     assert.equal(p.status,2,JSON.stringify(args));

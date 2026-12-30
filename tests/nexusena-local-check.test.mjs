@@ -219,7 +219,7 @@ test('CLI: bad arguments exit 2; a folder with a secret exits 1 and prints no se
     assert.equal(res.status, 1);
     assert.ok(!res.stdout.includes(GH));
     const json = JSON.parse(res.stdout);
-    assert.equal(json.schema, 'nexus.devops.local-check/v1');
+    assert.equal(json.schema, 'nexusena.devops.local-check/v1');
     assert.ok(json.summary.high >= 1);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

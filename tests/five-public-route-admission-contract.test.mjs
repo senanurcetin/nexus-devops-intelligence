@@ -66,7 +66,7 @@ test('all five routes: duplicate source and unexpected query fields fail 400 wit
         const response = await GET(makeRequest(path,invalid));
         assert.equal(response.status,400, path+' query '+invalid);
         assert.equal(response.headers.get('cache-control'),'no-store');
-        assert.equal(response.headers.get('x-nexus-rate-limit-source'),null);
+        assert.equal(response.headers.get('x-nexusena-rate-limit-source'),null);
         assert.equal(typeof (await response.json()).error,'string');
       }
     }
@@ -89,7 +89,7 @@ test('all five routes: atomic shared Redis 21st count blocks before GitHub with 
       assert.equal(response.status,429,path);
       assert.equal(response.headers.get('cache-control'),'no-store');
       assert.equal(response.headers.get('retry-after'),'17');
-      assert.equal(response.headers.get('x-nexus-rate-limit-source'),'shared-redis');
+      assert.equal(response.headers.get('x-nexusena-rate-limit-source'),'shared-redis');
       assert.match((await response.json()).error,/limit/i);
     }
   });
@@ -111,7 +111,7 @@ test('all five routes: failed shared Redis gate returns 503/no-store with no Git
       assert.equal(response.status,503,path);
       assert.equal(response.headers.get('cache-control'),'no-store');
       assert.equal(response.headers.get('retry-after'),'5');
-      assert.equal(response.headers.get('x-nexus-rate-limit-source'),'shared-redis-unavailable');
+      assert.equal(response.headers.get('x-nexusena-rate-limit-source'),'shared-redis-unavailable');
       assert.match((await response.json()).error,/temporarily unavailable/i);
     }
   });
@@ -127,7 +127,7 @@ test('all five routes: partial Redis credentials fail closed before network', as
     for (const {path,GET,valid} of routes) {
       const response = await GET(makeRequest(path,valid));
       assert.equal(response.status,503,path);
-      assert.equal(response.headers.get('x-nexus-rate-limit-source'),'shared-redis-unavailable');
+      assert.equal(response.headers.get('x-nexusena-rate-limit-source'),'shared-redis-unavailable');
       assert.equal(response.headers.get('cache-control'),'no-store');
     }
   }, {'UPSTASH_REDIS_REST_TOKEN':''});
@@ -146,7 +146,7 @@ test('source validation runs before Redis admission even if its endpoint is malf
       assert.equal(response.status,400);
       const validResponse = await GET(makeRequest(path,valid));
       assert.equal(validResponse.status,503);
-      assert.equal(validResponse.headers.get('x-nexus-rate-limit-source'),'shared-redis-unavailable');
+      assert.equal(validResponse.headers.get('x-nexusena-rate-limit-source'),'shared-redis-unavailable');
     }
   }, {'UPSTASH_REDIS_REST_URL':'https://upstash.io.attacker.invalid'});
   assert.equal(calls,0);

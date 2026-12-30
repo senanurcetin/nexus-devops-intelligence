@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildCommitCheckReport } from '../src/lib/nexus-commit-checks.mjs';
+import { buildCommitCheckReport } from '../src/lib/nexusena-commit-checks.mjs';
 
 const SHA = 'b'.repeat(40);
 const doc = readFileSync(new URL('../docs/COMMIT_CHECKS_JSON.md', import.meta.url), 'utf8');

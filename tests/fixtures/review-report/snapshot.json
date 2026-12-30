@@ -1,5 +1,5 @@
 {
-  "schema": "nexus.review-report/v1",
+  "schema": "nexusena.review-report/v1",
   "generated_at_utc": "2026-12-18T10:00:30.000Z",
   "sample": false,
   "engagement": {

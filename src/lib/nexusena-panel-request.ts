@@ -39,10 +39,16 @@ export function formatPublicPanelDiagnosticReport(
   ].join('\n');
 }
 
+/** Responses cached before the NEXUSENA rename still carry the X-Nexus-* names. */
+function rateLimitHeader(response: Response, field: 'mode' | 'source'): string | null {
+  return response.headers.get(`x-nexusena-rate-limit-${field}`) ??
+    response.headers.get(`x-nexus-rate-limit-${field}`);
+}
+
 export function safePublicPanelReceipt(response: Response): PublicPanelReceipt {
   const cache = response.headers.get('x-vercel-cache')?.trim().toUpperCase();
-  const admission = response.headers.get('x-nexus-rate-limit-mode')?.trim().toLowerCase();
-  const limitSource = response.headers.get('x-nexus-rate-limit-source')?.trim().toLowerCase();
+  const admission = rateLimitHeader(response, 'mode')?.trim().toLowerCase();
+  const limitSource = rateLimitHeader(response, 'source')?.trim().toLowerCase();
   return {
     status: response.status,
     cache: cache === 'MISS' || cache === 'BYPASS' || cache === 'HIT' ||

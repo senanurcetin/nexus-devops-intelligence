@@ -1,7 +1,7 @@
 // Shared logic for the action.yml entry point (scripts/action-commit-checks.mjs).
 // Read-only: GET requests to api.github.com via collectCommitChecks; writes step outputs/summary.
 import { appendFileSync } from 'node:fs';
-import { collectCommitChecks, validateCommitTarget } from './nexus-commit-checks.mjs';
+import { collectCommitChecks, validateCommitTarget } from './nexusena-commit-checks.mjs';
 
 // Escape Markdown table-cell metacharacters; backslash first so later escapes stay intact.
 export function cell(value) {

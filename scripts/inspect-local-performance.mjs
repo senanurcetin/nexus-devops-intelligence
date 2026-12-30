@@ -5,7 +5,7 @@
  * No GitHub, Redis, Vercel Preview or Production network calls.
  * Only run against an already-built local Next.js server.
  *
- *   NEXUS_BROWSER_BASE_URL=http://127.0.0.1:3057/ npm run perf:local
+ *   NEXUSENA_BROWSER_BASE_URL=http://127.0.0.1:3057/ npm run perf:local
  *
  * Optional manual-browser dependencies:
  *   npm install --no-save --package-lock=false playwright-core@1.64.0 axe-core@4.11.0
@@ -18,7 +18,7 @@ import { chromium } from 'playwright-core';
 import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
 import { summarizePublicPullRequests } from '../src/lib/nexusena-public-prs.ts';
 
-const input = new URL(process.env.NEXUS_BROWSER_BASE_URL || 'http://127.0.0.1:3000/');
+const input = new URL(process.env.NEXUSENA_BROWSER_BASE_URL || 'http://127.0.0.1:3000/');
 if (input.protocol !== 'http:' || !['127.0.0.1','localhost','[::1]'].includes(input.hostname) ||
     input.pathname !== '/' || input.search || input.hash || input.username || input.password) {
   throw Error('R11 laboratory benchmark is loopback-only. Refuse live origins.');

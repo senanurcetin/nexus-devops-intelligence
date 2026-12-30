@@ -14,7 +14,7 @@
  */
 import assert from 'node:assert/strict';
 
-const base = new URL(process.env.NEXUS_BASE_URL || 'http://127.0.0.1:3000/');
+const base = new URL(process.env.NEXUSENA_BASE_URL || 'http://127.0.0.1:3000/');
 if (
   base.protocol !== 'http:' ||
   !['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname) ||

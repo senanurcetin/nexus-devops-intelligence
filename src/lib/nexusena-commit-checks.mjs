@@ -1,7 +1,9 @@
 // Zero-cost, read-only GitHub commit-check collector for NEXUSENA JARVIS.
 // Includes GitHub Checks (GitHub Actions / installed apps) and legacy commit statuses
 // (CircleCI publishes these by default). Anonymous by default; optional GitHub token
-// for private repositories is used only with NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN=1.
+// for private repositories is used only with NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN=1.
+import { readSetting } from './nexusena-env.mjs';
+
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const SHA = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const MAX_BYTES = 2_000_000;
@@ -132,7 +134,7 @@ export function buildCommitCheckReport({ repository, sha, checks, statuses, now 
   const coverage = verifiedChecks && verifiedStatuses ? 'both_sources' :
     verifiedChecks ? 'checks_only' : verifiedStatuses ? 'commit_statuses_only' : 'none';
   return {
-    schema: 'nexus.devops.commit-checks/v1',
+    schema: 'nexusena.devops.commit-checks/v1',
     generated_at_utc: now.toISOString(), repository, commit_sha: sha,
     access: { mode: 'read_only', write_actions: [], paid_api_used: false },
     sources, coverage, sampled_records: items.length,
@@ -193,8 +195,8 @@ async function githubJson(fetcher, url, authorization) {
 
 export async function collectCommitChecks({
   repository, sha, fetcher = fetch, now = () => new Date(),
-  token = process.env.NEXUS_GITHUB_TOKEN,
-  allowToken = process.env.NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN === '1',
+  token = readSetting('NEXUSENA_GITHUB_TOKEN'),
+  allowToken = readSetting('NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN') === '1',
 }) {
   validateCommitTarget(repository, sha); // Reject invalid inputs before any HTTP call.
   // Credentials never leave api.github.com and are never sent without an opt-in.

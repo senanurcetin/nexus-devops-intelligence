@@ -14,7 +14,7 @@ there, so answers stay searchable for the next person.
 ## What to include
 
 - The repository (`owner/repo`) and, for commit checks, the full 40-character commit SHA.
-- Which surface you used: the GitHub Action, the `nexus-commit-checks` CLI, the dashboard or the HTTP API.
+- Which surface you used: the GitHub Action, the `nexusena-commit-checks` CLI, the dashboard or the HTTP API.
 - The exact output or error text, and your Node.js version for local runs.
 
 Never paste tokens, private CI logs or customer data into an issue or discussion.

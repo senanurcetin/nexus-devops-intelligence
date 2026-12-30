@@ -13,7 +13,7 @@ Fill the `<...>` fields per engagement.
 | Repository reviewed | `<owner/name>` (public GitHub repository only) |
 | Requested by / reviewed by | `<name>` / `<human reviewer>` |
 | Review date (UTC) | `<YYYY-MM-DDTHH:MM:SSZ>` |
-| Tool version | NEXUSENA DevOps Intelligence `<git commit SHA>`, digest schema `nexus.devops.jarvis-digest/v1` |
+| Tool version | NEXUSENA DevOps Intelligence `<git commit SHA>`, digest schema `nexusena.devops.jarvis-digest/v1` |
 | How it was produced | `devops_repo_digest` (Jarvis MCP) or `npm run jarvis:digest -- <owner/name>`; Evidence Brief / Investigation Handoff exports |
 
 ## 2. What this deliverable contains

@@ -1,5 +1,5 @@
 {
-  "schema": "nexus.devops.pricing/v1",
+  "schema": "nexusena.devops.pricing/v1",
   "currency": "USD",
   "status": "owner-approved 2026-12-18",
   "note": "Only the three fixed prices are approved. Sales channel, delivery days, refund rule, service terms and tax setup are proposals waiting for Sena.",

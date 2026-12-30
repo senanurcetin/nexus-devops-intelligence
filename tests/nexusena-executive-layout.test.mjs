@@ -22,7 +22,7 @@ test('source-backed recommendations precede the evidence table and follow visual
     .map(s => page.indexOf(s));
   assert.ok(idx.every(i => i > 0));
   assert.ok(idx.every((v, i) => i === 0 || v > idx[i - 1]));
-  assert.ok(page.includes('nexus-devops-intelligence-grid'));
+  assert.ok(page.includes('nexusena-devops-intelligence-grid'));
   assert.ok(page.includes('nexusena-devops-queue-item'));
   assert.ok(page.includes('data-severity={item.severity}'));
   assert.ok(page.includes('recommendInvestigations(actions.data, pulls.data)'));

@@ -7,10 +7,10 @@ import { summarizePublicActions } from '../src/lib/github-public-actions.ts';
 import { summarizePublicPullRequests } from '../src/lib/nexusena-public-prs.ts';
 import {
   buildJarvisDigest, sanitizeDigestText, JARVIS_DIGEST_SCHEMA,
-} from '../src/lib/nexus-jarvis-digest.ts';
+} from '../src/lib/nexusena-jarvis-digest.ts';
 import {
   createJarvisMcpHandler, resolveLoopbackBase, handleJarvisLine, JARVIS_TOOLS,
-} from '../src/lib/nexus-jarvis-mcp.ts';
+} from '../src/lib/nexusena-jarvis-mcp.ts';
 
 const repository = 'owner/example';
 const NOW = new Date('2026-10-29T20:50:00.000Z');
@@ -59,14 +59,14 @@ test('loopback base must be a literal loopback http origin without credentials, 
   for (const bad of ['http://localhost:3000', 'https://127.0.0.1:3000', 'http://0.0.0.0:3000',
     'http://192.168.1.5:3000', 'http://example.com', 'http://user:pw@127.0.0.1:3000',
     'http://127.0.0.1:3000/app', 'http://127.0.0.1:3000/?x=1', 'http://127.0.0.1:3000/#a', 'not a url']) {
-    assert.throws(() => resolveLoopbackBase(bad), /NEXUS_DEVOPS_BASE_URL/, bad);
+    assert.throws(() => resolveLoopbackBase(bad), /NEXUSENA_DEVOPS_BASE_URL/, bad);
   }
 });
 
 test('MCP surface exposes exactly two read-only tools and no write capability', async () => {
   const handle = createJarvisMcpHandler({ fetchImpl: fakeFetch({}).impl, now: clock });
   const init = await handle({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
-  assert.equal(init.result.serverInfo.name, 'nexus-devops-intelligence');
+  assert.equal(init.result.serverInfo.name, 'nexusena-devops-intelligence');
   const list = await handle({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
   assert.deepEqual(list.result.tools.map(t => t.name), ['devops_health', 'devops_repo_digest']);
   for (const tool of list.result.tools) {
@@ -235,7 +235,7 @@ test('stdio server answers JSON-RPC over a real loopback HTTP service and reject
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   const child = spawn(process.execPath, ['--import', 'tsx', 'scripts/jarvis-mcp-server.mjs'], {
-    env: { ...process.env, NEXUS_DEVOPS_BASE_URL: base }, stdio: ['pipe', 'pipe', 'pipe'],
+    env: { ...process.env, NEXUSENA_DEVOPS_BASE_URL: base }, stdio: ['pipe', 'pipe', 'pipe'],
   });
   try {
     const out = [];
@@ -264,7 +264,7 @@ test('stdio server answers JSON-RPC over a real loopback HTTP service and reject
     server.close();
   }
   const bad = spawn(process.execPath, ['--import', 'tsx', 'scripts/jarvis-mcp-server.mjs'], {
-    env: { ...process.env, NEXUS_DEVOPS_BASE_URL: 'http://example.com' }, stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, NEXUSENA_DEVOPS_BASE_URL: 'http://example.com' }, stdio: ['ignore', 'pipe', 'pipe'],
   });
   const [code] = await once(bad, 'exit');
   assert.equal(code, 2);

@@ -1,5 +1,5 @@
 import { parsePublicRepository } from './github-public-actions.ts';
-import { buildJarvisDigest, digestHasEvidence, type SourceReceipt } from './nexus-jarvis-digest.ts';
+import { buildJarvisDigest, digestHasEvidence, type SourceReceipt } from './nexusena-jarvis-digest.ts';
 
 /**
  * Read-only MCP (JSON-RPC 2.0, one JSON object per line) adapter that lets the
@@ -21,10 +21,10 @@ const INVALID_PARAMS = -32602;
 export function resolveLoopbackBase(value: string | undefined): string {
   const raw = (value ?? DEFAULT_BASE).trim();
   let url: URL;
-  try { url = new URL(raw); } catch { throw new Error('NEXUS_DEVOPS_BASE_URL must be a valid URL.'); }
+  try { url = new URL(raw); } catch { throw new Error('NEXUSENA_DEVOPS_BASE_URL must be a valid URL.'); }
   if (url.protocol !== 'http:' || (url.hostname !== '127.0.0.1' && url.hostname !== '[::1]') ||
       url.username || url.password || url.search || url.hash || url.pathname !== '/') {
-    throw new Error('NEXUS_DEVOPS_BASE_URL must be a literal-loopback http origin such as http://127.0.0.1:3000.');
+    throw new Error('NEXUSENA_DEVOPS_BASE_URL must be a literal-loopback http origin such as http://127.0.0.1:3000.');
   }
   return url.origin;
 }
@@ -121,7 +121,7 @@ export const JARVIS_TOOLS = [
     outputSchema: {
       type: 'object',
       properties: {
-        schema: { const: 'nexus.devops.jarvis-digest/v1' },
+        schema: { const: 'nexusena.devops.jarvis-digest/v1' },
         repository: { type: 'string' },
         access: {
           type: 'object',
@@ -207,7 +207,7 @@ export function createJarvisMcpHandler(options: JarvisMcpOptions = {}) {
           ? asked as string : MCP_PROTOCOL_VERSION;
         return reply(m.id, {
           protocolVersion: version, capabilities: { tools: {} },
-          serverInfo: { name: 'nexus-devops-intelligence', version: '0.1.0' },
+          serverInfo: { name: 'nexusena-devops-intelligence', version: '0.1.0' },
         });
       }
       case 'ping': return reply(m.id, {});

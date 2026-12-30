@@ -10,7 +10,8 @@
 param([int]$Port = 3000, [string]$Repository = '')
 $ok = $true
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot '..\..')
-$t = Get-ScheduledTask -TaskName 'NEXUS-DevOps-Local' -ErrorAction SilentlyContinue
+$t = Get-ScheduledTask -TaskName 'NEXUSENA-DevOps-Local' -ErrorAction SilentlyContinue
+if (-not $t) { $t = Get-ScheduledTask -TaskName 'NEXUS-DevOps-Local' -ErrorAction SilentlyContinue }   # name before the NEXUSENA rename
 "task: " + $(if ($t) { "$($t.State)" } else { 'not registered' })
 if (-not $t) { $ok = $false } else {
   $trig = ($t.Triggers | ForEach-Object { $_.CimClass.CimClassName -replace '^MSFT_Task', '' -replace 'Trigger$', '' }) -join '+'
@@ -38,7 +39,7 @@ if (Test-Path $buildId) {
 } else { 'build: none (the start script builds once on first run)' }
 if ($Repository) {
   Push-Location $repoRoot
-  $env:NEXUS_DEVOPS_BASE_URL = "http://127.0.0.1:$Port"
+  $env:NEXUSENA_DEVOPS_BASE_URL = "http://127.0.0.1:$Port"
   $o = node --import tsx scripts/jarvis-digest.mjs $Repository
   "digest exit: $LASTEXITCODE"
   try { $d = $o | ConvertFrom-Json; "posture: $($d.posture.state); sources: $($d.sources.actions.state)/$($d.sources.pull_requests.state)" } catch { 'digest: unreadable' }

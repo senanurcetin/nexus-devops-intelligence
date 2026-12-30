@@ -11,7 +11,7 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run typecheck && NEXUS_SELF_HOSTED_BUILD=1 npm run build
+RUN npm run typecheck && NEXUSENA_SELF_HOSTED_BUILD=1 npm run build
 
 FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:985b7a195968208e02e7af9713e0941b395b71a0cc861f218991076a73a28533 AS runtime
 WORKDIR /app

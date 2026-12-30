@@ -51,6 +51,6 @@ runs:
         INPUT_SHA: ${{ inputs.sha }}
         INPUT_FAIL_ON_FAILURE: ${{ inputs.fail-on-failure }}
         INPUT_FAIL_ON_PENDING: ${{ inputs.fail-on-pending }}
-        NEXUS_GITHUB_TOKEN: ${{ inputs.token }}
-        NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN: ${{ inputs.token != '' && '1' || '0' }}
+        NEXUSENA_GITHUB_TOKEN: ${{ inputs.token }}
+        NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN: ${{ inputs.token != '' && '1' || '0' }}
       run: node "$GITHUB_ACTION_PATH/scripts/action-commit-checks.mjs"

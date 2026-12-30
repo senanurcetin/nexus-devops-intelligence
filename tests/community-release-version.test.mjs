@@ -23,7 +23,7 @@ test('Docker-only install docs include host-side smoke and shutdown without npm'
   const guide = read('docs/COMMUNITY_SELF_HOSTED.md');
   assert.match(policy, /does not need Node\.js\/npm installed on the host/);
   assert.match(policy, /curl\.exe/);
-  assert.match(policy, /docker compose port nexus 3000/);
+  assert.match(policy, /docker compose port nexusena 3000/);
   assert.match(policy, /docker compose down/);
   assert.match(guide, /Node\.js is optional on the Docker host/);
   assert.match(guide, /curl\.exe/);

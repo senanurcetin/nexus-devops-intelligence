@@ -1,10 +1,11 @@
 // Read-only reading order for several PUBLIC repositories (personal edition).
 // Usage: node --import tsx scripts/jarvis-watchlist.mjs [--json] owner/a owner/b ...
 //        node --import tsx scripts/jarvis-watchlist.mjs [--json] --file repos.txt   (one owner/name per line, # comments)
-// Env: NEXUS_DEVOPS_BASE_URL (local service). Up to 10 repositories; sequential requests.
+// Env: NEXUSENA_DEVOPS_BASE_URL (local service). Up to 10 repositories; sequential requests.
 // Exit codes: 0 at least one repository had a verified source, 2 bad arguments/config, 3 none readable.
 import { readFileSync } from 'node:fs';
-import { createJarvisMcpHandler } from '../src/lib/nexus-jarvis-mcp.ts';
+import { createJarvisMcpHandler } from '../src/lib/nexusena-jarvis-mcp.ts';
+import { readSetting } from '../src/lib/nexusena-env.mjs';
 import { parsePublicRepository } from '../src/lib/github-public-actions.ts';
 import { triageWatchlist, watchlistMarkdown, WATCHLIST_MAX_REPOSITORIES } from '../src/lib/nexusena-watchlist-triage.ts';
 
@@ -32,7 +33,7 @@ for (const name of names) {
 
 let handle;
 try {
-  handle = createJarvisMcpHandler({ baseUrl: process.env.NEXUS_DEVOPS_BASE_URL });
+  handle = createJarvisMcpHandler({ baseUrl: readSetting('NEXUSENA_DEVOPS_BASE_URL') });
 } catch (error) {
   fail(error instanceof Error ? error.message : 'invalid configuration');
 }

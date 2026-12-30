@@ -8,7 +8,7 @@ DevOps stays an independent service: Jarvis talks to it through a read-only MCP 
 
 A zero-dependency MCP (JSON-RPC 2.0, one JSON object per line) stdio server, `scripts/jarvis-mcp-server.mjs`, that lets the
 Jarvis orchestrator query a **local** NEXUSENA DevOps service (default `http://127.0.0.1:3000`). It reuses the dashboard's own
-validators, risk posture and investigation queue (`src/lib/nexus-jarvis-digest.ts`, `src/lib/nexus-jarvis-mcp.ts`).
+validators, risk posture and investigation queue (`src/lib/nexusena-jarvis-digest.ts`, `src/lib/nexusena-jarvis-mcp.ts`).
 It adds no data source, no write path, no AI diagnosis and no authority to merge or release.
 
 | Tool | Purpose | Network |
@@ -23,9 +23,9 @@ For several of your own public repositories at once: `npm run jarvis:watchlist -
 
 For a project you downloaded or cloned to this computer: `npm run jarvis:localcheck -- <folder>` (add `--json` for machine output; exit 0 no high findings, 1 at least one high finding, 2 bad arguments or a folder that cannot be scanned). It is a static, read-only check, similar in spirit to a first look at what GitHub Actions would flag: it reads files and `.git/HEAD` / `.git/config` as text and runs nothing (no project code, no package scripts, no git command, no network, symlinks are not followed). It looks at workflow files (`pull_request_target`, missing `permissions`, untrusted `github.event.*` values inside `run:`, pipe-to-shell, `secrets: inherit`, unpinned actions, missing timeouts), Dockerfiles, `.env` files versus `.gitignore`, credential-shaped strings (reported by kind, file and line only; the value is never printed), remote URLs with embedded credentials, and basic package/requirements hygiene. Limits are printed in the report: rules are heuristics, dependency vulnerabilities are not checked, and a clean result does not mean the project is safe. Inside test or fixture folders and files, credential-shaped text is usually a fake value, so loose assignments are shown as low and provider-shaped keys (AWS, GitHub, private-key headers and similar) as medium instead of high; they are still listed so a real key pasted into a test is not hidden. It is not exposed through the Jarvis MCP adapter, which keeps exactly the two read-only tools above.
 
-Both CLIs print a versioned JSON document with `--json`: the watchlist carries `schema: "nexus.devops.watchlist/v1"` (added 30 Oct 2026) and the local check `schema: "nexus.devops.local-check/v1"`. Jarvis reaches them through its own opt-in gateway tools `devops.watchlist` and `devops.local_check` (see Jarvis `docs/DEVOPS-MODULE.md`), which run these two CLIs, re-validate the schema and sizes and fail closed on anything else. That is a Jarvis-side change on a separate branch: it is local only, not merged, and the running Jarvis tree does not contain it until the DevOps module landing happens.
+Both CLIs print a versioned JSON document with `--json`: the watchlist carries `schema: "nexusena.devops.watchlist/v1"` (added 30 Oct 2026) and the local check `schema: "nexusena.devops.local-check/v1"`. Jarvis reaches them through its own opt-in gateway tools `devops.watchlist` and `devops.local_check` (see Jarvis `docs/DEVOPS-MODULE.md`), which run these two CLIs, re-validate the schema and sizes and fail closed on anything else. That is a Jarvis-side change on a separate branch: it is local only, not merged, and the running Jarvis tree does not contain it until the DevOps module landing happens.
 
-## Digest contract (`nexus.devops.jarvis-digest/v1`)
+## Digest contract (`nexusena.devops.jarvis-digest/v1`)
 
 `schema`, `generated_at_utc`, `repository`, `data_source`, `access` (always `read_only`, `write_actions: []`,
 `release_authorized: false`, `merge_approval: false`), `handling`, `sources.{actions,pull_requests}`
@@ -41,12 +41,12 @@ cd C:\NEXUS-AI\nexus-devops-intelligence
 npm ci --ignore-scripts          # once
 npm run build
 node node_modules\next\dist\bin\next start -H 127.0.0.1 -p 3000    # the local service (keep it loopback-only)
-$env:NEXUS_DEVOPS_BASE_URL = 'http://127.0.0.1:3000'               # optional; this is the default
+$env:NEXUSENA_DEVOPS_BASE_URL = 'http://127.0.0.1:3000'               # optional; this is the default
 npm run jarvis:mcp                                                  # MCP stdio server for Jarvis
 npm run jarvis:verify                                               # repeatable end-to-end check of the adapter against the running local service (no GitHub request; add `-- --repository owner/name` for one digest)
 ```
 
-`NEXUS_DEVOPS_BASE_URL` must be a literal-loopback `http` origin (`127.0.0.1` or `[::1]`, no credentials, path or query);
+`NEXUSENA_DEVOPS_BASE_URL` must be a literal-loopback `http` origin (`127.0.0.1` or `[::1]`, no credentials, path or query);
 anything else makes the server exit with code 2 before it reads a single request.
 
 ## Security model
@@ -87,14 +87,21 @@ To use it in a Jarvis process: build the gateway with `registry=devops_registry(
 
 ## Auto-start (Windows, per user, no admin)
 
-`ops/windows/` holds four scripts. `Install-NexusDevopsAutostart.ps1 -StartNow` registers the scheduled task `NEXUS-DevOps-Local`:
+`ops/windows/` holds four scripts, plus `Start-NexusDevops.ps1`, a forwarder for tasks registered under the old name. `Install-NexusenaDevopsAutostart.ps1 -StartNow` registers the scheduled task `NEXUSENA-DevOps-Local`:
 current user, `Limited` run level, hidden, triggers = logon plus a 10-minute repetition safety net, `MultipleInstances=IgnoreNew`.
-`Start-NexusDevops.ps1` binds `127.0.0.1` only (no parameter changes that), builds once if needed, refuses to start when the port is held
+`Start-NexusenaDevops.ps1` binds `127.0.0.1` only (no parameter changes that), builds once if needed, refuses to start when the port is held
 by something else, exits at once when the service is already healthy, and supervises `next start` itself (restart after 5 s, at most
 8 starts per 10 minutes). The supervision lives in the script because Task Scheduler's "restart on failure" did **not** restart the task
-when the action merely exited non-zero (observed here: the task went back to `Ready` with result `0xFFFFFFFF`). `Test-NexusDevops.ps1`
-is a read-only status check: task state and triggers, loopback-only listener, health 200, and whether the served `.next` build is older than the latest commit that touches the app (src, public, lockfile, Next config; `STALE` is reported but does not fail the check); exit code 0 only when the task exists, the listener is loopback-only and health is 200. `-Repository owner/name` also runs one digest. `Uninstall-NexusDevopsAutostart.ps1` removes the task and
-stops the service. Logs: `%LOCALAPPDATA%\NEXUS\devops\logs\service.log` (UTF-8, rotated at 5 MB). Not tested: an actual reboot/logon.
+when the action merely exited non-zero (observed here: the task went back to `Ready` with result `0xFFFFFFFF`). `Test-NexusenaDevops.ps1`
+is a read-only status check: task state and triggers, loopback-only listener, health 200, and whether the served `.next` build is older than the latest commit that touches the app (src, public, lockfile, Next config; `STALE` is reported but does not fail the check); exit code 0 only when the task exists, the listener is loopback-only and health is 200. `-Repository owner/name` also runs one digest. `Uninstall-NexusenaDevopsAutostart.ps1` removes the task and
+stops the service. Logs: `%LOCALAPPDATA%\NEXUSENA\devops\logs\service.log` (or the older `NEXUS` folder while only that one exists) (UTF-8, rotated at 5 MB). Not tested: an actual reboot/logon.
+
+### Names used before the NEXUSENA rename
+
+Existing installations keep working after an update. `NEXUS_DEVOPS_BASE_URL`, `NEXUS_DEVOPS_PORT`, `NEXUS_DEVOPS_NODE`,
+`NEXUS_GITHUB_TOKEN`, `NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN` and `NEXUS_PUBLIC_COMMIT_CHECKS` are read when the `NEXUSENA_*` name is
+not set. The old start scripts forward to the new ones, and the installers replace the old task or unit. Output carries only the
+new schema ids (`nexusena.devops.*`), so a consumer that compares the id must accept the new one before this version is deployed.
 
 ## MCP details (checked against the MCP specification, 2025-06-18 and later)
 
@@ -124,13 +131,13 @@ stops the service. Logs: `%LOCALAPPDATA%\NEXUS\devops\logs\service.log` (UTF-8, 
 
 ## Auto-start (Linux, systemd user service, no root)
 
-`ops/linux/install-user-service.sh [--port 3000]` writes `~/.config/systemd/user/nexus-devops.service` (loopback `127.0.0.1` only, `Restart=on-failure` after 5 s, at most 8 starts per 10 minutes) and enables it; `ops/linux/uninstall-user-service.sh` removes it. `ops/linux/start-nexus-devops.sh` exits 0 if the port is already healthy, exits 3 if another program holds the port, and builds once if no production build exists. Logs: `journalctl --user -u nexus-devops`. The service stops at logout unless an administrator runs `sudo loginctl enable-linger <user>` (the scripts never run sudo). Tested only under WSL2 Ubuntu so far (see COMMERCIAL_READINESS_2026-10-29.md).
+`ops/linux/install-user-service.sh [--port 3000]` writes `~/.config/systemd/user/nexusena-devops.service` (loopback `127.0.0.1` only, `Restart=on-failure` after 5 s, at most 8 starts per 10 minutes) and enables it; `ops/linux/uninstall-user-service.sh` removes it. `ops/linux/start-nexusena-devops.sh` exits 0 if the port is already healthy, exits 3 if another program holds the port, and builds once if no production build exists. Logs: `journalctl --user -u nexusena-devops`. The service stops at logout unless an administrator runs `sudo loginctl enable-linger <user>` (the scripts never run sudo). Tested only under WSL2 Ubuntu so far (see COMMERCIAL_READINESS_2026-10-29.md).
 
 ## Repeated failure signals in the digest handoff
 
-`handoff_markdown` may contain a `## Repeated failure signals (sample-bound)` section when one workflow name has 2 or more confirmed failures among the sampled runs (at most 10). It counts only decisive runs (completed success or confirmed failure), ignores cancelled, skipped, neutral and unfinished runs, and makes no flake-rate, root-cause or approval claim. Treat it, like all digest text, as untrusted data. The digest schema `nexus.devops.jarvis-digest/v1` is unchanged. The dashboard shows the same signals on screen (Investigations section, above the queue) from the same verified, unfiltered sample; the panel is absent when no workflow has 2 or more confirmed failures and adds no network request.
+`handoff_markdown` may contain a `## Repeated failure signals (sample-bound)` section when one workflow name has 2 or more confirmed failures among the sampled runs (at most 10). It counts only decisive runs (completed success or confirmed failure), ignores cancelled, skipped, neutral and unfinished runs, and makes no flake-rate, root-cause or approval claim. Treat it, like all digest text, as untrusted data. The digest schema `nexusena.devops.jarvis-digest/v1` is unchanged. The dashboard shows the same signals on screen (Investigations section, above the queue) from the same verified, unfiltered sample; the panel is absent when no workflow has 2 or more confirmed failures and adds no network request.
 
-The same field may also contain a `## Change impact signals (sample-bound)` section (P3 slice 3). It appears only when the sampled runs carry commit data and one workflow either has a failure window on a branch (failures begin at commit X; the last decisive success before them on that branch was commit Y, with a GitHub compare link between them) or both failed and succeeded on the same commit; it may also list a sampled open pull request whose exact head commit failed one or more sampled workflows. Branches and workflows are never mixed, runs without commit data are ignored, and the section states how many sampled runs carried commit data. It is a pointer for a human reviewer, not a statement about which change caused a failure; the digest schema `nexus.devops.jarvis-digest/v1` is unchanged.
+The same field may also contain a `## Change impact signals (sample-bound)` section (P3 slice 3). It appears only when the sampled runs carry commit data and one workflow either has a failure window on a branch (failures begin at commit X; the last decisive success before them on that branch was commit Y, with a GitHub compare link between them) or both failed and succeeded on the same commit; it may also list a sampled open pull request whose exact head commit failed one or more sampled workflows. Branches and workflows are never mixed, runs without commit data are ignored, and the section states how many sampled runs carried commit data. It is a pointer for a human reviewer, not a statement about which change caused a failure; the digest schema `nexusena.devops.jarvis-digest/v1` is unchanged.
 
 ## Using the digest from the Jarvis tool gateway (signed lease)
 
@@ -150,7 +157,7 @@ python -m nexus_jarvis.gateway.devops_serve --manifest LEASE.json --secret-file 
 
 The last command is an MCP stdio server (JSON-RPC, one object per line); register that command line as a stdio MCP server in the client
 (OpenJarvis: `[[mcp.servers]]` with `include_tools = ["devops.repo_digest"]`). Verified end to end on 30 Oct 2026 with a throw-away key:
-`tools/list` shows only `devops.repo_digest`; a live call returns the `nexus.devops.jarvis-digest/v1` digest as `untrusted_data` with
+`tools/list` shows only `devops.repo_digest`; a live call returns the `nexusena.devops.jarvis-digest/v1` digest as `untrusted_data` with
 `merge_approval: false` and `release_authorized: false`; an invalid repository and a tool outside the lease are refused; the audit log
 verifies (`audit: OK`). Not verified: loading this server inside a running OpenJarvis instance (none on this PC), and the connector
 matrix stays unchanged by ANA CORE's decision. The lease is `public` data class and the tool is marked egress, so a `private` or

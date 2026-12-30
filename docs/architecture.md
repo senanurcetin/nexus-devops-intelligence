@@ -75,7 +75,7 @@ Routing and admission helpers live in `src/lib/nexusena-public-gate.ts`, `nexuse
 **Runtime surfaces must remain separated:**
 
 - **GitHub `main` at this audit** was `3838027cdaa0c020caba76e591d04adba8bfb144` and had **no** Dockerfile/Compose.
-- **Proposed Community** is a `127.0.0.1`-published, non-root, single-device self-hosted Next.js standalone container in [draft PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80). Docker builds use `NEXUS_SELF_HOSTED_BUILD=1`; Vercel builds intentionally retain the default config. Docker runtime safety requires independent host checks, not just Compose text.
+- **Proposed Community** is a `127.0.0.1`-published, non-root, single-device self-hosted Next.js standalone container in [draft PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80). Docker builds use `NEXUSENA_SELF_HOSTED_BUILD=1`; Vercel builds intentionally retain the default config. Docker runtime safety requires independent host checks, not just Compose text.
 - **Existing hosted Vercel** includes separate historical Production/Preview deployed SHAs, not current `main`. `vercel.json` disables Git-triggered deployment; new deployments require explicit owner consent.
 - **Future Pro/Cloud** rights-cleared modules, auth, multi-tenancy, customer data storage and paid hosting do **not** exist in this MIT Community runtime and should not be shown as capabilities.
 

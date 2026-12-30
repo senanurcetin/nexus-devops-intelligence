@@ -4,6 +4,7 @@ import { parsePublicCommitSha, loadPublicCommitChecks } from '@/lib/github-publi
 import { checkVercelPublicRateLimit } from '@/lib/nexusena-public-rate-limit';
 import { checkVercelSharedPublicRateLimit } from '@/lib/nexusena-shared-rate-limit';
 import { coordinatePublicQuery } from '@/lib/nexusena-public-gate';
+import { readSetting } from '@/lib/nexusena-env.mjs';
 
 export const runtime = 'nodejs';
 
@@ -16,7 +17,7 @@ function cacheable(result: { status: number; body: unknown }): boolean {
 /**
  * On-demand only: never invoked by initial repository selection, exports or
  * link hydration. Anonymous GitHub reads only (two upstream GETs per lookup).
- * Disabled on hosted (Vercel) deployments unless NEXUS_PUBLIC_COMMIT_CHECKS=1,
+ * Disabled on hosted (Vercel) deployments unless NEXUSENA_PUBLIC_COMMIT_CHECKS=1,
  * because the 60/hour anonymous GitHub budget is shared by every visitor.
  */
 export async function GET(request: NextRequest) {
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
       { status: 400, headers: { 'Cache-Control': 'no-store' } },
     );
   }
-  if (process.env.VERCEL === '1' && process.env.NEXUS_PUBLIC_COMMIT_CHECKS !== '1') {
+  if (process.env.VERCEL === '1' && readSetting('NEXUSENA_PUBLIC_COMMIT_CHECKS') !== '1') {
     return NextResponse.json({ error: 'Commit checks are not enabled on this deployment.' }, {
       status: 404, headers: { 'Cache-Control': 'no-store' },
     });
@@ -48,7 +49,7 @@ export async function GET(request: NextRequest) {
       status: 429,
       headers: { 'Cache-Control': 'no-store',
         'Retry-After': String(shared.retryAfterSeconds),
-        'X-Nexus-Rate-Limit-Source': 'shared-redis' },
+        'X-Nexusena-Rate-Limit-Source': 'shared-redis' },
     });
   }
   if (shared.kind === 'unavailable') {
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest) {
       { error: 'Public analysis is temporarily unavailable. Please retry shortly.' },
       { status: 503, headers: {
         'Cache-Control': 'no-store', 'Retry-After': '5',
-        'X-Nexus-Rate-Limit-Source': 'shared-redis-unavailable',
+        'X-Nexusena-Rate-Limit-Source': 'shared-redis-unavailable',
       } },
     );
   }
@@ -66,7 +67,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Request limit reached. Please retry later.' }, {
         status: 429, headers: { 'Cache-Control': 'no-store',
           'Retry-After': String(local.retryAfterSeconds),
-          'X-Nexus-Rate-Limit-Source': 'local-fallback',
+          'X-Nexusena-Rate-Limit-Source': 'local-fallback',
         },
       });
     }
@@ -81,9 +82,9 @@ export async function GET(request: NextRequest) {
       // Cache only fully verified, complete, settled evidence; anything partial,
       // truncated or still pending may change and must not be cached.
       'Cache-Control': cacheable(result) ? 'public, max-age=60, stale-while-revalidate=120' : 'no-store',
-      'X-Nexus-Rate-Limit-Mode': shared.kind === 'allowed' ? 'shared-redis'
+      'X-Nexusena-Rate-Limit-Mode': shared.kind === 'allowed' ? 'shared-redis'
         : process.env.VERCEL === '1' ? 'local-fallback' : 'inactive',
-      ...(result.status === 429 ? { 'X-Nexus-Rate-Limit-Source': 'github-upstream' } : {}),
+      ...(result.status === 429 ? { 'X-Nexusena-Rate-Limit-Source': 'github-upstream' } : {}),
       ...(result.status === 429 && result.retryAfterSeconds !== undefined ?
         { 'Retry-After': String(result.retryAfterSeconds) } : {}),
     },

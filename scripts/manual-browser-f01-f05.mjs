@@ -26,7 +26,7 @@ import { summarizePublicRunEvidence } from '../src/lib/nexusena-workflow-run-evi
 import { summarizePublicWorkflowTrend } from '../src/lib/nexusena-workflow-trends.ts';
 
 const require = createRequire(import.meta.url);
-const source = new URL(process.env.NEXUS_BROWSER_BASE_URL || 'http://127.0.0.1:3000/');
+const source = new URL(process.env.NEXUSENA_BROWSER_BASE_URL || 'http://127.0.0.1:3000/');
 if (source.protocol !== 'http:' ||
   !['localhost', '127.0.0.1', '[::1]'].includes(source.hostname) ||
   source.pathname !== '/' || source.search || source.hash ||
@@ -35,11 +35,11 @@ if (source.protocol !== 'http:' ||
 }
 const base = source.origin;
 // Only explicit supported engines; never silently fall back to Chromium on failure.
-const engineName = process.env.NEXUS_BROWSER_ENGINE || 'chromium';
+const engineName = process.env.NEXUSENA_BROWSER_ENGINE || 'chromium';
 if (!['chromium','firefox','webkit'].includes(engineName)) {
-  throw new Error('NEXUS_BROWSER_ENGINE must be chromium, firefox or webkit.');
+  throw new Error('NEXUSENA_BROWSER_ENGINE must be chromium, firefox or webkit.');
 }
-const captureDir = process.env.NEXUS_BROWSER_CAPTURE_DIR || null;
+const captureDir = process.env.NEXUSENA_BROWSER_CAPTURE_DIR || null;
 const exactSourceTag = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {encoding:'utf8'}).trim();
 const repoA = 'owner/one', repoB = 'owner/two';
 const stamp = '2026-10-13T12:00:00Z';
@@ -177,7 +177,7 @@ async function runJourney(browser, name, width, scenario) {
       const reply = fixtureResponse(url.pathname, repository, url.searchParams, scenario);
       await route.fulfill({status: reply.status, contentType: 'application/json',
         headers: { 'cache-control': 'no-store', 'x-vercel-cache':'MISS',
-          'x-nexus-rate-limit-mode':'inactive' }, body: JSON.stringify(reply.body)});
+          'x-nexusena-rate-limit-mode':'inactive' }, body: JSON.stringify(reply.body)});
     } catch (e) {
       jsErrors.push('Route intercept: ' + String(e));
       try { await route.abort(); } catch {}
@@ -515,8 +515,8 @@ try {
 const browser = await browserType.launch({
   headless: true,
   ...(engineName === 'chromium' ? {
-    ...(process.env.NEXUS_CHROMIUM_EXECUTABLE
-      ? {executablePath: process.env.NEXUS_CHROMIUM_EXECUTABLE} : {}),
+    ...(process.env.NEXUSENA_CHROMIUM_EXECUTABLE
+      ? {executablePath: process.env.NEXUSENA_CHROMIUM_EXECUTABLE} : {}),
     args:['--no-sandbox'],
   } : {}),
 });

@@ -15,7 +15,7 @@ test('manual browser regression denies production, preview, and non-loopback ori
     'http://127.0.0.1:3000/?token=unwanted',
   ]) {
     const result = spawnSync(process.execPath, ['--import', 'tsx', runner], {
-      env: {...process.env, NEXUS_BROWSER_BASE_URL: value},
+      env: {...process.env, NEXUSENA_BROWSER_BASE_URL: value},
       encoding:'utf8', timeout:7000,
     });
     assert.notEqual(result.status, 0, value);
@@ -27,12 +27,12 @@ test('manual browser regression denies production, preview, and non-loopback ori
 test('manual multi-engine runner refuses unsupported browser engines before any launch', () => {
   for (const value of ['safari','chromium --unsafe','WebKit','', '../webkit']) {
     const result = spawnSync(process.execPath, ['--import', 'tsx', runner], {
-      env: {...process.env, NEXUS_BROWSER_BASE_URL:'http://127.0.0.1:3000/',
-        NEXUS_BROWSER_ENGINE:value || 'unsupported-empty'},
+      env: {...process.env, NEXUSENA_BROWSER_BASE_URL:'http://127.0.0.1:3000/',
+        NEXUSENA_BROWSER_ENGINE:value || 'unsupported-empty'},
       encoding:'utf8', timeout:7000,
     });
     assert.notEqual(result.status,0,value);
-    assert.match(result.stderr,/NEXUS_BROWSER_ENGINE must be chromium, firefox or webkit/);
+    assert.match(result.stderr,/NEXUSENA_BROWSER_ENGINE must be chromium, firefox or webkit/);
     assert.doesNotMatch(result.stdout,/scenario|PASSED/);
   }
 });

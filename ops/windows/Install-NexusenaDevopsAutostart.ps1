@@ -2,7 +2,7 @@
 .SYNOPSIS
   Registers a per-user, non-elevated logon task that keeps the local NEXUSENA DevOps service running.
 .DESCRIPTION
-  Task name: NEXUS-DevOps-Local. Runs as the current user (no admin, no stored password), hidden, supervises the process (restart after 5 s, storm guard) and never runs two copies. Reversible with Uninstall-NexusDevopsAutostart.ps1. Supports -WhatIf.
+  Task name: NEXUSENA-DevOps-Local. Runs as the current user (no admin, no stored password), hidden, supervises the process (restart after 5 s, storm guard) and never runs two copies. Reversible with Uninstall-NexusenaDevopsAutostart.ps1. Supports -WhatIf.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -10,8 +10,9 @@ param(
   [switch]$StartNow
 )
 $ErrorActionPreference = 'Stop'
-$taskName = 'NEXUS-DevOps-Local'
-$script = Join-Path $PSScriptRoot 'Start-NexusDevops.ps1'
+$taskName = 'NEXUSENA-DevOps-Local'
+$oldTaskName = 'NEXUS-DevOps-Local'   # used before the NEXUSENA rename
+$script = Join-Path $PSScriptRoot 'Start-NexusenaDevops.ps1'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $node = (Get-Command node -ErrorAction Stop).Source
 if (-not (Test-Path (Join-Path $repo 'node_modules\next\dist\bin\next'))) { throw 'Run "npm ci --ignore-scripts" in the repository first.' }
@@ -31,5 +32,11 @@ if ($PSCmdlet.ShouldProcess($taskName, "Register logon task for $user (loopback 
   Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal `
     -Description 'NEXUSENA DevOps Intelligence, local loopback-only service for Jarvis (read-only).' -Force | Out-Null
   Write-Host "Registered $taskName for $user."
+  # Remove the old task only after the new one exists, so that a failed registration leaves the service in place.
+  if (Get-ScheduledTask -TaskName $oldTaskName -ErrorAction SilentlyContinue) {
+    Stop-ScheduledTask -TaskName $oldTaskName -ErrorAction SilentlyContinue
+    Unregister-ScheduledTask -TaskName $oldTaskName -Confirm:$false
+    Write-Host "Removed the old task $oldTaskName."
+  }
   if ($StartNow) { Start-ScheduledTask -TaskName $taskName; Write-Host 'Started.' }
 }

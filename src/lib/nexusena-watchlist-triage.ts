@@ -1,4 +1,4 @@
-import { JARVIS_DIGEST_SCHEMA, sanitizeDigestText, type JarvisDigest } from './nexus-jarvis-digest.ts';
+import { JARVIS_DIGEST_SCHEMA, sanitizeDigestText, type JarvisDigest } from './nexusena-jarvis-digest.ts';
 import type { RiskPostureState } from './nexusena-risk-posture.ts';
 
 /**
@@ -10,7 +10,7 @@ import type { RiskPostureState } from './nexusena-risk-posture.ts';
  * NOT reported as safe, and the order is not approval to merge or release.
  */
 export const WATCHLIST_MAX_REPOSITORIES = 10;
-export const WATCHLIST_SCHEMA = 'nexus.devops.watchlist/v1' as const;
+export const WATCHLIST_SCHEMA = 'nexusena.devops.watchlist/v1' as const;
 
 export const WATCHLIST_ORDER_RULE =
   'Reading order, not a risk score: (1) posture state: investigate_observed, review_observed, ' +

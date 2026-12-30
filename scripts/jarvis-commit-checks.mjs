@@ -2,7 +2,7 @@
 // Standalone read-only JARVIS bridge. No NEXUSENA service or paid provider API needed.
 // node scripts/jarvis-commit-checks.mjs --json owner/repo <full-commit-sha>
 import { readFileSync } from 'node:fs';
-import { collectCommitChecks, validateCommitTarget } from '../src/lib/nexus-commit-checks.mjs';
+import { collectCommitChecks, validateCommitTarget } from '../src/lib/nexusena-commit-checks.mjs';
 
 const usage = 'Usage: node scripts/jarvis-commit-checks.mjs [--json] owner/repo FULL_COMMIT_SHA';
 const args = process.argv.slice(2);

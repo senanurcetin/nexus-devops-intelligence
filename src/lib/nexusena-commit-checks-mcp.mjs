@@ -1,4 +1,4 @@
-import { collectCommitChecks, validateCommitTarget } from './nexus-commit-checks.mjs';
+import { collectCommitChecks, validateCommitTarget } from './nexusena-commit-checks.mjs';
 
 // Independent MCP JSON-RPC entry point: JARVIS can run this stdio server even
 // when the optional Next.js dashboard is stopped. Public GitHub GETs only.
@@ -28,7 +28,7 @@ export const COMMIT_CHECKS_MCP_TOOL = {
   outputSchema: {
     type: 'object',
     properties: {
-      schema: { const: 'nexus.devops.commit-checks/v1' },
+      schema: { const: 'nexusena.devops.commit-checks/v1' },
       repository: { type: 'string' },
       commit_sha: { type: 'string' },
       coverage: { type: 'string' },
@@ -107,7 +107,7 @@ export function createCommitChecksMcpHandler({
       try {
         const result = await collect({ repository: args.repository, sha: args.sha });
         const verified = result?.coverage && result.coverage !== 'none';
-        if (!result || result.schema !== 'nexus.devops.commit-checks/v1' ||
+        if (!result || result.schema !== 'nexusena.devops.commit-checks/v1' ||
             result.repository !== args.repository || result.commit_sha !== args.sha ||
             result.access?.mode !== 'read_only' || result.access?.paid_api_used !== false ||
             !Array.isArray(result.access.write_actions) || result.access.write_actions.length > 0) {

@@ -111,7 +111,7 @@ export async function probeProtectedRedisPreview({
       };
     }
     if (response.status === 429) {
-      const originSource = response.headers.get('x-nexus-rate-limit-source');
+      const originSource = response.headers.get('x-nexusena-rate-limit-source');
       const correctHeaders = originSource === 'shared-redis' &&
         response.headers.get('cache-control')?.includes('no-store') &&
         validRetryAfter(response.headers.get('retry-after'));
@@ -126,7 +126,7 @@ export async function probeProtectedRedisPreview({
     if (response.status !== 200) {
       return { state: 'blocked', reason: 'unexpected-api-status', requests: index };
     }
-    if (response.headers.get('x-nexus-rate-limit-mode') !== 'shared-redis') {
+    if (response.headers.get('x-nexusena-rate-limit-mode') !== 'shared-redis') {
       return { state: 'blocked', reason: 'redis-not-active-or-old-deployment', requests: index };
     }
     allowed++;
@@ -165,7 +165,7 @@ if (invoked) {
     : 0;
   const result = await probeProtectedRedisPreview({
     url: valueIndex >= 0 ? args[valueIndex] : '',
-    bypassToken: process.env.NEXUS_PREVIEW_PROTECTION_BYPASS || '',
+    bypassToken: process.env.NEXUSENA_PREVIEW_PROTECTION_BYPASS || '',
     confirm21,
     authorizedRequests,
   });

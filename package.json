@@ -1,11 +1,11 @@
 {
-  "name": "nexus-devops-intelligence",
+  "name": "nexusena-devops-intelligence",
   "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "description": "Independent, read-only GitHub CI and pull request intelligence dashboard",
   "bin": {
-    "nexus-commit-checks": "scripts/jarvis-commit-checks.mjs"
+    "nexusena-commit-checks": "scripts/jarvis-commit-checks.mjs"
   },
   "scripts": {
     "dev": "next dev",

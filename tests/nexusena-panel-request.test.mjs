@@ -102,9 +102,9 @@ test('panel receipt reports only allowlisted metadata from existing successful H
       status:200,headers:{
         'content-type':'application/json',
         'x-vercel-cache':'MISS',
-        'x-nexus-rate-limit-mode':'shared-redis',
+        'x-nexusena-rate-limit-mode':'shared-redis',
         'set-cookie':'session=very-private-token',
-        'x-nexus-rate-limit-source':'evil-secret',
+        'x-nexusena-rate-limit-source':'evil-secret',
       },
     });
   });
@@ -122,8 +122,8 @@ test('panel receipt uses stable allowlist for forged CDN and rate headers', asyn
       new Response(JSON.stringify({repository:'owner/repo'}),{
         status:200, headers:{
           'content-type':'application/json','x-vercel-cache':bad,
-          'x-nexus-rate-limit-mode':bad,
-          'x-nexus-rate-limit-source':bad,
+          'x-nexusena-rate-limit-mode':bad,
+          'x-nexusena-rate-limit-source':bad,
         },
       }));
     assert.deepEqual(result.receipt,{
@@ -138,7 +138,7 @@ test('panel diagnostics preserve safe 429 and 503 observations without raw paylo
   const limited = await readPublicPanel('/api/public-actions',signal(),async()=>new Response(
     '<h1>private WAF error</h1>',{status:429,headers:{
       'retry-after':'10','x-vercel-cache':'BYPASS',
-      'x-nexus-rate-limit-source':'shared-redis',
+      'x-nexusena-rate-limit-source':'shared-redis',
     }}));
   assert.equal(limited.receipt?.status,429);
   assert.equal(limited.receipt?.cache,'BYPASS');
@@ -146,7 +146,7 @@ test('panel diagnostics preserve safe 429 and 503 observations without raw paylo
   assert.doesNotMatch(JSON.stringify(limited),/private WAF error/);
   const unavailable = await readPublicPanel('/api/public-prs',signal(),async()=>
     new Response('private transport data',{status:503,headers:{
-      'x-nexus-rate-limit-source':'shared-redis-unavailable',
+      'x-nexusena-rate-limit-source':'shared-redis-unavailable',
       'x-vercel-cache':'STALE',
     }}));
   assert.equal(unavailable.receipt?.status,503);
@@ -167,7 +167,7 @@ test('panel abort and network exception never claim a received HTTP status', asy
 test('copyable G04 receipt report contains only allowlisted metadata and no secrets',async()=>{
   const response = new Response('private-token-must-never-appear',{status:503,headers:{
     'x-vercel-cache':'BYPASS',
-    'x-nexus-rate-limit-source':'shared-redis-unavailable',
+    'x-nexusena-rate-limit-source':'shared-redis-unavailable',
     'authorization':'Bearer secret-token',
     'set-cookie':'session=secret-cookie',
     'x-dangerous-header':'private-attribution-data',

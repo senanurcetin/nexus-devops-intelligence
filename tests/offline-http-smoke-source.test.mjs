@@ -25,7 +25,7 @@ test('offline HTTP smoke refuses public/Preview origins and unsafe URL forms', (
     'http://127.0.0.1:3000/#fragment',
   ]) {
     const result = spawnSync(process.execPath, [script], {
-      env: { ...process.env, NEXUS_BASE_URL: origin },
+      env: { ...process.env, NEXUSENA_BASE_URL: origin },
       encoding: 'utf8',
       timeout: 4000,
     });

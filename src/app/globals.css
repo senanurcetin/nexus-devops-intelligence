@@ -481,7 +481,7 @@ body { background: #071829; color: #eff5ff; }
   border-top-color: #e9bb74;
   background: linear-gradient(145deg, #313a43 0%, #1b2d3b 60%, #14263b 100%);
 }
-.nexus-devops-intelligence-grid {
+.nexusena-devops-intelligence-grid {
   display: grid;
   gap: 18px;
   grid-template-columns: minmax(0, 1fr);
@@ -536,7 +536,7 @@ body { background: #071829; color: #eff5ff; }
   box-shadow: 0 16px 32px rgba(0,8,24,.2);
 }
 @media (min-width: 1100px) {
-  .nexus-devops-intelligence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nexusena-devops-intelligence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .nexusena-devops-command-nav { top: 5px; padding: 7px; gap: 3px; }

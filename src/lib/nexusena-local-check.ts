@@ -1,4 +1,4 @@
-import { sanitizeDigestText } from './nexus-jarvis-digest.ts';
+import { sanitizeDigestText } from './nexusena-jarvis-digest.ts';
 
 /**
  * Personal-edition local project check. STATIC analysis only: it reads file text that a
@@ -7,7 +7,7 @@ import { sanitizeDigestText } from './nexus-jarvis-digest.ts';
  * the file and the line). Rules are heuristics: they can miss problems and can over-report.
  * Not a security audit, not CI, not approval to merge, release or install.
  */
-export const LOCAL_CHECK_SCHEMA = 'nexus.devops.local-check/v1' as const;
+export const LOCAL_CHECK_SCHEMA = 'nexusena.devops.local-check/v1' as const;
 export const MAX_LOCAL_FINDINGS = 200;
 
 export const LOCAL_CHECK_SCOPE_NOTE =

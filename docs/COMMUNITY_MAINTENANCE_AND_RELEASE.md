@@ -6,7 +6,7 @@
 
 - Read [release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md), [#81 acceptance checklist](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81), [security policy](../SECURITY.md), [architecture](architecture.md) and [contribution guide](../CONTRIBUTING.md).
 - Work only on a local clone on a developer-controlled Windows or Ubuntu machine with a checked Docker daemon and adequate free storage. Host Docker Desktop/Engine usage and licenses remain the machine owner's responsibility.
-- Confirm exact **full 40-character** SHA of proposed merged candidate. Do **not** assume that `main`, `latest`, `0.1.0`, a previous Preview or `nexus-devops-community:local` refers to that source. Replace the placeholder below only with a recorded reviewed SHA.
+- Confirm exact **full 40-character** SHA of proposed merged candidate. Do **not** assume that `main`, `latest`, `0.1.0`, a previous Preview or `nexusena-devops-community:local` refers to that source. Replace the placeholder below only with a recorded reviewed SHA.
 
 ```bash
 git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
@@ -48,8 +48,8 @@ docker compose config
 docker compose build --no-cache
 docker compose up -d
 docker compose ps
-docker compose port nexus 3000
-docker compose logs --tail=100 nexus
+docker compose port nexusena 3000
+docker compose logs --tail=100 nexusena
 ```
 
 - The **host** published address must be `127.0.0.1:3000`; check using `docker compose port`, host socket/firewall inspection, and a bounded local request. Docker `HOSTNAME=0.0.0.0` inside the container is acceptable only because host publishing remains loopback-restricted.

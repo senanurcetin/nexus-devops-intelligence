@@ -1,6 +1,6 @@
 # Repository CI/PR evidence report: example-org/example-repo
 
-Schema `nexus.review-report/v1`. Generated 2026-12-18T10:00:30.000Z. Not a security audit. Unsigned until section 7 is signed.
+Schema `nexusena.review-report/v1`. Generated 2026-12-18T10:00:30.000Z. Not a security audit. Unsigned until section 7 is signed.
 
 ## 1. Engagement record
 

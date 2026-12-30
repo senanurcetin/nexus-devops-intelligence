@@ -4,13 +4,13 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import {
   createCommitChecksMcpHandler, handleCommitChecksMcpLine, COMMIT_CHECKS_MCP_TOOL,
-} from '../src/lib/nexus-commit-checks-mcp.mjs';
+} from '../src/lib/nexusena-commit-checks-mcp.mjs';
 
 const repository = 'owner/example';
 const sha = 'b'.repeat(40);
 const args = { repository, sha };
 const sample = {
-  schema: 'nexus.devops.commit-checks/v1', repository, commit_sha: sha,
+  schema: 'nexusena.devops.commit-checks/v1', repository, commit_sha: sha,
   coverage: 'both_sources', counts: { failure: 1, pending: 0, success: 2, other: 0 },
   access: { mode: 'read_only', write_actions: [], paid_api_used: false },
   sources: { checks: 'verified', commit_statuses: 'verified' },

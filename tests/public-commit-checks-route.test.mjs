@@ -27,7 +27,7 @@ const route = (map) => async (url, init) => {
 };
 let fetchCalls = [];
 async function withEnv(env, fetcher, work) {
-  const names = ['VERCEL', 'NEXUS_PUBLIC_COMMIT_CHECKS', 'NEXUS_GITHUB_TOKEN', 'NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN',
+  const names = ['VERCEL', 'NEXUSENA_PUBLIC_COMMIT_CHECKS', 'NEXUSENA_GITHUB_TOKEN', 'NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN',
     'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'];
   const prev = Object.fromEntries(names.map(n => [n, process.env[n]]));
   const prevFetch = globalThis.fetch;
@@ -70,7 +70,7 @@ test('uppercase PR head SHA is normalized and exactly two anonymous GETs are mad
 });
 
 test('operator GitHub token env vars never reach the web route', async () => {
-  await withEnv({ NEXUS_GITHUB_TOKEN: 'ghp_must_not_be_sent', NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN: '1' },
+  await withEnv({ NEXUSENA_GITHUB_TOKEN: 'ghp_must_not_be_sent', NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN: '1' },
     route(complete), async () => {
       assert.equal((await call(q(), '203.0.113.9')).status, 200);
       assert.equal(fetchCalls.length, 2);
@@ -130,7 +130,7 @@ test('hosted deployments are disabled by default and need an explicit opt-in', a
     assert.equal(res.status, 404);
     assert.equal(fetchCalls.length, 0);
   });
-  await withEnv({ VERCEL: '1', NEXUS_PUBLIC_COMMIT_CHECKS: '1' }, route(complete), async () => {
+  await withEnv({ VERCEL: '1', NEXUSENA_PUBLIC_COMMIT_CHECKS: '1' }, route(complete), async () => {
     const res = await call(q(), '203.0.113.81');
     assert.equal(res.status, 200);
   });

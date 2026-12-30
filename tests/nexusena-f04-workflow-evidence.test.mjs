@@ -25,7 +25,7 @@ const response=(body,status=200,headers={})=>Response.json(body,{status,headers}
 function fetcher(calls,replace={}) {
  return async(url,init)=>{
   const u=String(url);calls.push(u);
-  assert.equal(init.headers['User-Agent'],'nexus-devops-intelligence-public-preview');
+  assert.equal(init.headers['User-Agent'],'nexusena-devops-intelligence-public-preview');
   assert.equal(init.next.revalidate,120);
   if(u===prefix)return response(replace.run??run);
   if(u===prefix+'/attempts/2/jobs?per_page=20&page=1')return response(replace.jobs??jobs);
@@ -151,12 +151,12 @@ test('F-04 phase 2: exactly one shared Redis admission; 429 prevents all GitHub 
  };
  try{
   const yes=await GET(req());assert.equal(yes.status,200);
-  assert.equal(yes.headers.get('x-nexus-rate-limit-mode'),'shared-redis');
+  assert.equal(yes.headers.get('x-nexusena-rate-limit-mode'),'shared-redis');
   assert.equal((await yes.json()).jobs.length,2);
   assert.equal(calls.redis,1);assert.equal(calls.github,2);
   allow=false;
   const no=await GET(req());assert.equal(no.status,429);
-  assert.equal(no.headers.get('x-nexus-rate-limit-source'),'shared-redis');
+  assert.equal(no.headers.get('x-nexusena-rate-limit-source'),'shared-redis');
   assert.equal(calls.redis,2);assert.equal(calls.github,2);
  }finally{
   globalThis.fetch=old.fetch;

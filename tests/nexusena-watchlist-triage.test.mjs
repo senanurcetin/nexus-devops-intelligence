@@ -16,7 +16,7 @@ const inv = (repository, severity, n = 1, start = 0) => Array.from({ length: n }
 }));
 const digest = (repository, state, { high = 0, medium = 0, info = 0, actions = 'verified', prs = 'verified', headline = 'h' } = {}) => ({
   repository,
-  schema: 'nexus.devops.jarvis-digest/v1',
+  schema: 'nexusena.devops.jarvis-digest/v1',
   data_source: 'public-github-rest-via-local-nexusena-devops',
   access: { mode: 'read_only', write_actions: [], release_authorized: false, merge_approval: false },
   sources: { actions: source(actions), pull_requests: source(prs) },
@@ -38,7 +38,7 @@ test('orders by posture, then high count, then total, then name', () => {
   assert.deepEqual(t.entries.map(e => e.repository),
     ['o/more', 'o/a', 'o/b', 'o/review', 'o/fresh', 'o/wait', 'o/quiet']);
   assert.equal(t.readable, 7);
-  assert.equal(t.schema, 'nexus.devops.watchlist/v1'); // versioned contract for the Jarvis bridge
+  assert.equal(t.schema, 'nexusena.devops.watchlist/v1'); // versioned contract for the Jarvis bridge
   assert.equal(t.schema, WATCHLIST_SCHEMA);
 });
 
@@ -90,7 +90,7 @@ test('markdown states the rule and scope, neutralises hostile text, and makes no
 
 test('CLI rejects bad arguments without any network call', () => {
   const run = args => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/jarvis-watchlist.mjs', ...args],
-    { encoding: 'utf8', env: { ...process.env, NEXUS_DEVOPS_BASE_URL: 'http://127.0.0.1:9' } });
+    { encoding: 'utf8', env: { ...process.env, NEXUSENA_DEVOPS_BASE_URL: 'http://127.0.0.1:9' } });
   assert.equal(run([]).status, 2);
   assert.equal(run(['not-a-repo']).status, 2);
   assert.equal(run(Array.from({ length: 11 }, (_, i) => `o/r${i}`)).status, 2);
