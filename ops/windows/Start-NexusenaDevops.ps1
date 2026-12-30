@@ -6,7 +6,7 @@
   - Binds 127.0.0.1 only; there is no parameter to change the bind address.
   - Exits 0 without starting a second copy when the port already answers.
   - Builds once if no production build exists.
-  - Writes a size-rotated log to %LOCALAPPDATA%\NEXUSENA\devops\logs, or to the older %LOCALAPPDATA%\NEXUS folder while only that one exists. No secrets are read or written.
+  - Writes a size-rotated log to %LOCALAPPDATA%\NEXUSENA\devops\logs, or to the older %LOCALAPPDATA%\NEXUS folder until its move is marked finished (NEXUSENA\.renamed). No secrets are read or written.
 #>
 [CmdletBinding()]
 param(
@@ -19,7 +19,8 @@ if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..'
 if (-not $NodePath) { $NodePath = (Get-Command node -ErrorAction Stop).Source }
 $stateRoot = Join-Path $env:LOCALAPPDATA 'NEXUSENA'
 $oldStateRoot = Join-Path $env:LOCALAPPDATA 'NEXUS'
-if (-not (Test-Path $stateRoot) -and (Test-Path $oldStateRoot)) { $stateRoot = $oldStateRoot }
+# The move of the old folder writes .renamed last, so a stray or half-copied new folder is never used in its place.
+if ((Test-Path $oldStateRoot) -and -not (Test-Path (Join-Path $stateRoot '.renamed'))) { $stateRoot = $oldStateRoot }
 $logDir = Join-Path $stateRoot 'devops\logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir 'service.log'
