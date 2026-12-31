@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Review report: the first gallery image shows the whole summary instead of cutting it off, links in tables wrap between words, and a sample report says that it is published in the repository.
+
 ## 0.6.0 — 31 December 2026 — NEXUSENA names
 
 **Scope:** NEXUS is now NEXUSENA in the GitHub Action, the CLI, the self-hosted setup and the container image. The release also has the review report command and one fix to the advice for pending checks. Output fields are unchanged.

@@ -37,11 +37,15 @@ const head = sections[0];
 const pick = prefix => sections.find(s => s.startsWith('## ' + prefix));
 // Title plus the SAMPLE banner (if any) on every gallery image.
 const title = head.split('\n').filter(l => l.startsWith('# ') || l.startsWith('> ')).join('\n');
+// A gallery image shows one 1200 x 900 screen and cuts off whatever is below it, so the pages use the
+// full width, and the longest one (record, sources and summary) is scaled down to fit.
+const wide = '  body { max-width: 66rem; }\n';
+const wideAndSmaller = '  body { max-width: 74rem; zoom: .9; }\n';
 const pages = {
   'report.html': renderReportHtml(report),
-  'gallery-1-report.html': markdownToPrintHtml('Report', [head, pick('1.'), pick('2.')].filter(Boolean).join('\n')),
-  'gallery-2-findings.html': markdownToPrintHtml('Findings', [title, pick('6.'), pick('7.')].filter(Boolean).join('\n')),
-  'gallery-3-workflow-observations.html': markdownToPrintHtml('Workflow observations', [title, pick('Workflow hygiene') ?? '## Workflow hygiene observations\n\nNot produced.'].join('\n')),
+  'gallery-1-report.html': markdownToPrintHtml('Report', [head, pick('1.'), pick('2.')].filter(Boolean).join('\n'), wideAndSmaller),
+  'gallery-2-findings.html': markdownToPrintHtml('Findings', [title, pick('6.'), pick('7.')].filter(Boolean).join('\n'), wide),
+  'gallery-3-workflow-observations.html': markdownToPrintHtml('Workflow observations', [title, pick('Workflow hygiene') ?? '## Workflow hygiene observations\n\nNot produced.'].join('\n'), wide),
 };
 if (gateSha) {
   const repository = report.engagement.repository;
@@ -51,7 +55,7 @@ if (gateSha) {
     '# Deploy gate: GitHub Actions job summary',
     '> Text the NEXUSENA commit checks Action writes to the job summary, reproduced locally for one commit.',
     gate.replace(/^### /m, '## '),
-  ].join('\n'));
+  ].join('\n'), wide);
 }
 for (const [name, html] of Object.entries(pages)) writeFileSync(join(out, name), html, 'utf8');
 

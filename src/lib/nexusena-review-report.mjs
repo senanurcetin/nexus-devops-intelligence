@@ -223,7 +223,9 @@ export function buildReviewReport({ evidence, service = 'snapshot', now, tool, p
     data_handling: [
       'Produced on the reviewer\'s own machine from anonymous reads of public GitHub endpoints.',
       'No credentials, tokens or private repositories were used; no write request was made.',
-      'The report is kept outside any repository and is not committed.',
+      sample
+        ? 'This sample is published in the maintainer\'s own repository. A customer report is kept outside any repository and is not committed.'
+        : 'The report is kept outside any repository and is not committed.',
     ],
     findings,
     workflow_observations: cleanObservations(evidence.workflowObservations ?? null),
@@ -328,8 +330,9 @@ export function renderReportHtml(r) {
 /**
  * Minimal Markdown-to-HTML for the report's own, already escaped Markdown.
  * Local, print-ready, no scripts; links are kept only for https://github.com.
+ * extraCss is for our own constant layout rules only, never for report text.
  */
-export function markdownToPrintHtml(title, markdown) {
+export function markdownToPrintHtml(title, markdown, extraCss = '') {
   const md = markdown.split('\n');
   const body = [];
   let table = null;
@@ -375,10 +378,11 @@ export function markdownToPrintHtml(title, markdown) {
   th { background: #eef3fa; }
   code { font-size: 9pt; }
   .banner { margin: .2rem 0; padding: .35rem .6rem; background: #fff4e5; border-left: 4px solid #d97706; font-weight: 600; }
-  a { color: #0b57d0; word-break: break-all; }
+  a { color: #0b57d0; overflow-wrap: anywhere; }
+  td:has(a) { min-width: 11rem; }
   @page { size: A4; margin: 16mm; }
   @media print { body { margin: 0; max-width: none; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
-</style>
+${extraCss}</style>
 </head>
 <body>
 ${body.join('\n')}

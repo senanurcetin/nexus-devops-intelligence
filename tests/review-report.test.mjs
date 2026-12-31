@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  buildReviewReport, collectReviewEvidence, compareReports, containsTokenLikeText, renderReportHtml,
+  buildReviewReport, collectReviewEvidence, compareReports, containsTokenLikeText, markdownToPrintHtml, renderReportHtml,
   renderReportMarkdown, REVIEW_REQUEST_BUDGET, REVIEW_REPORT_SCHEMA,
 } from '../src/lib/nexusena-review-report.mjs';
 
@@ -155,4 +155,17 @@ test('--sample marks the report as a sample and keeps it unsigned', async () => 
   const md = renderReportMarkdown(report);
   assert.match(md, /^> SAMPLE REPORT\./m);
   assert.match(renderReportHtml(report), /<p class="banner">SAMPLE REPORT\./);
+  assert.match(md, /This sample is published in the maintainer's own repository\./);
+  assert.doesNotMatch(md, /^- The report is kept outside any repository/m);
+  const customer = renderReportMarkdown(buildReviewReport({ evidence, now: new Date(T0 + 30_000), tool }));
+  assert.match(customer, /^- The report is kept outside any repository and is not committed\.$/m);
+});
+
+test('links in tables wrap between words, and extra layout rules end up in the style block', async () => {
+  const { report } = await makeReport();
+  assert.doesNotMatch(renderReportHtml(report), /word-break: break-all/);
+  const rule = '  body { max-width: 66rem; }\n';
+  const html = markdownToPrintHtml('Findings', '# Title', rule);
+  assert.ok(html.indexOf(rule) > html.indexOf('<style>') && html.indexOf(rule) < html.indexOf('</style>'));
+  assert.ok(!markdownToPrintHtml('Findings', '# Title').includes(rule));
 });
