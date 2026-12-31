@@ -12,7 +12,7 @@ Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and
 
 **Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT). Optional fixed-price services: Snapshot review USD 150, Review Pack USD 450, Assisted self-hosted install USD 300 ([details](docs/PRODUCT_DEFINITION.md), [prices](docs/pricing.json)).
 
-### Quick start (GitHub Action)
+### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexusena-commit-checks)
 
 Summarize the checks and commit statuses on a commit inside any workflow. The action only sends GET requests to `api.github.com`, needs no `npm install`, and writes a table to the job summary.
 

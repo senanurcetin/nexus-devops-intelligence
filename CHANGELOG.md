@@ -51,7 +51,7 @@
 
 ## 0.2.0 — 4 November 2026 — commit-checks Action and CLI
 
-**Scope:** this release covers the `action.yml` GitHub Action ([Marketplace](https://github.com/marketplace/actions/nexus-commit-checks)) and the `nexus-commit-checks` CLI. The self-hosted dashboard and Docker setup are not part of this release; their acceptance is tracked in issue #81.
+**Scope:** this release covers the `action.yml` GitHub Action ([Marketplace](https://github.com/marketplace/actions/nexusena-commit-checks)) and the `nexus-commit-checks` CLI. The self-hosted dashboard and Docker setup are not part of this release; their acceptance is tracked in issue #81.
 
 - Added a composite GitHub Action (`action.yml`) that summarizes the GitHub Checks and commit statuses for one exact SHA, writes a job-summary table and exposes `coverage`, `failure-count`, `pending-count` and `success-count` outputs. It needs no `npm install` and only sends GET requests to `api.github.com`.
 - Added an `nexus-commit-checks` `bin` entry and `npm run commit-checks` for the existing CLI.
